@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /materialy/
+Disallow: /supabase/
+
+Sitemap: https://zyskwfirmie.pl/sitemap.xml
