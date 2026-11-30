@@ -1,6 +1,9 @@
 "use strict";
-// Adres, pod który wysyłamy zapisy. Pusty = wersja testowa, nic nie jest wysyłane.
-const SIGNUP_ENDPOINT = "";
+// Zapisy trafiają do Supabase (funkcja public.signup, patrz supabase/schema.sql).
+// Pusty SUPABASE_URL = wersja testowa, nic nie jest wysyłane.
+// Klucz "publishable" jest publiczny z założenia (baza chroniona przez RLS) – NIE wklejaj tu klucza "secret"/service_role.
+const SUPABASE_URL = "https://kwllgomituekhxgregkp.supabase.co";
+const SUPABASE_KEY = "sb_publishable_AI8VcsoADUqcv8OKP9UMqw_dTAIcZrp";
 
 const START_ROWS = [
   { name: "Microsoft 365", price: "", paid: "", used: "" },
@@ -171,16 +174,16 @@ document.getElementById("signup").addEventListener("submit", async (e) => {
   if (industry === "food") return show("warn", "Na razie nie obsługujemy firm z handlu spożywczego. Dziękujemy za zainteresowanie.");
   // Pułapka na boty: ludzie nie widzą tego pola, automaty je wypełniają.
   if (document.getElementById("website").value) return show("ok", "Dziękujemy! Napiszemy, gdy pełna wersja będzie gotowa.");
-  if (!SIGNUP_ENDPOINT) return show("warn", "To wersja testowa – zapisy jeszcze nie działają, nic nie zostało wysłane.");
+  if (!SUPABASE_URL || !SUPABASE_KEY) return show("warn", "To wersja testowa – zapisy jeszcze nie działają, nic nie zostało wysłane.");
   const btn = e.target.querySelector("button[type=submit]");
   if (btn.disabled) return;
   btn.disabled = true;
   setTimeout(() => { btn.disabled = false; }, 5000); // ochrona przed wielokrotnym klikaniem
   try {
-    const r = await fetch(SIGNUP_ENDPOINT, {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/signup`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, size: document.getElementById("size").value, industry, consent: true }),
+      headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY },
+      body: JSON.stringify({ p_email: email, p_size: document.getElementById("size").value, p_industry: industry, p_consent: true }),
     });
     if (!r.ok) throw new Error(String(r.status));
     show("ok", "Dziękujemy! Napiszemy, gdy pełna wersja będzie gotowa.");
