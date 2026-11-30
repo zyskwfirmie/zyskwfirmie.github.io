@@ -85,13 +85,30 @@ document.getElementById("calc").addEventListener("click", showResult);
 
 // Darmowy plan dla testerów: użytkownik sam wysyła swoje dane e-mailem (nic nie idzie automatycznie).
 const TERM_PL = { m: "miesięczna", y: "roczna", "24": "24 mies." };
-document.getElementById("sendPlan").addEventListener("click", () => {
-  if (!lastRows.length) return;
+function planMailBody() {
   const lines = lastRows.map((r) => `- ${r.name}: ${r.price} zł/licencja, opłacane ${r.paid}, używane ${r.used}, umowa ${TERM_PL[r.term] || r.term}${r.renew ? ", odnowienie " + r.renew : ""}`);
   const data = JSON.stringify(lastRows.map((r) => ({ n: r.name, p: r.price, a: r.paid, u: r.used, t: r.term, r: r.renew || "" })));
-  const body = "Dzień dobry,\nproszę o darmowy pełny plan działania dla mojej firmy.\n\nNazwa firmy (opcjonalnie): \n\nMoje abonamenty:\n" +
+  return "Dzień dobry,\nproszę o darmowy pełny plan działania dla mojej firmy.\n\nNazwa firmy (opcjonalnie): \n\nMoje abonamenty:\n" +
     lines.join("\n") + "\n\n---DANE---\n" + data + "\n---KONIEC---\n\nWysyłając tę wiadomość zgadzam się na wykorzystanie powyższych danych do przygotowania planu.";
-  location.href = `mailto:kontakt@zyskwfirmie.pl?subject=${encodeURIComponent("Darmowy plan – ZyskWFirmie")}&body=${encodeURIComponent(body)}`;
+}
+const PLAN_SUBJECT = "Darmowy plan – ZyskWFirmie";
+function planMsg(cls, text) { const m = document.getElementById("planMsg"); m.className = `msg show ${cls}`; m.textContent = text; }
+document.getElementById("sendPlan").addEventListener("click", () => {
+  if (!lastRows.length) return;
+  const url = `mailto:kontakt@zyskwfirmie.pl?subject=${encodeURIComponent(PLAN_SUBJECT)}&body=${encodeURIComponent(planMailBody())}`;
+  // Długie odnośniki mailto bywają obcinane przez programy pocztowe – wtedy lepiej skopiować treść.
+  if (url.length > 1800) planMsg("warn", "Masz dużo pozycji – jeśli w otwartej wiadomości brakuje końcówki z danymi, użyj przycisku „Skopiuj treść maila” i wklej ją do nowej wiadomości.");
+  location.href = url;
+});
+document.getElementById("copyPlan").addEventListener("click", async () => {
+  if (!lastRows.length) return;
+  const text = planMailBody();
+  try {
+    await navigator.clipboard.writeText(text);
+    planMsg("ok", "Skopiowano. Wklej (Ctrl+V) do nowej wiadomości na kontakt@zyskwfirmie.pl, temat: „" + PLAN_SUBJECT + "”.");
+  } catch {
+    planMsg("warn", "Nie udało się skopiować automatycznie. Zaznacz i skopiuj wynik ręcznie albo napisz na kontakt@zyskwfirmie.pl.");
+  }
 });
 START_ROWS.forEach(addRow);
 
