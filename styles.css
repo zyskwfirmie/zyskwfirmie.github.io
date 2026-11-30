@@ -41,6 +41,9 @@
   .findings li { padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; background: var(--accent-soft); }
   .findings li.check { background: var(--warn-soft); }
   .findings b { display: block; }
+  .findings .tip { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 14px; }
+  .findings .tip b { display: inline; }
+  .findings li.before { background: transparent; border: 1px solid var(--line); }
   .locked { margin-top: 14px; padding: 14px; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); }
   .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
   .step { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }

@@ -19,6 +19,36 @@ const OVERLAPS = [
   { tools: ["dysk w chmurze"], with: ["microsoft 365", "google workspace"], text: "Osobny dysk w chmurze może dublować miejsce z pakietu (OneDrive w Microsoft 365, Dysk Google w Workspace)." },
 ];
 
+// Darmowe wskazówki „gdzie to zmienić” dla popularnych usług (dopasowanie po fragmencie nazwy).
+// Nazwy menu u dostawców się zmieniają – teksty celowo ogólne.
+const TOOL_TIPS = [
+  { keys: ["microsoft 365", "office 365", "m365"], tip: "Centrum administracyjne Microsoft 365 → Użytkownicy: odbierz licencje byłym pracownikom, potem Rozliczenia → Twoje produkty: zmniejsz liczbę licencji. Pocztę byłego pracownika możesz zamienić na skrzynkę współdzieloną – zwykle nie wymaga licencji." },
+  { keys: ["google workspace", "g suite"], tip: "Konsola administracyjna Google → Użytkownicy. Uwaga: zawieszone konto zwykle nadal jest płatne – dane przenieś (np. przez transfer danych), a konto usuń. Przy planie rocznym liczbę licencji zmniejszysz zwykle dopiero przy odnowieniu." },
+  { keys: ["zoom"], tip: "Panel Zoom → Konto → Plan i rozliczenia: zmniejsz liczbę licencji. Osoby, które tylko dołączają do spotkań, nie potrzebują płatnej licencji." },
+  { keys: ["slack"], tip: "Dezaktywuj konta byłych pracowników w ustawieniach przestrzeni roboczej. Sprawdź też, czy darmowy plan nie wystarczy przy małym zespole." },
+  { keys: ["canva"], tip: "Canva → Ustawienia → Osoby / Rozliczenia: usuń nieaktywnych członków zespołu albo zmniejsz liczbę miejsc." },
+  { keys: ["adobe"], tip: "Adobe Admin Console → Użytkownicy: odbierz licencje nieużywane. Plany roczne płatne co miesiąc często mają opłatę za wcześniejsze zakończenie – zmniejsz przy rocznicy umowy." },
+  { keys: ["telefon", "komórk", "sim", "abonament gsm"], tip: "Zapytaj operatora o listę wszystkich numerów na umowie – często zostają nieużywane karty SIM. Przed końcem umowy poproś o ofertę przedłużenia z niższym abonamentem; wypowiedzenie przed terminem zwykle oznacza karę." },
+  { keys: ["księgow", "faktur"], tip: "Sprawdź, ile osób faktycznie loguje się do programu – często wystarczy jedno konto dla firmy, a księgowa ma własny dostęp. Przy odnowieniu porównaj niższy pakiet." },
+  { keys: ["crm"], tip: "Usuń lub zdezaktywuj użytkowników, którzy się nie logują. Wiele CRM-ów pozwala zmniejszyć liczbę miejsc dopiero przy odnowieniu – zapisz datę w kalendarzu." },
+  { keys: ["antywir", "eset", "norton", "kaspersky", "bitdefender"], tip: "Policz urządzenia, które faktycznie działają w firmie – licencje często zostają na starych komputerach. Licencję zwykle zmniejszysz przy odnowieniu." },
+  { keys: ["dysk", "dropbox", "onedrive", "chmur"], tip: "Sprawdź, czy dysk w pakiecie biurowym (OneDrive, Dysk Google) nie wystarczy. Przed rezygnacją przenieś pliki i udostępnienia." },
+  { keys: ["hosting", "domen"], tip: "Przejrzyj listę domen i usług – często odnawiają się domeny i serwery po dawnych projektach. Wyłącz automatyczne odnowienie tych, których nie potrzebujesz." },
+  { keys: ["multisport", "karty sport", "karta sport", "medicover sport", "fitprofit", "benefit"], tip: "Firma zwykle płaci za każdą aktywną kartę co miesiąc. Poproś operatora o raport, kto faktycznie korzysta – karty byłych pracowników i osób, które nie chodzą, wyłączysz zwykle od następnego miesiąca." },
+  { keys: ["opieka medyczna", "lux med", "luxmed", "medicover", "enel"], tip: "Sprawdź listę osób w pakiecie (byli pracownicy, członkowie rodzin) i poziom pakietu – często wystarczy niższy. Zmiany zwykle od następnego okresu rozliczeniowego." },
+  { keys: ["telewizj", "canal", "polsat box", "orange tv"], tip: "Sprawdź, czy telewizor w firmie jest jeszcze potrzebny i czy pakiet nie jest za duży. Uwaga: odtwarzanie TV klientom w lokalu zwykle wymaga oferty biznesowej i opłat dla organizacji praw autorskich." },
+  { keys: ["netflix", "disney", "hbo max", " max", "hbo", "spotify", "youtube", "streaming", "player", "skyshowtime"], tip: "Prywatne konta streamingowe są przeznaczone do użytku osobistego – nie wolno nimi odtwarzać treści klientom w lokalu. Jeśli firma za nie płaci, sprawdź, kto i do czego ich używa; do muzyki w lokalu są osobne usługi biznesowe." },
+  { keys: ["muzyka w lokalu"], tip: "Porównaj ofertę usługi muzycznej z wymaganymi opłatami licencyjnymi – czasem pakiet „z licencją” wychodzi taniej niż osobne opłaty." },
+  { keys: ["internet"], tip: "Sprawdź, czy nie płacisz za łącza w nieużywanych lokalizacjach albo za prędkość, której nie potrzebujesz. Przed końcem umowy poproś o ofertę lojalnościową." },
+  { keys: ["paliw", "flota"], tip: "Zablokuj karty pojazdów sprzedanych i osób, które odeszły. Sprawdź opłaty miesięczne za kartę – u części dostawców nieaktywne karty też kosztują." },
+];
+const GENERIC_TIP = "Sprawdź w panelu dostawcy listę użytkowników i datę odnowienia. Zanim usuniesz konto, zrób kopię danych. Przy odnowieniu zapytaj o tańszy plan lub rabat.";
+function tipFor(name) {
+  const k = name.toLowerCase();
+  const t = TOOL_TIPS.find((x) => x.keys.some((key) => k.includes(key)));
+  return t ? t.tip : GENERIC_TIP;
+}
+
 const rowsEl = document.getElementById("rows");
 
 function num(v) {
@@ -106,6 +136,7 @@ function analyse(rows, now = new Date()) {
       text: (used === 0
         ? `Do rozważenia wypowiedzenie – ${zl(cost)} miesięcznie. `
         : `Zmniejszenie liczby licencji do ${used} to ${zl(cost)} miesięcznie. `) + when,
+      tip: tipFor(r.name),
     });
   }
   const lower = rows.map((r) => ({ key: r.name.toLowerCase(), r }));
@@ -152,7 +183,9 @@ function showResult() {
   if (!a.findings.length) {
     list.innerHTML = `<li><b>Wygląda dobrze</b>Nie widzimy nieużywanych licencji ani dublujących się narzędzi wśród wpisanych pozycji.</li>`;
   } else {
-    list.innerHTML = a.findings.map((f) => `<li class="${f.kind === "check" ? "check" : ""}"><b>${esc(f.title)}</b>${esc(f.text)}</li>`).join("");
+    list.innerHTML = a.findings.map((f) => `<li class="${f.kind === "check" ? "check" : ""}"><b>${esc(f.title)}</b>${esc(f.text)}` +
+      (f.tip ? `<span class="tip"><b>Jak to zrobić:</b> ${esc(f.tip)}</span>` : "") + `</li>`).join("") +
+      `<li class="before"><b>Zanim cokolwiek wyłączysz</b>1) zrób kopię danych z kont, które usuwasz, 2) sprawdź, czy ktoś nie korzysta z konta wspólnie (np. skrzynka biura), 3) zapisz w kalendarzu daty odnowienia umów rocznych.</li>`;
   }
   res.classList.add("show");
   res.scrollIntoView({ behavior: "smooth", block: "start" });
