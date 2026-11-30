@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>ZyskWFirmie – sprawdź, ile Twoja firma przepłaca za abonamenty</title>
+<meta name="description" content="Darmowy kalkulator: sprawdź w 3 minuty, ile Twoja firma przepłaca za abonamenty i licencje. Bez logowania, bez dostępu do Twoich systemów.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="wrap">
+  <div class="brand">Zysk<span>WFirmie</span><span class="test-badge">wersja testowa</span></div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Sprawdź, ile Twoja firma przepłaca za abonamenty</h1>
+    <p class="lead">Wpisz programy i usługi, za które płacisz co miesiąc. W 3 minuty zobaczysz, ile pieniędzy możesz odzyskać i przeznaczyć na rozwój firmy.</p>
+    <ul class="points">
+      <li>za darmo</li>
+      <li>bez logowania</li>
+      <li>bez dostępu do Twoich systemów</li>
+      <li>liczy się w Twojej przeglądarce</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="calc-h">
+    <h2 id="calc-h">Twoje abonamenty</h2>
+    <p class="hint">Dla każdej pozycji wpisz cenę za jedną licencję lub konto, ile licencji opłacasz i ile osób naprawdę z nich korzysta. Ceny brutto lub netto – byle wszędzie tak samo. Przy umowie rocznej lub na 24 miesiące podaj miesiąc odnowienia albo końca umowy – wtedy policzymy, od kiedy realnie zaczniesz oszczędzać.</p>
+    <datalist id="names">
+      <option value="Microsoft 365">
+      <option value="Google Workspace">
+      <option value="Zoom">
+      <option value="Slack">
+      <option value="Program księgowy / do faktur">
+      <option value="CRM">
+      <option value="Canva">
+      <option value="Adobe">
+      <option value="Antywirus">
+      <option value="Telefony komórkowe (abonamenty)">
+      <option value="Dysk w chmurze">
+      <option value="Hosting i domeny">
+    </datalist>
+    <table>
+      <thead>
+        <tr><th>Program lub usługa</th><th>Cena za 1 licencję (zł/mies.)</th><th>Opłacane licencje</th><th>Faktycznie używane</th><th>Umowa</th><th></th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="row-actions">
+      <button type="button" class="btn btn-ghost" id="addRow">+ Dodaj pozycję</button>
+      <button type="button" class="btn btn-primary" id="calc">Policz, ile mogę odzyskać</button>
+    </div>
+  </section>
+
+  <section class="card result" id="result" aria-live="polite">
+    <h2>Twój wynik</h2>
+    <p class="sub">Szacunek na podstawie wpisanych danych.</p>
+    <div class="big" id="sumMonth">0 zł / mies.</div>
+    <p class="sub" id="sumYear"></p>
+    <p class="sub" id="sumNote"></p>
+    <ul class="findings" id="findings"></ul>
+    <div class="locked">
+      <b>Pełny plan działania – wkrótce.</b> Które licencje wyłączyć i w jakiej kolejności, jak zmienić pakiet bez utraty danych, gotowe wzory wiadomości do dostawców. Zapisz się niżej, a damy znać, gdy będzie gotowe.
+    </div>
+  </section>
+
+  <section aria-labelledby="how-h">
+    <h2 id="how-h">Jak to działa</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><b>Wpisujesz abonamenty</b><p class="hint">Tylko nazwy, ceny i liczby. Nie łączymy się z Twoimi kontami ani systemami.</p></div>
+      <div class="step"><div class="n">2</div><b>Widzisz kwotę</b><p class="hint">Nieużywane licencje i narzędzia, które się dublują – od razu, bez rejestracji.</p></div>
+      <div class="step"><div class="n">3</div><b>Działasz sam</b><p class="hint">Ty decydujesz, co zmienić. Odzyskane pieniądze zostają w firmie – na rozwój i ludzi.</p></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="sign-h">
+    <h2 id="sign-h">Chcę pełną wersję</h2>
+    <p class="hint">Pełny plan działania jest w przygotowaniu. Zostaw e-mail – dostaniesz go jako jeden z pierwszych. Bez spamu.</p>
+    <form id="signup" novalidate>
+      <div class="grid">
+        <div><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required></div>
+        <div><label for="size">Liczba osób w firmie</label>
+          <select id="size"><option value="">wybierz</option><option>1</option><option>2–9</option><option>10–49</option><option>50+</option></select></div>
+        <div><label for="industry">Branża</label>
+          <select id="industry">
+            <option value="">wybierz</option>
+            <option>Usługi</option>
+            <option>IT i software</option>
+            <option>Budownictwo i remonty</option>
+            <option>Gastronomia</option>
+            <option>Handel (inny niż spożywczy)</option>
+            <option value="food">Handel spożywczy</option>
+            <option>Produkcja</option>
+            <option>Transport i logistyka</option>
+            <option>Inna</option>
+          </select></div>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="website">Nie wypełniaj tego pola</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="consent">
+        <input id="consent" type="checkbox" required>
+        <label for="consent">Zgadzam się na kontakt e-mailowy w sprawie uruchomienia narzędzia. Mogę wycofać zgodę w każdej chwili. Szczegóły w <a href="polityka-prywatnosci.html">polityce prywatności</a>.</label>
+      </div>
+      <button class="btn btn-primary" type="submit">Zapisz mnie</button>
+      <div class="msg" id="signupMsg" role="status"></div>
+    </form>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>ZyskWFirmie wspiera wyzwanie <a href="https://polskaadventureultra.github.io/polska-adventure-ultra-pwa/" target="_blank" rel="noopener">Polska Adventure Ultra</a> – 4000 km wokół Polski biegiem, rowerem i kajakiem.</p>
+  <p>Kalkulator ma charakter informacyjny – wynik to szacunek na podstawie wpisanych danych, a decyzje podejmujesz samodzielnie.</p>
+  <p><a href="polityka-prywatnosci.html">Polityka prywatności</a> · Administrator danych: <span id="adminName">Artur Śniosek</span>, kontakt: <a id="adminEmail" href="mailto:kontakt@zyskwfirmie.pl">kontakt@zyskwfirmie.pl</a></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
