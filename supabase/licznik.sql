@@ -1,0 +1,40 @@
+-- ZyskWFirmie – anonimowy licznik (bez cookies, bez IP, bez identyfikatorów osób).
+-- Zlicza tylko: ile razy dziennie otwarto stronę i użyto przycisków.
+-- Wklej w Supabase → SQL Editor → Run. Można uruchamiać wielokrotnie.
+
+create table if not exists public.daily_counts (
+  day   date not null default (now() at time zone 'Europe/Warsaw')::date,
+  kind  text not null,
+  n     integer not null default 0,
+  primary key (day, kind),
+  constraint daily_counts_kind_chk check (kind in ('visit','calc','send_plan','copy_plan','signup'))
+);
+alter table public.daily_counts enable row level security;
+revoke all on public.daily_counts from public, anon, authenticated;
+
+create or replace function public.track(p_kind text)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if p_kind not in ('visit','calc','send_plan','copy_plan','signup') then
+    return;  -- nieznane zdarzenia ignorujemy po cichu
+  end if;
+  insert into public.daily_counts (day, kind, n)
+  values ((now() at time zone 'Europe/Warsaw')::date, p_kind, 1)
+  on conflict (day, kind) do update set n = public.daily_counts.n + 1;
+end;
+$$;
+revoke all on function public.track(text) from public, anon, authenticated;
+grant execute on function public.track(text) to anon;
+
+-- Podgląd statystyk (uruchamiaj w SQL Editor):
+-- select day,
+--   sum(n) filter (where kind='visit')     as wejscia,
+--   sum(n) filter (where kind='calc')      as policzyl,
+--   sum(n) filter (where kind='send_plan') as wyslij_plan,
+--   sum(n) filter (where kind='copy_plan') as kopiuj_plan,
+--   sum(n) filter (where kind='signup')    as zapisy
+-- from public.daily_counts group by day order by day desc;

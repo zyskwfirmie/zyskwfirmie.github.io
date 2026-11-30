@@ -5,6 +5,19 @@
 const SUPABASE_URL = "https://kwllgomituekhxgregkp.supabase.co";
 const SUPABASE_KEY = "sb_publishable_AI8VcsoADUqcv8OKP9UMqw_dTAIcZrp";
 
+// Anonimowy licznik (bez cookies, bez identyfikatorów) – patrz supabase/licznik.sql. Błędy ignorujemy.
+function track(kind) {
+  if (!SUPABASE_URL || !SUPABASE_KEY || location.hostname !== "zyskwfirmie.pl") return; // localhost/testy nie liczą się
+  try {
+    fetch(`${SUPABASE_URL}/rest/v1/rpc/track`, {
+      method: "POST", keepalive: true,
+      headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY },
+      body: JSON.stringify({ p_kind: kind }),
+    }).catch(() => {});
+  } catch {}
+}
+track("visit");
+
 const START_ROWS = [
   { name: "Microsoft 365", price: "", paid: "", used: "" },
   { name: "Program księgowy / do faktur", price: "", paid: "", used: "" },
@@ -81,7 +94,7 @@ function showResult() {
 }
 
 document.getElementById("addRow").addEventListener("click", () => addRow());
-document.getElementById("calc").addEventListener("click", showResult);
+document.getElementById("calc").addEventListener("click", () => { showResult(); if (lastRows.length) track("calc"); });
 
 // Darmowy plan dla testerów: użytkownik sam wysyła swoje dane e-mailem (nic nie idzie automatycznie).
 const TERM_PL = { m: "miesięczna", y: "roczna", "24": "24 mies." };
@@ -98,6 +111,7 @@ document.getElementById("sendPlan").addEventListener("click", () => {
   const url = `mailto:kontakt@zyskwfirmie.pl?subject=${encodeURIComponent(PLAN_SUBJECT)}&body=${encodeURIComponent(planMailBody())}`;
   // Długie odnośniki mailto bywają obcinane przez programy pocztowe – wtedy lepiej skopiować treść.
   if (url.length > 1800) planMsg("warn", "Masz dużo pozycji – jeśli w otwartej wiadomości brakuje końcówki z danymi, użyj przycisku „Skopiuj treść maila” i wklej ją do nowej wiadomości.");
+  track("send_plan");
   location.href = url;
 });
 document.getElementById("copyPlan").addEventListener("click", async () => {
@@ -105,6 +119,7 @@ document.getElementById("copyPlan").addEventListener("click", async () => {
   const text = planMailBody();
   try {
     await navigator.clipboard.writeText(text);
+    track("copy_plan");
     planMsg("ok", "Skopiowano. Wklej (Ctrl+V) do nowej wiadomości na kontakt@zyskwfirmie.pl, temat: „" + PLAN_SUBJECT + "”.");
   } catch {
     planMsg("warn", "Nie udało się skopiować automatycznie. Zaznacz i skopiuj wynik ręcznie albo napisz na kontakt@zyskwfirmie.pl.");
@@ -137,6 +152,7 @@ document.getElementById("signup").addEventListener("submit", async (e) => {
     });
     if (!r.ok) throw new Error(String(r.status));
     show("ok", "Dziękujemy! Napiszemy, gdy pełna wersja będzie gotowa.");
+    track("signup");
     e.target.reset();
   } catch (err) {
     show("warn", "Nie udało się zapisać. Spróbuj ponownie za chwilę.");
