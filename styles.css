@@ -86,3 +86,5 @@
   .sec-findings li.sev2 { background: var(--warn-soft); }
   .sec-findings li.sev1 { background: var(--accent-soft); }
   .sec-findings .tag { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; margin-bottom: 2px; }
+  .dfy { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; font-size: 14px; color: var(--ink); cursor: pointer; }
+  .dfy input { width: auto; margin-top: 3px; }

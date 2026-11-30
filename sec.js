@@ -78,6 +78,7 @@ function showSec() {
 function secMailBody() {
   const lines = SEC_Q.map((x, i) => `${x.id}. ${x.s}: ${{ T: "Tak", N: "Nie", W: "Nie wiem" }[lastAnswers[i]]}`);
   return "Dzień dobry,\nproszę o darmowy pakiet naprawczy Microsoft 365 dla mojej firmy.\n\nNazwa firmy (opcjonalnie): \n\nMoje odpowiedzi:\n" + lines.join("\n") +
+    (document.getElementById("secDfy") && document.getElementById("secDfy").checked ? "\n\nInteresuje mnie wersja „zrobię za Ciebie” (zdalnie, płatnie)." : "") +
     "\n\n---TEST---\n" + JSON.stringify({ v: 1, a: lastAnswers }) + "\n---KONIEC---\n\nWysyłając tę wiadomość zgadzam się na wykorzystanie powyższych odpowiedzi do przygotowania pakietu.";
 }
 function secMsg(cls, text) { const m = document.getElementById("secMsg"); m.className = `msg show ${cls}`; m.textContent = text; }
