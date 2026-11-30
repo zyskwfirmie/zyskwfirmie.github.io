@@ -71,3 +71,18 @@
   .consent label { font-weight: 400; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   @media (min-width: 641px) { td:first-child { min-width: 230px; } th:nth-child(n+2):nth-child(-n+4) { width: 13%; } }
+
+  .brand-link { color: inherit; text-decoration: none; }
+  .topnav { margin-top: 6px; font-size: 14px; }
+  .topnav a { color: var(--accent); font-weight: 600; }
+  .secq { border: 0; border-bottom: 1px solid var(--line); margin: 0; padding: 14px 0; }
+  .secq legend { float: left; width: 100%; }
+  .secq legend + * { clear: both; }
+  .secq legend { padding: 0; font-weight: 600; margin-bottom: 8px; }
+  .secq .qn { color: var(--accent); }
+  .secq label { display: inline-flex; align-items: center; gap: 6px; margin-right: 18px; font-size: 15px; cursor: pointer; }
+  .secq input { width: auto; }
+  .sec-findings li.sev3 { background: #fdecea; }
+  .sec-findings li.sev2 { background: var(--warn-soft); }
+  .sec-findings li.sev1 { background: var(--accent-soft); }
+  .sec-findings .tag { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; margin-bottom: 2px; }

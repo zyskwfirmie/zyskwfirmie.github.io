@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://kwllgomituekhxgregkp.supabase.co; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Test bezpieczeństwa Microsoft 365 – ZyskWFirmie</title>
+<meta name="description" content="Darmowy test dla małych firm: 12 pytań, 3 minuty. Sprawdź, czy Twój Microsoft 365 jest zabezpieczony przed przejęciem poczty i wyciekiem danych.">
+<link rel="canonical" href="https://zyskwfirmie.pl/bezpieczenstwo.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="ZyskWFirmie">
+<meta property="og:url" content="https://zyskwfirmie.pl/bezpieczenstwo.html">
+<meta property="og:title" content="Czy Twój Microsoft 365 jest bezpieczny? Darmowy test – 3 minuty">
+<meta property="og:description" content="12 pytań dla małych firm: MFA, konta byłych pracowników, przekierowania poczty, kopie zapasowe. Wynik od razu, bez logowania.">
+<meta property="og:image" content="https://zyskwfirmie.pl/og.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="wrap">
+  <div class="brand"><a href="./" class="brand-link">Zysk<span>WFirmie</span></a><span class="test-badge">wersja testowa</span></div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Czy Twój Microsoft 365 jest bezpieczny?</h1>
+    <p class="lead">12 pytań, 3 minuty. Sprawdź, czy Twoja firma jest chroniona przed przejęciem poczty, fałszywymi fakturami i utratą danych.</p>
+    <ul class="points">
+      <li>za darmo</li>
+      <li>bez logowania</li>
+      <li>bez dostępu do Twoich systemów</li>
+      <li>liczy się w Twojej przeglądarce</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="secq-h">
+    <h2 id="secq-h">Pytania</h2>
+    <p class="hint">Odpowiadaj zgodnie z tym, co wiesz. Jeśli nie masz pewności – zaznacz „Nie wiem”. Test dotyczy Microsoft 365 (Outlook, Teams, OneDrive, SharePoint) w małej firmie.</p>
+    <div id="secQuestions"></div>
+    <div class="row-actions"><button type="button" class="btn btn-primary" id="secCalc">Pokaż wynik</button></div>
+  </section>
+
+  <section class="card result" id="secResult" aria-live="polite">
+    <h2>Twój wynik</h2>
+    <div class="big" id="secScore"></div>
+    <p class="sub" id="secSummary"></p>
+    <ul class="findings sec-findings" id="secList"></ul>
+    <div class="locked" id="secOffer" hidden>
+      <b>Pakiet naprawczy – 79 zł jednorazowo (w przygotowaniu).</b> Instrukcja krok po kroku tylko dla problemów wykrytych u Ciebie: dokładnie gdzie kliknąć w panelu Microsoft 365, w jakiej kolejności i na co uważać, żeby nikogo nie odciąć od poczty. Robisz to sam, w swoim tempie – bez spotkań i bez dawania komukolwiek dostępu. <b>Pierwsze 10 firm dostanie pakiet za darmo</b> w zamian za opinię.
+      <div class="send-plan"><button type="button" class="btn btn-primary" id="secSend">Wyślij odpowiedzi po darmowy pakiet</button> <button type="button" class="btn btn-ghost" id="secCopy">Skopiuj treść maila</button>
+      <p class="hint">Otworzy się Twój program pocztowy z gotową wiadomością – zobaczysz, co wysyłasz. Wysyłasz tylko odpowiedzi Tak/Nie/Nie wiem, bez haseł i danych logowania.</p><p class="msg" id="secMsg" role="status"></p></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Przy okazji: ile przepłacasz za abonamenty?</h2>
+    <p class="hint">Sprawdź w kalkulatorze, ile kosztują Cię nieużywane licencje Microsoft 365 i innych usług.</p>
+    <a class="btn btn-ghost" href="./">Przejdź do kalkulatora →</a>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Test ma charakter informacyjny i dotyczy podstawowych ustawień. Nie zastępuje audytu bezpieczeństwa. Microsoft 365 jest znakiem towarowym Microsoft Corporation; ZyskWFirmie nie jest powiązane z Microsoft.</p>
+  <p><a href="polityka-prywatnosci.html">Polityka prywatności</a> · kontakt: kontakt@zyskwfirmie.pl</p>
+</footer>
+<script src="common.js"></script>
+<script src="calc.js"></script>
+<script src="sec.js"></script>
+</body>
+</html>
