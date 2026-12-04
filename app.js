@@ -40,6 +40,33 @@ function readRows() {
   })).filter((r) => r.name && r.price > 0 && r.paid > 0);
 }
 
+// Przykład „5 sekund”: typowa mała firma usługowa (8 osób). Daty odnowień liczone od dziś.
+function monthFromNow(n) {
+  const now = window.__TEST_NOW ? new Date(window.__TEST_NOW) : new Date();
+  const d = new Date(now.getFullYear(), now.getMonth() + n, 1);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+}
+function demoRows() {
+  return [
+    { name: "Microsoft 365", price: "55", paid: "10", used: "7", term: "m" },
+    { name: "Program księgowy / do faktur", price: "89", paid: "3", used: "1", term: "m" },
+    { name: "Telefony komórkowe (abonamenty)", price: "45", paid: "9", used: "7", term: "24", renew: monthFromNow(4) },
+    { name: "Zoom", price: "60", paid: "3", used: "2", term: "m" },
+    { name: "Canva", price: "50", paid: "5", used: "2", term: "y", renew: monthFromNow(2) },
+    { name: "Karty sportowe (Multisport, Medicover Sport)", price: "160", paid: "8", used: "6", term: "m" },
+    { name: "Dysk w chmurze", price: "60", paid: "4", used: "4", term: "m" },
+  ];
+}
+let demoMode = false;
+function setRows(list) { rowsEl.innerHTML = ""; list.forEach(addRow); }
+function setDemo(on) {
+  demoMode = on;
+  document.getElementById("demoNote").hidden = !on;
+  document.getElementById("resultSub").textContent = on
+    ? "Przykład: tak wygląda wynik dla typowej małej firmy."
+    : "Szacunek na podstawie wpisanych danych.";
+}
+
 let lastRows = [];
 function showResult() {
   const rows = readRows();
@@ -72,12 +99,36 @@ function showResult() {
       (f.tip ? `<span class="tip"><b>Jak to zrobić:</b> ${esc(f.tip)}</span>` : "") + `</li>`).join("") +
       `<li class="before"><b>Zanim cokolwiek wyłączysz</b>1) zrób kopię danych z kont, które usuwasz, 2) sprawdź, czy ktoś nie korzysta z konta wspólnie (np. skrzynka biura), 3) zapisz w kalendarzu daty odnowienia umów rocznych.</li>`;
   }
+  fillPrintData(rows);
   res.classList.add("show");
   res.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+// Dane wejściowe w wersji do druku/PDF (pola formularza drukują się słabo).
+function fillPrintData(rows) {
+  const date = new Date().toLocaleDateString("pl-PL");
+  document.getElementById("printData").innerHTML =
+    `<h3>Wpisane abonamenty (${esc(date)}${demoMode ? ", dane przykładowe" : ""})</h3><ul>` +
+    rows.map((r) => `<li>${esc(r.name)}: ${esc(String(r.price))} zł/licencja, opłacane ${esc(String(r.paid))}, używane ${esc(String(r.used))}, umowa ${esc(TERM_PL[r.term] || r.term)}${r.renew ? ", odnowienie " + esc(r.renew) : ""}</li>`).join("") +
+    `</ul><p>Wygenerowano na zyskwfirmie.pl – wynik to szacunek na podstawie wpisanych danych.</p>`;
+}
+
 document.getElementById("addRow").addEventListener("click", () => addRow());
-document.getElementById("calc").addEventListener("click", () => { showResult(); if (lastRows.length) track("calc"); });
+document.getElementById("calc").addEventListener("click", () => { setDemo(false); showResult(); if (lastRows.length) track("calc"); });
+document.getElementById("demo").addEventListener("click", () => {
+  setRows(demoRows());
+  setDemo(true);
+  showResult();
+  track("example");
+});
+document.getElementById("clearDemo").addEventListener("click", () => {
+  setRows(START_ROWS);
+  setDemo(false);
+  document.getElementById("result").classList.remove("show");
+  document.getElementById("calcCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  rowsEl.querySelector(".f-price")?.focus({ preventScroll: true });
+});
+document.getElementById("savePdf").addEventListener("click", () => { track("pdf"); window.print(); });
 
 // Darmowy plan dla testerów: użytkownik sam wysyła swoje dane e-mailem (nic nie idzie automatycznie).
 const TERM_PL = { m: "miesięczna", y: "roczna", "24": "24 mies." };

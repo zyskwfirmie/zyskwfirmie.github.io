@@ -88,3 +88,24 @@
   .sec-findings .tag { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; margin-bottom: 2px; }
   .dfy { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; font-size: 14px; color: var(--ink); cursor: pointer; }
   .dfy input { width: auto; margin-top: 3px; }
+
+  /* Szybki start: przykład + PDF */
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 6px; }
+  .btn-lg { font-size: 17px; padding: 13px 22px; }
+  a.btn { display: inline-block; text-decoration: none; }
+  .hero-cta + .hint { margin-top: 6px; }
+  .demo-note { background: var(--warn-soft); color: var(--ink); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 15px; }
+  .linkbtn { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); font-weight: 600; text-decoration: underline; cursor: pointer; }
+  .result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+  .result-actions .hint { margin: 0; font-size: 13px; }
+  .print-only { display: none; }
+  @media print {
+    body { background: #fff; }
+    .topnav, .test-badge, .hero, #calcCard, .how, #signupCard, .locked, .result-actions, .demo-note, footer p:last-child { display: none !important; }
+    .card { border: 0; padding: 0; margin: 0; }
+    .result { display: block !important; }
+    .print-only { display: block; font-size: 13px; margin-top: 16px; }
+    .print-only h3 { font-size: 15px; margin: 0 0 6px; }
+    .findings li { break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .findings .tip { display: block; }
+  }
