@@ -7,7 +7,7 @@ const SEC_Q = [
     why: "Bez MFA wystarczy wykradzione hasło, by ktoś przejął skrzynkę i wysłał Twoim klientom fałszywą fakturę." },
   { id: 2, s: "Konta byłych pracowników zablokowane", sev: 3, q: "Czy konta byłych pracowników są zablokowane lub usunięte?",
     why: "Aktywne konto byłego pracownika to otwarte drzwi do poczty i plików firmy – i często opłacana licencja." },
-  { id: 3, s: "Dostęp administratora w rękach firmy", sev: 3, q: "Czy dostęp administratora do Microsoft 365 jest w rękach firmy (a nie tylko zewnętrznego informatyka lub jednej osoby)?",
+  { id: 3, s: "Dostęp administratora w rękach firmy", sev: 3, q: "Czy dostęp administratora do Microsoft 365 jest w rękach firmy (a nie tylko jednej osoby lub firmy zewnętrznej)?",
     why: "Gdy jedyny administrator odejdzie lub przestanie odbierać telefon, firma traci kontrolę nad własną pocztą i danymi." },
   { id: 4, s: "Blokada przekazywania poczty na zewnątrz", sev: 3, q: "Czy zablokowane jest automatyczne przekazywanie poczty na zewnętrzne adresy?",
     why: "Przestępcy po włamaniu ustawiają ciche przekierowanie poczty i miesiącami czytają korespondencję firmy." },
