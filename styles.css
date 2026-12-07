@@ -350,3 +350,7 @@ textarea { font: inherit; width: 100%; padding: 9px 10px; border: 1px solid #cfd
 }
 
 .sub-note { display: block; color: var(--muted); font-size: 13px; }
+@media (min-width: 641px) {
+  #eList th:nth-child(1) { width: 13% !important; } #eList th:nth-child(2) { width: 43% !important; }
+  #eList th:nth-child(3) { width: 14% !important; } #eList th:nth-child(4) { width: 16% !important; } #eList th:nth-child(5) { width: 14% !important; }
+}
