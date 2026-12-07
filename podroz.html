@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<!--HEAD-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://kwllgomituekhxgregkp.supabase.co https://wl-api.mf.gov.pl; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#10213a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<!--/HEAD-->
+<title>Podróż służbowa – rozliczenie delegacji krajowej 2026, dieta, kilometrówka | ZyskWFirmie</title>
+<meta name="description" content="Zaplanuj podróż służbową i rozlicz delegację krajową: dieta 45 zł, posiłki, noclegi, ryczałty, kilometrówka. Wydruk dla księgowej i szybkie linki do wyszukiwarek połączeń i noclegów. Bezpłatnie.">
+<link rel="canonical" href="https://zyskwfirmie.pl/podroz.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="ZyskWFirmie">
+<meta property="og:url" content="https://zyskwfirmie.pl/podroz.html">
+<meta property="og:title" content="Podróż służbowa – plan i rozliczenie delegacji">
+<meta property="og:description" content="Dieta, posiłki, noclegi, ryczałty i kilometrówka policzone automatycznie. Wydruk dla księgowej.">
+<meta property="og:image" content="https://zyskwfirmie.pl/og.png">
+</head>
+<body class="podroz-page">
+<!--HEADER:podroz-->
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+  <button type="button" class="navtoggle" id="navToggle" aria-expanded="false" aria-controls="mainnav">Menu</button>
+  <nav class="mainnav" id="mainnav" aria-label="Główne menu">
+    <a href="./#narzedzia" data-p="index">Narzędzia</a>
+    <a href="przelew.html" data-p="przelew">Sprawdź przed przelewem</a>
+    <a href="teczka.html" data-p="teczka">Teczka awaryjna</a>
+    <a href="terminy.html" data-p="terminy">Terminy</a>
+    <a href="podroz.html" data-p="podroz" aria-current="page">Delegacje</a>
+    <a href="kopie-zapasowe.html" data-p="backup">Kopie zapasowe</a>
+    <a href="bezpieczenstwo.html" data-p="sec">Bezpieczeństwo M365</a>
+  </nav>
+</div></header>
+<!--/HEADER-->
+
+<main class="wrap" id="tresc">
+  <section class="page-head">
+    <p class="kicker">Podróż służbowa</p>
+    <h1>Zaplanuj wyjazd i rozlicz delegację bez liczenia na kartce</h1>
+    <p class="lead">Wpisz trasę i godziny – policzymy dietę, potrącenia za posiłki, noclegi, ryczałty i kilometrówkę według przepisów dla delegacji krajowej. Wynik wydrukujesz albo zapiszesz jako PDF dla księgowej.</p>
+  </section>
+
+  <div class="privacy"><b>Dane zostają u Ciebie.</b> Rozliczenie liczy się w przeglądarce i nigdzie nie jest wysyłane ani zapisywane.</div>
+
+  <section class="card">
+    <h2>1. Wyjazd</h2>
+    <div class="adv-grid">
+      <div><label for="dWho">Kto jedzie</label><input id="dWho" placeholder="imię i nazwisko"></div>
+      <div><label for="dPurpose">Cel wyjazdu</label><input id="dPurpose" placeholder="np. spotkanie z klientem"></div>
+      <div><label for="dFrom">Skąd</label><input id="dFrom" placeholder="np. Lublin"></div>
+      <div><label for="dTo">Dokąd</label><input id="dTo" placeholder="np. Kraków"></div>
+      <div><label for="dStart">Wyjazd (data i godzina)</label><input id="dStart" type="datetime-local"></div>
+      <div><label for="dEnd">Powrót (data i godzina)</label><input id="dEnd" type="datetime-local"></div>
+    </div>
+    <div class="row-actions" id="dLinks"></div>
+    <p class="hint">Linki otwierają wyszukiwarki z wpisaną trasą i datami. Nie bierzemy prowizji od rezerwacji.</p>
+  </section>
+
+  <section class="card">
+    <h2>2. Przejazd</h2>
+    <div class="adv-grid">
+      <div><label for="dMode">Środek transportu</label>
+        <select id="dMode"><option value="pub">pociąg / autobus / samolot (bilety)</option><option value="car">prywatny samochód (kilometrówka)</option><option value="company">samochód firmowy</option></select></div>
+      <div><label for="dTickets">Bilety / paliwo do auta firmowego (zł)</label><input id="dTickets" inputmode="decimal" placeholder="0"></div>
+      <div class="car-only"><label for="dKm">Przejechane kilometry</label><input id="dKm" inputmode="decimal" placeholder="np. 540"></div>
+      <div class="car-only"><label for="dCar">Pojazd</label>
+        <select id="dCar"><option value="1.15">samochód osobowy, silnik powyżej 900 cm³ (1,15 zł/km)</option><option value="0.89">samochód osobowy, silnik do 900 cm³ (0,89 zł/km)</option><option value="0.69">motocykl (0,69 zł/km)</option><option value="0.42">motorower (0,42 zł/km)</option></select></div>
+    </div>
+    <label class="checkline"><input type="checkbox" id="dLocal"><span><b>Ryczałt na dojazdy komunikacją miejską</b><small>20% diety za każdą rozpoczętą dobę, jeśli nie korzystasz z bezpłatnego środka transportu na miejscu</small></span></label>
+  </section>
+
+  <section class="card">
+    <h2>3. Noclegi i posiłki</h2>
+    <div class="adv-grid">
+      <div><label for="dHotel">Noclegi z rachunkiem – łączna kwota (zł)</label><input id="dHotel" inputmode="decimal" placeholder="0"></div>
+      <div><label for="dHotelN">Liczba nocy z rachunkiem</label><input id="dHotelN" inputmode="numeric" placeholder="0"></div>
+      <div><label for="dNoBill">Noce bez rachunku (ryczałt)</label><input id="dNoBill" inputmode="numeric" placeholder="0"></div>
+    </div>
+    <p class="hint">Zapewnione posiłki (np. śniadanie w hotelu, obiad u klienta) zmniejszają dietę:</p>
+    <div class="adv-grid">
+      <div><label for="dB">Śniadania (−25% diety)</label><input id="dB" inputmode="numeric" placeholder="0"></div>
+      <div><label for="dL">Obiady (−50% diety)</label><input id="dL" inputmode="numeric" placeholder="0"></div>
+      <div><label for="dS">Kolacje (−25% diety)</label><input id="dS" inputmode="numeric" placeholder="0"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4. Inne koszty i zaliczka</h2>
+    <div class="adv-grid">
+      <div><label for="dOther">Inne udokumentowane koszty (zł)</label><input id="dOther" inputmode="decimal" placeholder="np. parking, opłaty za autostradę"></div>
+      <div><label for="dOtherNote">Czego dotyczą</label><input id="dOtherNote" placeholder="np. parking 40 zł, A4 37 zł"></div>
+      <div><label for="dAdvance">Otrzymana zaliczka (zł)</label><input id="dAdvance" inputmode="decimal" placeholder="0"></div>
+      <div><label for="dDiet">Stawka diety (zł)</label><input id="dDiet" inputmode="decimal" value="45"></div>
+    </div>
+    <p class="hint">Stawki według przepisów na grudzień 2026: dieta 45 zł, ryczałt za nocleg 67,50 zł, limit hotelu 900 zł za dobę. Jeśli przepisy się zmienią, popraw stawkę diety – reszta przeliczy się sama.</p>
+  </section>
+
+  <section class="card result" id="dResult">
+    <h2>Rozliczenie</h2>
+    <div class="table-scroll"><table class="plan" id="dTable"></table></div>
+    <div id="dNotes"></div>
+    <div class="row-actions no-print"><button type="button" class="btn btn-primary" id="dPrint">Drukuj / zapisz jako PDF</button></div>
+  </section>
+
+  <section class="section no-print">
+    <div class="section-head"><h2>Przed wyjazdem</h2></div>
+    <div class="honest">
+      <div class="card"><h3>Polecenie wyjazdu</h3><p class="hint">Pracownik powinien mieć polecenie wyjazdu służbowego (cel, miejsce, termin). Przy jednoosobowej firmie wystarczy notatka z celem wyjazdu w dokumentach firmy.</p></div>
+      <div class="card"><h3>Rachunki na firmę</h3><p class="hint">Przy rezerwacji podawaj dane firmy i NIP – faktura za hotel czy bilet od razu trafi do kosztów.</p></div>
+      <div class="card"><h3>Dostęp poza biurem</h3><p class="hint">Sprawdź, czy masz dostęp do poczty, bankowości i plików z telefonu lub laptopa – i czy sprzęt jest zabezpieczony hasłem.</p></div>
+    </div>
+    <p class="hint">Zasady liczenia pochodzą z rozporządzenia w sprawie należności przysługujących pracownikowi z tytułu podróży służbowej. Właściciel jednoosobowej firmy może rozliczać diety w kosztach do tych samych limitów – szczegóły ustal z księgową.</p>
+  </section>
+</main>
+
+<!--FOOTER-->
+<footer class="site-footer"><div class="wrap">
+  <div>
+    <a class="logo" href="./"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+    <p>Praktyczne narzędzia dla małych firm i osób, które dbają o ich IT: koszty, Microsoft 365 i bezpieczeństwo. Niezależni od dostawców – nie bierzemy prowizji i nie mamy reklam.</p>
+  </div>
+  <div><h4>Narzędzia</h4><ul>
+    <li><a href="przelew.html">Sprawdź przed przelewem</a></li>
+    <li><a href="teczka.html">Teczka awaryjna firmy</a></li>
+    <li><a href="terminy.html">Terminy firmy z przypomnieniem</a></li>
+    <li><a href="podroz.html">Podróż służbowa i delegacje</a></li>
+    <li><a href="zgloszenie.html">Zgłoś sprawę IT</a></li>
+    <li><a href="./#kalkulator">Kalkulator abonamentów</a></li>
+    <li><a href="pakiet-m365.html">Doradca Microsoft 365</a></li>
+    <li><a href="bezpieczenstwo.html">Test bezpieczeństwa M365</a></li>
+    <li><a href="kopie-zapasowe.html">Kopie zapasowe</a></li>
+    <li><a href="checklisty.html">Checklisty IT</a></li>
+    <li><a href="szablony.html">Szablony pism</a></li>
+  </ul></div>
+  <div><h4>Informacje</h4><ul>
+    <li><a href="./#jak-zarabiamy">Jak zarabiamy</a></li>
+    <li><a href="./#faq">Najczęstsze pytania</a></li>
+    <li><a href="./#pau">Wspieramy Polska Adventure Ultra</a></li>
+    <li><a href="polityka-prywatnosci.html">Polityka prywatności</a></li>
+    <li><a href="mailto:kontakt@zyskwfirmie.pl">kontakt@zyskwfirmie.pl</a></li>
+  </ul></div>
+  <p class="fine">Narzędzia mają charakter informacyjny – wyniki to szacunki na podstawie wpisanych danych, a decyzje podejmujesz samodzielnie. Szablony pism to wzory, nie porada prawna. Microsoft 365 jest znakiem towarowym Microsoft Corporation; ZyskWFirmie nie jest powiązane z Microsoft ani z żadnym dostawcą. ZyskWFirmie wspiera wyzwanie <a href="https://polskaadventureultra.pl/" target="_blank" rel="noopener">Polska Adventure Ultra</a>.</p>
+</div></footer>
+<!--/FOOTER-->
+<script src="common.js"></script>
+<script src="calc.js"></script>
+<script src="podroz.js"></script>
+</body>
+</html>

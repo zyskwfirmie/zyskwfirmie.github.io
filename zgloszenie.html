@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<!--HEAD-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://kwllgomituekhxgregkp.supabase.co https://wl-api.mf.gov.pl; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#10213a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<!--/HEAD-->
+<title>Zgłoś sprawę IT – naprawa sprzętu, poczta, sieć, strona, program na zamówienie | ZyskWFirmie</title>
+<meta name="description" content="Pomoc IT dla małych firm: zdalnie w całej Polsce, na miejscu w Lublinie i okolicach. Naprawa sprzętu, sieć w biurze, poczta i Microsoft 365, kopie zapasowe, strona, program na zamówienie. Wycena przed rozpoczęciem pracy.">
+<link rel="canonical" href="https://zyskwfirmie.pl/zgloszenie.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="ZyskWFirmie">
+<meta property="og:url" content="https://zyskwfirmie.pl/zgloszenie.html">
+<meta property="og:title" content="Zgłoś sprawę IT – pomoc dla małych firm">
+<meta property="og:description" content="Zdalnie w całej Polsce, na miejscu w Lublinie i okolicach. Wycena przed rozpoczęciem pracy.">
+<meta property="og:image" content="https://zyskwfirmie.pl/og.png">
+</head>
+<body>
+<!--HEADER:zgloszenie-->
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+  <button type="button" class="navtoggle" id="navToggle" aria-expanded="false" aria-controls="mainnav">Menu</button>
+  <nav class="mainnav" id="mainnav" aria-label="Główne menu">
+    <a href="./#narzedzia" data-p="index">Narzędzia</a>
+    <a href="przelew.html" data-p="przelew">Sprawdź przed przelewem</a>
+    <a href="teczka.html" data-p="teczka">Teczka awaryjna</a>
+    <a href="terminy.html" data-p="terminy">Terminy</a>
+    <a href="podroz.html" data-p="podroz">Delegacje</a>
+    <a href="kopie-zapasowe.html" data-p="backup">Kopie zapasowe</a>
+    <a href="bezpieczenstwo.html" data-p="sec">Bezpieczeństwo M365</a>
+  </nav>
+</div></header>
+<!--/HEADER-->
+
+<main class="wrap" id="tresc">
+  <section class="page-head">
+    <p class="kicker">Pomoc IT</p>
+    <h1>Zgłoś sprawę IT</h1>
+    <p class="lead">Coś nie działa albo potrzebujesz czegoś nowego? Opisz sprawę – odpowiemy z propozycją: co możesz zrobić samodzielnie, ile będzie kosztować pomoc albo komu warto ją zlecić.</p>
+  </section>
+
+  <div class="honest">
+    <div class="card"><h3>Zdalnie – cała Polska</h3><p class="hint">Poczta i Microsoft 365, konfiguracja komputerów, kopie zapasowe, bezpieczeństwo, strona internetowa, programy na zamówienie.</p></div>
+    <div class="card"><h3>Na miejscu – Lublin i okolice</h3><p class="hint">Naprawa i serwis komputerów, laptopów i drukarek, sieć i Wi-Fi w biurze, instalacja sprzętu.</p></div>
+    <div class="card"><h3>Najpierw wycena</h3><p class="hint">Za przyjęcie zgłoszenia i wycenę nic nie płacisz. Praca zaczyna się dopiero po Twojej akceptacji kosztu.</p></div>
+  </div>
+
+  <section class="card">
+    <h2>Twoja sprawa</h2>
+    <div class="adv-grid">
+      <div><label for="zType">Czego dotyczy</label>
+        <select id="zType">
+          <option>Naprawa lub serwis sprzętu</option><option>Sieć, internet, Wi-Fi w biurze</option><option>Poczta, Microsoft 365, Google</option>
+          <option>Kopie zapasowe i odzyskiwanie danych</option><option>Bezpieczeństwo (konta, hasła, podejrzane wiadomości)</option>
+          <option>Strona internetowa lub sklep</option><option>Program lub automatyzacja na zamówienie</option><option>Dobór i zakup sprzętu</option><option>Inne</option>
+        </select></div>
+      <div><label for="zMode">Forma pomocy</label>
+        <select id="zMode"><option>Zdalnie</option><option>Na miejscu (Lublin i okolice)</option><option>Nie wiem – doradźcie</option></select></div>
+      <div><label for="zUrgent">Jak pilne</label>
+        <select id="zUrgent"><option>Może poczekać kilka dni</option><option>W tym tygodniu</option><option>Pilne – firma nie może pracować</option></select></div>
+      <div><label for="zCity">Miejscowość</label><input id="zCity" placeholder="np. Lublin, Świdnik"></div>
+    </div>
+    <label for="zDesc">Opis</label>
+    <textarea id="zDesc" rows="5" placeholder="Co się dzieje, od kiedy, jakiego sprzętu lub programu dotyczy, ile osób w firmie. Nie wpisuj haseł."></textarea>
+    <h3 class="mt">Kontakt</h3>
+    <div class="adv-grid">
+      <div><label for="zName">Imię</label><input id="zName" autocomplete="given-name"></div>
+      <div><label for="zFirm">Firma (opcjonalnie)</label><input id="zFirm" autocomplete="organization"></div>
+      <div><label for="zPhone">Telefon (opcjonalnie)</label><input id="zPhone" type="tel" autocomplete="tel"></div>
+      <div><label for="zPref">Preferowany kontakt</label><select id="zPref"><option>E-mail</option><option>Telefon</option></select></div>
+    </div>
+    <label class="checkline"><input type="checkbox" id="zShare"><span><b>Zgadzam się na przekazanie zgłoszenia zaufanemu wykonawcy</b><small>jeśli sprawę lepiej zrobi współpracujący z nami fachowiec – zawsze powiemy kto to i ile to kosztuje, zanim cokolwiek zacznie</small></span></label>
+    <div class="row-actions">
+      <button type="button" class="btn btn-primary" id="zSend">Wyślij zgłoszenie e-mailem</button>
+      <button type="button" class="btn btn-ghost" id="zCopy">Skopiuj treść</button>
+    </div>
+    <p class="msg" id="zMsg" role="status"></p>
+    <p class="hint">Przycisk otworzy Twój program pocztowy z gotową wiadomością na kontakt@zyskwfirmie.pl – sprawdzasz ją i wysyłasz sam. Odpowiadamy w dni robocze. Zasady przetwarzania danych: <a href="polityka-prywatnosci.html#zgloszenia">polityka prywatności</a>.</p>
+  </section>
+
+  <section class="card note-warn">
+    <h2>Podejrzewasz atak?</h2>
+    <p>Jeśli pliki nagle zostały zaszyfrowane, ktoś przejął konto albo z Twojej poczty wychodzą dziwne wiadomości: odłącz komputer od sieci (nie wyłączaj go), zmień hasło do poczty z innego urządzenia i zgłoś incydent do CERT Polska na <a href="https://incydent.cert.pl/" target="_blank" rel="noopener">incydent.cert.pl</a>. Potem napisz do nas.</p>
+  </section>
+</main>
+
+<!--FOOTER-->
+<footer class="site-footer"><div class="wrap">
+  <div>
+    <a class="logo" href="./"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+    <p>Praktyczne narzędzia dla małych firm i osób, które dbają o ich IT: koszty, Microsoft 365 i bezpieczeństwo. Niezależni od dostawców – nie bierzemy prowizji i nie mamy reklam.</p>
+  </div>
+  <div><h4>Narzędzia</h4><ul>
+    <li><a href="przelew.html">Sprawdź przed przelewem</a></li>
+    <li><a href="teczka.html">Teczka awaryjna firmy</a></li>
+    <li><a href="terminy.html">Terminy firmy z przypomnieniem</a></li>
+    <li><a href="podroz.html">Podróż służbowa i delegacje</a></li>
+    <li><a href="zgloszenie.html">Zgłoś sprawę IT</a></li>
+    <li><a href="./#kalkulator">Kalkulator abonamentów</a></li>
+    <li><a href="pakiet-m365.html">Doradca Microsoft 365</a></li>
+    <li><a href="bezpieczenstwo.html">Test bezpieczeństwa M365</a></li>
+    <li><a href="kopie-zapasowe.html">Kopie zapasowe</a></li>
+    <li><a href="checklisty.html">Checklisty IT</a></li>
+    <li><a href="szablony.html">Szablony pism</a></li>
+  </ul></div>
+  <div><h4>Informacje</h4><ul>
+    <li><a href="./#jak-zarabiamy">Jak zarabiamy</a></li>
+    <li><a href="./#faq">Najczęstsze pytania</a></li>
+    <li><a href="./#pau">Wspieramy Polska Adventure Ultra</a></li>
+    <li><a href="polityka-prywatnosci.html">Polityka prywatności</a></li>
+    <li><a href="mailto:kontakt@zyskwfirmie.pl">kontakt@zyskwfirmie.pl</a></li>
+  </ul></div>
+  <p class="fine">Narzędzia mają charakter informacyjny – wyniki to szacunki na podstawie wpisanych danych, a decyzje podejmujesz samodzielnie. Szablony pism to wzory, nie porada prawna. Microsoft 365 jest znakiem towarowym Microsoft Corporation; ZyskWFirmie nie jest powiązane z Microsoft ani z żadnym dostawcą. ZyskWFirmie wspiera wyzwanie <a href="https://polskaadventureultra.pl/" target="_blank" rel="noopener">Polska Adventure Ultra</a>.</p>
+</div></footer>
+<!--/FOOTER-->
+<script src="common.js"></script>
+<script src="zgloszenie.js"></script>
+</body>
+</html>

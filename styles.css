@@ -354,3 +354,13 @@ textarea { font: inherit; width: 100%; padding: 9px 10px; border: 1px solid #cfd
   #eList th:nth-child(1) { width: 13% !important; } #eList th:nth-child(2) { width: 43% !important; }
   #eList th:nth-child(3) { width: 14% !important; } #eList th:nth-child(4) { width: 16% !important; } #eList th:nth-child(5) { width: 14% !important; }
 }
+
+.car-only[hidden] { display: none; }
+#dTable caption { text-align: left; font-weight: 700; padding: 0 0 8px; }
+#dTable td:last-child { text-align: right; white-space: nowrap; }
+@media (max-width: 640px) { #dTable td:last-child { text-align: left; white-space: normal; } }
+.card.pau { border-left: 4px solid #b5452b; }
+@media print { body.podroz-page main > *:not(#dResult) { display: none !important; } #dTable td { display: table-cell !important; } }
+
+.card.note-warn { border-left: 4px solid #b7832f; background: #fffdf8; }
+.honest + .card { margin-top: 18px; }
