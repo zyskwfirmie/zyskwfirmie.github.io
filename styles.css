@@ -364,3 +364,17 @@ textarea { font: inherit; width: 100%; padding: 9px 10px; border: 1px solid #cfd
 
 .card.note-warn { border-left: 4px solid #b7832f; background: #fffdf8; }
 .honest + .card { margin-top: 18px; }
+
+/* Oszustwa */
+.scams { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-top: 14px; }
+.scam[hidden] { display: none; }
+.scam h3 { margin: 2px 0 8px; }
+.scam ul { margin: 4px 0 10px; padding-left: 20px; }
+.scam-ch { font-size: 12px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--accent); margin: 0; }
+.scam-h { font-weight: 700; margin: 12px 0 2px; font-size: 14.5px; }
+.rules ol, #co-robic ol { padding-left: 22px; } .rules li, #co-robic li { margin-bottom: 6px; }
+@media print {
+  body.print-cheat main > section:not(.rules):not(#co-robic) { display: none !important; }
+  body.print-cheat .page-head { display: block !important; }
+  .scam { break-inside: avoid; }
+}
