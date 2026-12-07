@@ -4,7 +4,7 @@ import re, pathlib
 root = pathlib.Path(__file__).parent
 part = lambda n: (root / "_szablon" / n).read_text(encoding="utf-8").rstrip("\n")
 H, F, HD = part("header.html"), part("footer.html"), part("head.html")
-for p in ["index.html", "pakiet-m365.html", "bezpieczenstwo.html", "checklisty.html", "szablony.html", "kopie-zapasowe.html", "przelew.html", "teczka.html", "terminy.html", "podroz.html", "zgloszenie.html"]:
+for p in ["index.html", "pakiet-m365.html", "bezpieczenstwo.html", "checklisty.html", "szablony.html", "kopie-zapasowe.html", "przelew.html", "teczka.html", "terminy.html", "podroz.html", "zgloszenie.html", "oszustwa.html"]:
     f = root / p
     if not f.exists(): continue
     s = f.read_text(encoding="utf-8")
