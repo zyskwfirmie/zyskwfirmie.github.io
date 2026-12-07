@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<!--HEAD-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://kwllgomituekhxgregkp.supabase.co https://wl-api.mf.gov.pl https://dns.google https://observatory-api.mdn.mozilla.net https://www.googleapis.com; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#10213a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<!--/HEAD-->
+<title>Strefa rolnika – kalendarz terminów, oszustwa na rolników, checklista gospodarstwa | ZyskWFirmie</title>
+<meta name="description" content="Dla rolników: kalendarz terminów (KRUS, podatek rolny, dopłaty ARiMR, zwrot akcyzy) z przypomnieniem w telefonie, najczęstsze oszustwa na rolników i checklista „Gospodarstwo w porządku”. Bezpłatnie.">
+<link rel="canonical" href="https://zyskwfirmie.pl/rolnicy.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="ZyskWFirmie">
+<meta property="og:url" content="https://zyskwfirmie.pl/rolnicy.html">
+<meta property="og:title" content="Strefa rolnika – terminy, oszustwa, checklista">
+<meta property="og:description" content="Terminy KRUS, podatku rolnego, dopłat i akcyzy w kalendarzu telefonu. Oszustwa na rolników. Checklista gospodarstwa.">
+<meta property="og:image" content="https://zyskwfirmie.pl/og.png">
+</head>
+<body>
+<!--HEADER:rolnicy-->
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+  <button type="button" class="navtoggle" id="navToggle" aria-expanded="false" aria-controls="mainnav">Menu</button>
+  <nav class="mainnav" id="mainnav" aria-label="Główne menu">
+    <a href="./#narzedzia" data-p="index">Narzędzia</a>
+    <a href="przelew.html" data-p="przelew">Przed przelewem</a>
+    <a href="oszustwa.html" data-p="oszustwa">Oszustwa</a>
+    <a href="teczka.html" data-p="teczka">Teczka awaryjna</a>
+    <a href="terminy.html" data-p="terminy">Terminy</a>
+    <a href="podroz.html" data-p="podroz">Delegacje</a>
+    <a href="kopie-zapasowe.html" data-p="backup">Kopie</a>
+    <a href="bezpieczenstwo.html" data-p="sec">Microsoft 365</a>
+  </nav>
+</div></header>
+<!--/HEADER-->
+
+<main class="wrap" id="tresc">
+  <section class="page-head">
+    <p class="kicker">Strefa rolnika</p>
+    <h1>Gospodarstwo to też firma – terminy, oszustwa i porządek w papierach</h1>
+    <p class="lead">Najważniejsze terminy roku z przypomnieniem w telefonie, oszustwa, na które najczęściej trafiają rolnicy, i krótka lista rzeczy, które warto mieć w porządku.</p>
+  </section>
+
+  <div class="tabs no-print" role="tablist" id="rTabs">
+    <button type="button" role="tab" aria-selected="true" data-t="kalendarz">Kalendarz rolnika</button>
+    <button type="button" role="tab" aria-selected="false" data-t="oszustwa">Oszustwa na rolników</button>
+    <button type="button" role="tab" aria-selected="false" data-t="checklista">Gospodarstwo w porządku</button>
+  </div>
+
+  <section class="card checklist cal-select rtab" id="kalendarz">
+    <h2>Kalendarz rolnika 2027</h2>
+    <p class="hint">Zaznacz terminy, które Cię dotyczą, i dodaj je do kalendarza w telefonie lub komputerze. Przypomnienie przyjdzie kilka dni wcześniej – tak jak każde inne wydarzenie.</p>
+    <ul>
+      <li><label><input type="checkbox" checked data-cal="krus"><span>Składki KRUS za kwartał<small>31.01 · 30.04 · 31.07 · 31.10 · przypomnienie 7 dni wcześniej<br>Ostatni dzień pierwszego miesiąca kwartału. Gdy wypada w dzień wolny – pierwszy dzień roboczy po nim.</small></span></label></li>
+      <li><label><input type="checkbox" checked data-cal="rolny"><span>Rata podatku rolnego<small>15.03 · 15.05 · 15.09 · 15.11 · przypomnienie 5 dni wcześniej<br>Cztery raty w roku. Jeśli podatek nie przekracza 100 zł – całość do 15 marca.</small></span></label></li>
+      <li><label><input type="checkbox" checked data-cal="doplaty"><span>Wniosek o dopłaty bezpośrednie (ARiMR, eWniosekPlus)<small>15.03 · przypomnienie 14 dni wcześniej · <b>termin do potwierdzenia</b><br>Start naboru zwykle 15 marca. Termin końcowy zwykle 15 maja – w 2026 r. przedłużono go do 1 czerwca. Sprawdź ogłoszenie ARiMR na 2027 r.</small></span></label></li>
+      <li><label><input type="checkbox" checked data-cal="doplaty2"><span>Ostatni dzwonek: wniosek o dopłaty (sprawdź termin ARiMR)<small>15.05 · przypomnienie 10 dni wcześniej · <b>termin do potwierdzenia</b><br>Po terminie można złożyć wniosek jeszcze przez 25 dni, ale za każdy dzień opóźnienia płatność jest niższa o 1%.</small></span></label></li>
+      <li><label><input type="checkbox" checked data-cal="akcyza"><span>Zwrot akcyzy za paliwo rolnicze – nabór<small>01.02 · przypomnienie 7 dni wcześniej · <b>termin do potwierdzenia</b><br>Zapowiadany od 2027 r. jeden nabór w roku, w lutym (wcześniej: luty i sierpień). Zbieraj faktury za paliwo. Sprawdź ogłoszenie w urzędzie gminy.</small></span></label></li>
+    </ul>
+    <div class="row-actions no-print">
+      <button type="button" class="btn btn-primary" id="rIcs">Pobierz do kalendarza (.ics)</button>
+      <a class="btn btn-ghost" href="terminy.html">Dodaj własne terminy (OC, przeglądy) →</a>
+    </div>
+    <p class="msg" id="rMsg" role="status"></p>
+    <p class="hint">Jak dodać plik do Kalendarza Google, Outlooka lub telefonu – instrukcja w <a href="terminy.html">Terminach firmy</a>. Terminy oznaczone „do potwierdzenia” zależą od ogłoszeń na dany rok – sprawdź je na stronach ARiMR (gov.pl/arimr) lub w urzędzie gminy. Stan: grudzień 2026.</p>
+  </section>
+
+  <section class="rtab hidden" id="oszustwa">
+    <div class="scams">
+    <article class="card scam">
+      <h3>SMS „z ARiMR” o dopłacie lub zwrocie</h3><p>SMS lub e-mail: „Twoja dopłata została wstrzymana”, „odbierz zwrot akcyzy”, z linkiem do „potwierdzenia danych”. Strona wygląda jak rządowa, a przejmuje logowanie do banku.</p>
+      <p class="scam-h">Po czym poznać</p><ul><li>link do strony innej niż gov.pl lub arimr.gov.pl</li><li>prośba o logowanie do banku lub dane karty</li><li>pośpiech: „masz 24 godziny”</li></ul>
+      <p class="scam-h">Co zrobić</p><p>ARiMR nie wysyła linków do logowania w SMS-ach. Sprawdź sprawę w eWniosekPlus lub zadzwoń do biura powiatowego ARiMR. Podejrzany SMS przekaż na numer <b>8080</b>.</p>
+    </article>
+    <article class="card scam">
+      <h3>Fałszywy kupujący zboże, zwierzęta lub maszynę</h3><p>Kupujący z ogłoszenia płaci „przelewem z innego banku”, przysyła potwierdzenie i wysyła transport po towar, zanim pieniądze dotrą. Albo przelewa „za dużo” i prosi o zwrot różnicy.</p>
+      <p class="scam-h">Po czym poznać</p><ul><li>potwierdzenie przelewu zamiast pieniędzy na koncie</li><li>nadpłata i prośba o zwrot</li><li>nieznana firma, brak NIP lub NIP z innej branży</li></ul>
+      <p class="scam-h">Co zrobić</p><p>Wydaj towar dopiero, gdy pieniądze są na Twoim koncie – sprawdź w aplikacji banku, nie w przesłanym potwierdzeniu. Firmę kupującą sprawdź w <a href="przelew.html">Sprawdź przed przelewem</a>.</p>
+    </article>
+    <article class="card scam">
+      <h3>„Okazyjne” nawozy, środki ochrony roślin, pasze</h3><p>Ogłoszenie lub telefon z ceną wyraźnie niższą niż w składach. Przedpłata 100%, „ostatnia partia”, dostawa „za kilka dni” – która nigdy nie przychodzi. Czasem towar przychodzi, ale jest podrobiony.</p>
+      <p class="scam-h">Po czym poznać</p><ul><li>cena dużo niższa niż wszędzie</li><li>tylko przedpłata, konto prywatne lub zagraniczne</li><li>brak danych firmy, nowa strona internetowa</li></ul>
+      <p class="scam-h">Co zrobić</p><p>Kupuj u znanych dystrybutorów. Sprzedawcę sprawdź na białej liście VAT. Środki ochrony roślin muszą mieć polską etykietę i zezwolenie – podróbki mogą zniszczyć uprawę.</p>
+    </article>
+    <article class="card scam">
+      <h3>Fałszywa sprzedaż maszyny rolniczej</h3><p>Ciągnik lub maszyna w bardzo dobrej cenie, „sprzedawca za granicą”, transport przez „firmę spedycyjną” po wpłacie zaliczki.</p>
+      <p class="scam-h">Po czym poznać</p><ul><li>sprzedawca nie może pokazać maszyny na miejscu</li><li>zaliczka na transport lub „depozyt”</li><li>rozmowa tylko przez komunikator lub e-mail</li></ul>
+      <p class="scam-h">Co zrobić</p><p>Nie płać za maszynę, której nie widziałeś. Sprawdź numer seryjny i dokumenty. Zaliczka na „transport z zagranicy” to typowe oszustwo.</p>
+    </article>
+    <article class="card scam">
+      <h3>Podszywanie się pod KRUS, urząd lub bank</h3><p>Telefon „z KRUS” lub „z banku” o zaległości, nadpłacie albo świadczeniu, do którego trzeba „potwierdzić dane” lub zainstalować aplikację.</p>
+      <p class="scam-h">Po czym poznać</p><ul><li>prośba o kod BLIK, hasło lub kod z SMS</li><li>namawianie do instalacji programu</li><li>groźba blokady konta lub świadczenia</li></ul>
+      <p class="scam-h">Co zrobić</p><p>Rozłącz się i zadzwoń sam na numer z oficjalnej strony KRUS lub z karty banku. Więcej sposobów oszustów: <a href="oszustwa.html">Oszustwa na firmy</a>.</p>
+    </article>
+    </div>
+  </section>
+
+  <section class="card checklist rtab hidden" id="checklista">
+    <h2>Gospodarstwo w porządku</h2>
+    <p class="hint" id="rProgress"></p>
+    <h3>Dostęp do systemów</h3><ul>
+      <li><label><input type="checkbox"><span>Masz profil zaufany lub e-dowód<small>potrzebny do eWniosekPlus, e-Urzędu Skarbowego i wielu spraw w gminie</small></span></label></li>
+      <li><label><input type="checkbox"><span>Logujesz się do eWniosekPlus (ARiMR) bez pomocy<small>albo wiesz, kto Ci pomaga i czy ma do tego pełnomocnictwo</small></span></label></li>
+      <li><label><input type="checkbox"><span>Masz konto w eKRUS<small>sprawdzisz tam składki i świadczenia bez jeżdżenia do placówki</small></span></label></li>
+    </ul>
+    <h3>Dokumenty</h3><ul>
+      <li><label><input type="checkbox"><span>Umowy dzierżawy są aktualne i masz ich kopie<small>papierowe w jednym miejscu, zdjęcia lub skany w drugim</small></span></label></li>
+      <li><label><input type="checkbox"><span>Faktury za paliwo zbierasz na bieżąco<small>potrzebne do zwrotu akcyzy – trzymaj je w jednym segregatorze</small></span></label></li>
+      <li><label><input type="checkbox"><span>Masz kopie map, wniosków i decyzji ARiMR<small>z ostatnich lat – przydają się przy kontrolach i korektach</small></span></label></li>
+      <li><label><input type="checkbox"><span>Zwierzęta zgłaszasz do ARiMR w terminie<small>zwykle w ciągu 7 dni od zdarzenia (urodzenie, zakup, sprzedaż, padnięcie)</small></span></label></li>
+    </ul>
+    <h3>Gdy gospodarza zabraknie</h3><ul>
+      <li><label><input type="checkbox"><span>Ktoś zaufany wie, gdzie są dokumenty i hasła<small>najlepiej w <a href="teczka.html">Teczce awaryjnej</a> – bez wpisywania haseł</small></span></label></li>
+      <li><label><input type="checkbox"><span>Jest osoba, która może złożyć wniosek lub sprzedać płody<small>pełnomocnictwo w ARiMR i w banku warto ustanowić zawczasu</small></span></label></li>
+      <li><label><input type="checkbox"><span>Ubezpieczenia są aktualne<small>obowiązkowe OC rolnika i ubezpieczenie budynków; terminy wpisz w <a href="terminy.html">Terminy firmy</a></small></span></label></li>
+    </ul>
+    <h3>Telefon i pieniądze</h3><ul>
+      <li><label><input type="checkbox"><span>Telefon z aplikacją banku ma blokadę ekranu<small>PIN lub odcisk palca – zgubiony telefon to otwarte konto</small></span></label></li>
+      <li><label><input type="checkbox"><span>Nikomu nie podajesz kodów BLIK i SMS<small>ani „pracownikowi banku”, ani „urzędnikowi”</small></span></label></li>
+      <li><label><input type="checkbox"><span>Przed dużym przelewem sprawdzasz konto kontrahenta<small>w <a href="przelew.html">Sprawdź przed przelewem</a> – zwłaszcza przy zakupie maszyn</small></span></label></li>
+    </ul>
+    <div class="row-actions no-print"><button type="button" class="btn btn-ghost" id="rPrint">Drukuj listę</button></div>
+  </section>
+
+  <p class="hint">Informacje mają charakter ogólny. W sprawach dopłat i zgłoszeń rozstrzygają aktualne ogłoszenia ARiMR, KRUS i przepisy.</p>
+</main>
+
+<!--FOOTER-->
+<footer class="site-footer"><div class="wrap">
+  <div>
+    <a class="logo" href="./"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+    <p>Praktyczne narzędzia dla małych firm i osób, które dbają o ich IT: koszty, Microsoft 365 i bezpieczeństwo. Niezależni od dostawców – nie bierzemy prowizji i nie mamy reklam.</p>
+  </div>
+  <div><h4>Narzędzia</h4><ul>
+    <li><a href="przelew.html">Sprawdź przed przelewem</a></li>
+    <li><a href="ksef.html">KSeF 2027 – checklista</a></li>
+    <li><a href="oszustwa.html">Oszustwa na firmy</a></li>
+    <li><a href="domena.html">Sprawdź domenę firmy</a></li>
+    <li><a href="strona.html">Sprawdź stronę firmy</a></li>
+    <li><a href="teczka.html">Teczka awaryjna firmy</a></li>
+    <li><a href="terminy.html">Terminy firmy z przypomnieniem</a></li>
+    <li><a href="podroz.html">Podróż służbowa i delegacje</a></li>
+    <li><a href="auto.html">Auto w firmie – kalkulator</a></li>
+    <li><a href="rolnicy.html">Strefa rolnika</a></li>
+    <li><a href="zgloszenie.html">Zgłoś sprawę IT</a></li>
+    <li><a href="./#kalkulator">Kalkulator abonamentów</a></li>
+    <li><a href="pakiet-m365.html">Doradca Microsoft 365</a></li>
+    <li><a href="bezpieczenstwo.html">Test bezpieczeństwa M365</a></li>
+    <li><a href="kopie-zapasowe.html">Kopie zapasowe</a></li>
+    <li><a href="checklisty.html">Checklisty IT</a></li>
+    <li><a href="szablony.html">Szablony pism</a></li>
+  </ul></div>
+  <div><h4>Informacje</h4><ul>
+    <li><a href="./#jak-zarabiamy">Jak zarabiamy</a></li>
+    <li><a href="./#faq">Najczęstsze pytania</a></li>
+    <li><a href="./#pau">Wspieramy Polska Adventure Ultra</a></li>
+    <li><a href="regulamin.html">Regulamin i usługodawca</a></li>
+    <li><a href="polityka-prywatnosci.html">Polityka prywatności</a></li>
+    <li><a href="mailto:kontakt@zyskwfirmie.pl">kontakt@zyskwfirmie.pl</a></li>
+  </ul></div>
+  <p class="fine">Narzędzia mają charakter informacyjny – wyniki to szacunki na podstawie wpisanych danych, a decyzje podejmujesz samodzielnie. Szablony pism to wzory, nie porada prawna. Microsoft 365 jest znakiem towarowym Microsoft Corporation; ZyskWFirmie nie jest powiązane z Microsoft ani z żadnym dostawcą. ZyskWFirmie wspiera wyzwanie <a href="https://polskaadventureultra.pl/" target="_blank" rel="noopener">Polska Adventure Ultra</a>.</p>
+</div></footer>
+<!--/FOOTER-->
+<script src="common.js"></script>
+<script src="rolnicy-dane.js"></script>
+<script src="rolnicy.js"></script>
+</body>
+</html>
