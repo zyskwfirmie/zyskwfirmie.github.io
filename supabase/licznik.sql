@@ -7,12 +7,12 @@ create table if not exists public.daily_counts (
   kind  text not null,
   n     integer not null default 0,
   primary key (day, kind),
-  constraint daily_counts_kind_chk check (kind in ('visit','calc','send_plan','copy_plan','signup','sec_test','sec_send','example','pdf'))
+  constraint daily_counts_kind_chk check (kind in ('visit','calc','send_plan','copy_plan','signup','sec_test','sec_send','example','pdf','advisor','checklist','template'))
 );
 -- Aktualizacja listy zdarzeń dla istniejącej tabeli (test bezpieczeństwa M365):
 alter table public.daily_counts drop constraint if exists daily_counts_kind_chk;
 alter table public.daily_counts add constraint daily_counts_kind_chk
-  check (kind in ('visit','calc','send_plan','copy_plan','signup','sec_test','sec_send','example','pdf'));
+  check (kind in ('visit','calc','send_plan','copy_plan','signup','sec_test','sec_send','example','pdf','advisor','checklist','template'));
 alter table public.daily_counts enable row level security;
 revoke all on public.daily_counts from public, anon, authenticated;
 
@@ -23,7 +23,7 @@ security definer
 set search_path = public
 as $$
 begin
-  if p_kind not in ('visit','calc','send_plan','copy_plan','signup','sec_test','sec_send','example','pdf') then
+  if p_kind not in ('visit','calc','send_plan','copy_plan','signup','sec_test','sec_send','example','pdf','advisor','checklist','template') then
     return;  -- nieznane zdarzenia ignorujemy po cichu
   end if;
   insert into public.daily_counts (day, kind, n)
@@ -42,5 +42,8 @@ grant execute on function public.track(text) to anon;
 --   sum(n) filter (where kind='copy_plan') as kopiuj_plan,
 --   sum(n) filter (where kind='signup')    as zapisy,
 --   sum(n) filter (where kind='sec_test')  as test_m365,
---   sum(n) filter (where kind='sec_send')  as pakiet_m365
+--   sum(n) filter (where kind='sec_send')  as pakiet_m365,
+--   sum(n) filter (where kind='advisor')   as doradca_m365,
+--   sum(n) filter (where kind='checklist') as checklisty,
+--   sum(n) filter (where kind='template')  as szablony
 -- from public.daily_counts group by day order by day desc;

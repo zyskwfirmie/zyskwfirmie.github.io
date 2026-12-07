@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<!--HEAD-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://kwllgomituekhxgregkp.supabase.co; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#10213a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<!--/HEAD-->
+<title>Doradca pakietu Microsoft 365 – czy przepłacasz za Standard lub Premium? | ZyskWFirmie</title>
+<meta name="description" content="6 pytań: sprawdź, jaki pakiet Microsoft 365 naprawdę potrzebny jest Twojej firmie i ile zaoszczędzisz rocznie, mieszając Basic, Standard i Premium. Za darmo, bez logowania.">
+<link rel="canonical" href="https://zyskwfirmie.pl/pakiet-m365.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="ZyskWFirmie">
+<meta property="og:url" content="https://zyskwfirmie.pl/pakiet-m365.html">
+<meta property="og:title" content="Czy przepłacasz za Microsoft 365? Doradca pakietu – 2 minuty">
+<meta property="og:description" content="Nie każdy pracownik potrzebuje Business Standard. Sprawdź, jaki pakiet wystarczy i ile zaoszczędzisz rocznie.">
+<meta property="og:image" content="https://zyskwfirmie.pl/og.png">
+</head>
+<body>
+<!--HEADER:m365-->
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+  <button type="button" class="navtoggle" id="navToggle" aria-expanded="false" aria-controls="mainnav">Menu</button>
+  <nav class="mainnav" id="mainnav" aria-label="Główne menu">
+    <a href="./#kalkulator" data-p="index">Kalkulator abonamentów</a>
+    <a href="pakiet-m365.html" data-p="m365" aria-current="page">Doradca Microsoft 365</a>
+    <a href="bezpieczenstwo.html" data-p="sec">Test bezpieczeństwa</a>
+    <a href="checklisty.html" data-p="check">Checklisty</a>
+    <a href="szablony.html" data-p="tpl">Szablony pism</a>
+    <a href="./#faq" data-p="faq">Pytania</a>
+  </nav>
+</div></header>
+<!--/HEADER-->
+
+<main class="wrap" id="tresc">
+  <section class="page-head">
+    <span class="eyebrow">Doradca pakietu Microsoft 365</span>
+    <h1>Czy płacisz za Microsoft 365 więcej, niż potrzebujesz?</h1>
+    <p class="lead">Najczęstszy błąd w małych firmach: wszyscy mają ten sam, droższy pakiet. Tymczasem w jednej firmie można łączyć różne pakiety – np. Business Standard tylko dla osób, które pracują w Wordzie i Excelu na komputerze, a Business Basic dla reszty.</p>
+  </section>
+
+  <section class="card" aria-labelledby="adv-h">
+    <h2 id="adv-h">1. Co masz teraz</h2>
+    <div class="adv-grid">
+      <div><label for="aUsers">Ile osób ma licencję Microsoft 365?</label><input id="aUsers" inputmode="numeric" placeholder="np. 8"></div>
+      <div><label for="aPlan">Jaki pakiet mają (większość osób)?</label>
+        <select id="aPlan">
+          <option value="std">Business Standard</option>
+          <option value="prem">Business Premium</option>
+          <option value="basic">Business Basic</option>
+          <option value="e3">Office 365 E3 / Microsoft 365 E3</option>
+          <option value="unk">Nie wiem</option>
+        </select></div>
+      <div><label for="aTerm">Rodzaj umowy</label>
+        <select id="aTerm">
+          <option value="y">roczna (płatna co miesiąc lub z góry)</option>
+          <option value="m">miesięczna (można wypowiedzieć w każdej chwili)</option>
+          <option value="unk">nie wiem</option>
+        </select></div>
+    </div>
+    <p class="hint" id="aPlanHint">Nie wiesz? Pakiet i liczbę licencji znajdziesz na fakturze od Microsoft lub partnera, albo w centrum administracyjnym: Rozliczenia → Twoje produkty.</p>
+
+    <h2>2. Czego Twoja firma naprawdę używa</h2>
+    <fieldset class="q"><legend>Ile osób potrzebuje Worda, Excela, Outlooka zainstalowanych na komputerze?</legend>
+      <p class="hint">Nie chodzi o otwieranie dokumentów – to da się zrobić w przeglądarce (Business Basic ma Word, Excel i Outlook w wersji online). Chodzi o osoby, które pracują na dużych arkuszach, makrach, korespondencji seryjnej albo pracują offline.</p>
+      <input id="aDesktop" inputmode="numeric" placeholder="np. 3"></fieldset>
+    <fieldset class="q"><legend>Czy firma ma służbowe laptopy, które chcesz chronić na wypadek kradzieży lub zgubienia?</legend>
+      <p class="hint">Zdalne wyczyszczenie laptopa, wymuszenie szyfrowania i aktualizacji (Intune), ochrona antywirusowa klasy firmowej (Defender for Business). To jest w Business Premium.</p>
+      <div class="opts"><label><input type="radio" name="aDevices" value="yes"> Tak, to dla nas ważne</label><label><input type="radio" name="aDevices" value="no"> Nie / wystarczy zwykły antywirus</label><label><input type="radio" name="aDevices" value="unk"> Nie wiem</label></div></fieldset>
+    <fieldset class="q"><legend>Czy pracujecie z danymi wrażliwymi lub wymaganiami klientów (np. medyczne, finansowe, audyty, ISO, NIS2)?</legend>
+      <p class="hint">Wtedy przydają się dostęp warunkowy (np. logowanie tylko z firmowych urządzeń) i zaawansowana ochrona poczty – również Business Premium.</p>
+      <div class="opts"><label><input type="radio" name="aSens" value="yes"> Tak</label><label><input type="radio" name="aSens" value="no"> Nie</label><label><input type="radio" name="aSens" value="unk"> Nie wiem</label></div></fieldset>
+    <fieldset class="q"><legend>Czy są skrzynki „wspólne” z licencją, np. biuro@, faktury@, kontakt@?</legend>
+      <p class="hint">Skrzynka współdzielona do 50 GB zwykle nie wymaga licencji – dostęp do niej mają wybrani pracownicy.</p>
+      <div class="opts"><label for="aShared">Ile takich skrzynek ma licencję:</label></div>
+      <input id="aShared" inputmode="numeric" placeholder="0"></fieldset>
+    <fieldset class="q"><legend>Ile licencji mają osoby, które już nie pracują albo w ogóle się nie logują?</legend>
+      <p class="hint">Sprawdzisz w centrum administracyjnym: Raporty → Użycie → Aktywne konta, albo zapytaj, kto naprawdę korzysta.</p>
+      <input id="aInactive" inputmode="numeric" placeholder="0"></fieldset>
+
+    <h2>3. Ceny (możesz poprawić na swoje)</h2>
+    <p class="hint">Wpisaliśmy <b>orientacyjne ceny netto za 1 osobę miesięcznie przy umowie rocznej</b>. Microsoft zmienia ceny, a partnerzy dają różne rabaty – najlepiej przepisz kwoty z faktury. Liczymy zawsze na tym, co wpiszesz.</p>
+    <div class="prices">
+      <div><label for="pBasic">Business Basic (zł)</label><input id="pBasic" inputmode="decimal"></div>
+      <div><label for="pStd">Business Standard (zł)</label><input id="pStd" inputmode="decimal"></div>
+      <div><label for="pPrem">Business Premium (zł)</label><input id="pPrem" inputmode="decimal"></div>
+      <div><label for="pE3">E3 (zł)</label><input id="pE3" inputmode="decimal"></div>
+    </div>
+    <div class="row-actions"><button type="button" class="btn btn-primary" id="aCalc">Pokaż, jaki pakiet wystarczy</button></div>
+  </section>
+
+  <section class="card result" id="aResult" aria-live="polite">
+    <h2>Twój wynik</h2>
+    <div class="compare">
+      <div><div class="lbl">Płacisz teraz</div><div class="val" id="rNow">–</div><div class="hint" id="rNowD"></div></div>
+      <div class="rec"><div class="lbl">Po dopasowaniu pakietów</div><div class="val" id="rNew">–</div><div class="hint" id="rNewD"></div></div>
+      <div><div class="lbl">Oszczędność</div><div class="val" id="rSave">–</div><div class="hint" id="rSaveD"></div></div>
+    </div>
+    <ul class="findings" id="rList"></ul>
+    <div class="result-actions">
+      <button type="button" class="btn btn-ghost" id="aPrint">📄 Zapisz wynik jako PDF</button>
+      <a class="btn btn-ghost" href="szablony.html?t=licencje">Pismo do partnera: zmniejszenie licencji →</a>
+    </div>
+  </section>
+
+  <div class="note">Zmiany pakietu w umowie rocznej zwykle zrobisz przy odnowieniu (podwyższyć pakiet można w trakcie, obniżyć – zwykle dopiero przy odnowieniu). Przed obniżeniem pakietu sprawdź, czy nikt nie korzysta z funkcji, które znikną (np. aplikacje na komputerze, webinary w Teams, Intune).</div>
+</main>
+
+<!--FOOTER-->
+<footer class="site-footer"><div class="wrap">
+  <div>
+    <a class="logo" href="./"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+    <p>Praktyczne narzędzia dla małych firm bez informatyka na etacie: koszty IT, Microsoft 365 i bezpieczeństwo. Niezależni od dostawców – nie bierzemy prowizji i nie mamy reklam.</p>
+  </div>
+  <div><h4>Narzędzia</h4><ul>
+    <li><a href="./#kalkulator">Kalkulator abonamentów</a></li>
+    <li><a href="pakiet-m365.html">Doradca Microsoft 365</a></li>
+    <li><a href="bezpieczenstwo.html">Test bezpieczeństwa M365</a></li>
+    <li><a href="checklisty.html">Checklisty IT</a></li>
+    <li><a href="szablony.html">Szablony pism</a></li>
+  </ul></div>
+  <div><h4>Informacje</h4><ul>
+    <li><a href="./#jak-zarabiamy">Jak zarabiamy</a></li>
+    <li><a href="./#faq">Najczęstsze pytania</a></li>
+    <li><a href="polityka-prywatnosci.html">Polityka prywatności</a></li>
+    <li><a href="mailto:kontakt@zyskwfirmie.pl">kontakt@zyskwfirmie.pl</a></li>
+  </ul></div>
+  <p class="fine">Narzędzia mają charakter informacyjny – wyniki to szacunki na podstawie wpisanych danych, a decyzje podejmujesz samodzielnie. Szablony pism to wzory, nie porada prawna. Microsoft 365 jest znakiem towarowym Microsoft Corporation; ZyskWFirmie nie jest powiązane z Microsoft ani z żadnym dostawcą. ZyskWFirmie wspiera wyzwanie <a href="https://polskaadventureultra.github.io/polska-adventure-ultra-pwa/" target="_blank" rel="noopener">Polska Adventure Ultra</a>.</p>
+</div></footer>
+<!--/FOOTER-->
+<script src="common.js"></script>
+<script src="calc.js"></script>
+<script src="m365.js"></script>
+</body>
+</html>
