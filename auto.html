@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<!--HEAD-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://kwllgomituekhxgregkp.supabase.co https://wl-api.mf.gov.pl https://dns.google https://observatory-api.mdn.mozilla.net https://www.googleapis.com; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#10213a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<!--/HEAD-->
+<title>Auto w firmie – leasing w JDG: ile naprawdę oszczędzasz? Kalkulator | ZyskWFirmie</title>
+<meta name="description" content="Kalkulator auta w leasingu w jednoosobowej firmie: limity 100/150/225 tys. zł, użytek mieszany 75%, VAT 50%, podatek liniowy, skala, ryczałt. Zobacz, ile podatku naprawdę oszczędzisz przy Twoim dochodzie.">
+<link rel="canonical" href="https://zyskwfirmie.pl/auto.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="ZyskWFirmie">
+<meta property="og:url" content="https://zyskwfirmie.pl/auto.html">
+<meta property="og:title" content="Auto w firmie – ile naprawdę oszczędzasz?">
+<meta property="og:description" content="Leasing auta w JDG: koszt to nie darmowe auto. Policz oszczędność przy Twoim dochodzie.">
+<meta property="og:image" content="https://zyskwfirmie.pl/og.png">
+</head>
+<body>
+<!--HEADER:auto-->
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+  <button type="button" class="navtoggle" id="navToggle" aria-expanded="false" aria-controls="mainnav">Menu</button>
+  <nav class="mainnav" id="mainnav" aria-label="Główne menu">
+    <a href="./#narzedzia" data-p="index">Narzędzia</a>
+    <a href="przelew.html" data-p="przelew">Przed przelewem</a>
+    <a href="oszustwa.html" data-p="oszustwa">Oszustwa</a>
+    <a href="teczka.html" data-p="teczka">Teczka awaryjna</a>
+    <a href="terminy.html" data-p="terminy">Terminy</a>
+    <a href="podroz.html" data-p="podroz">Delegacje</a>
+    <a href="kopie-zapasowe.html" data-p="backup">Kopie</a>
+    <a href="bezpieczenstwo.html" data-p="sec">Microsoft 365</a>
+  </nav>
+</div></header>
+<!--/HEADER-->
+
+<main class="wrap" id="tresc">
+  <section class="page-head">
+    <p class="kicker">Auto w firmie</p>
+    <h1>Leasing auta w firmie – ile naprawdę oszczędzasz?</h1>
+    <p class="lead">„Wrzucę w koszty” nie znaczy „mam auto za darmo”. Koszt zmniejsza dochód firmy, więc oszczędzasz część podatku – i tylko wtedy, gdy firma ma dochód. Policz to dla swojej sytuacji.</p>
+  </section>
+
+  <div class="privacy"><b>Liczy się w Twojej przeglądarce.</b> Nic nie wysyłamy. Zasady według przepisów na grudzień 2026 r. dla samochodu osobowego w leasingu operacyjnym w jednoosobowej firmie – wynik jest szacunkiem, nie poradą podatkową.</div>
+
+  <section class="card">
+    <h2>1. Firma</h2>
+    <div class="adv-grid">
+      <div><label for="aTax">Forma opodatkowania</label>
+        <select id="aTax"><option value="lin">podatek liniowy 19%</option><option value="s12">skala – próg 12%</option><option value="s32">skala – próg 32%</option><option value="rycz">ryczałt</option></select></div>
+      <div><label for="aVat">VAT</label>
+        <select id="aVat"><option value="zw">zwolniony z VAT</option><option value="czynny">czynny podatnik VAT</option></select></div>
+      <div><label for="aIncome">Roczny dochód firmy bez auta (zł)</label><input id="aIncome" inputmode="decimal" placeholder="np. 40000"></div>
+    </div>
+    <p class="hint">Dochód = przychody firmy minus inne koszty. Przy etacie: koszty firmy nie zmniejszają podatku z etatu.</p>
+  </section>
+
+  <section class="card">
+    <h2>2. Auto i leasing</h2>
+    <div class="adv-grid">
+      <div><label for="aType">Rodzaj auta</label>
+        <select id="aType"><option value="100000">spalinowe lub hybryda (CO₂ od 50 g/km) – limit 100 tys. zł</option><option value="150000">hybryda plug-in (CO₂ poniżej 50 g/km) – limit 150 tys. zł</option><option value="225000">elektryczne lub wodorowe – limit 225 tys. zł</option></select></div>
+      <div><label for="aValue">Cena auta netto (zł)</label><input id="aValue" inputmode="decimal" placeholder="np. 120000"></div>
+      <div><label for="aRate">Rata leasingu netto miesięcznie (zł)</label><input id="aRate" inputmode="decimal" placeholder="np. 1800"></div>
+      <div><label for="aFirst">Opłata wstępna netto (zł)</label><input id="aFirst" inputmode="decimal" placeholder="np. 12000"></div>
+      <div><label for="aRun">Paliwo/ładowanie, serwis – miesięcznie brutto (zł)</label><input id="aRun" inputmode="decimal" placeholder="np. 700"></div>
+      <div><label for="aIns">Ubezpieczenie rocznie brutto (zł)</label><input id="aIns" inputmode="decimal" placeholder="np. 4000"></div>
+      <div><label for="aUse">Jak używasz auta</label>
+        <select id="aUse"><option value="mix">firmowo i prywatnie (najczęściej)</option><option value="firm">wyłącznie firmowo (ewidencja przebiegu, VAT-26)</option></select></div>
+    </div>
+  </section>
+
+  <section class="card result show" id="aResult">
+    <h2>Wynik za pierwszy rok</h2>
+    <div id="aVerdict" class="verdict"></div>
+    <div class="table-scroll"><table class="plan" id="aTable"></table></div>
+    <div id="aNotes"></div>
+    <div class="row-actions no-print"><button type="button" class="btn btn-ghost" id="aPrint">Drukuj wynik</button></div>
+  </section>
+
+  <section class="section no-print">
+    <div class="section-head"><h2>Zasady, które bierzemy pod uwagę</h2></div>
+    <div class="honest">
+      <div class="card"><h3>Limit wartości auta</h3><p class="hint">Część rat odpowiadającą spłacie wartości auta odliczasz proporcjonalnie do limitu: 100 tys. zł (spalinowe), 150 tys. zł (plug-in) lub 225 tys. zł (elektryczne). Upraszczamy, stosując proporcję do całej raty.</p></div>
+      <div class="card"><h3>Użytek mieszany</h3><p class="hint">Gdy auto służy też prywatnie: paliwo, serwis i ubezpieczenie odliczasz w 75%, a czynny podatnik VAT odlicza 50% VAT. Raty leasingu – w całości (w granicach limitu).</p></div>
+      <div class="card"><h3>Ryczałt</h3><p class="hint">Na ryczałcie podatek płacisz od przychodu – kosztów, także auta, nie odliczasz. Leasing nie zmniejsza podatku.</p></div>
+    </div>
+    <p class="hint">Nie uwzględniamy m.in. podziału raty na część kapitałową i odsetkową, wykupu i późniejszej sprzedaży auta, minimalnej składki zdrowotnej ani odliczenia składki zdrowotnej. Przed decyzją porównaj też ofertę leasingu konsumenckiego lub kredytu.</p>
+  </section>
+</main>
+
+<!--FOOTER-->
+<footer class="site-footer"><div class="wrap">
+  <div>
+    <a class="logo" href="./"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+    <p>Praktyczne narzędzia dla małych firm i osób, które dbają o ich IT: koszty, Microsoft 365 i bezpieczeństwo. Niezależni od dostawców – nie bierzemy prowizji i nie mamy reklam.</p>
+  </div>
+  <div><h4>Narzędzia</h4><ul>
+    <li><a href="przelew.html">Sprawdź przed przelewem</a></li>
+    <li><a href="ksef.html">KSeF 2027 – checklista</a></li>
+    <li><a href="oszustwa.html">Oszustwa na firmy</a></li>
+    <li><a href="domena.html">Sprawdź domenę firmy</a></li>
+    <li><a href="strona.html">Sprawdź stronę firmy</a></li>
+    <li><a href="teczka.html">Teczka awaryjna firmy</a></li>
+    <li><a href="terminy.html">Terminy firmy z przypomnieniem</a></li>
+    <li><a href="podroz.html">Podróż służbowa i delegacje</a></li>
+    <li><a href="auto.html">Auto w firmie – kalkulator</a></li>
+    <li><a href="zgloszenie.html">Zgłoś sprawę IT</a></li>
+    <li><a href="./#kalkulator">Kalkulator abonamentów</a></li>
+    <li><a href="pakiet-m365.html">Doradca Microsoft 365</a></li>
+    <li><a href="bezpieczenstwo.html">Test bezpieczeństwa M365</a></li>
+    <li><a href="kopie-zapasowe.html">Kopie zapasowe</a></li>
+    <li><a href="checklisty.html">Checklisty IT</a></li>
+    <li><a href="szablony.html">Szablony pism</a></li>
+  </ul></div>
+  <div><h4>Informacje</h4><ul>
+    <li><a href="./#jak-zarabiamy">Jak zarabiamy</a></li>
+    <li><a href="./#faq">Najczęstsze pytania</a></li>
+    <li><a href="./#pau">Wspieramy Polska Adventure Ultra</a></li>
+    <li><a href="regulamin.html">Regulamin i usługodawca</a></li>
+    <li><a href="polityka-prywatnosci.html">Polityka prywatności</a></li>
+    <li><a href="mailto:kontakt@zyskwfirmie.pl">kontakt@zyskwfirmie.pl</a></li>
+  </ul></div>
+  <p class="fine">Narzędzia mają charakter informacyjny – wyniki to szacunki na podstawie wpisanych danych, a decyzje podejmujesz samodzielnie. Szablony pism to wzory, nie porada prawna. Microsoft 365 jest znakiem towarowym Microsoft Corporation; ZyskWFirmie nie jest powiązane z Microsoft ani z żadnym dostawcą. ZyskWFirmie wspiera wyzwanie <a href="https://polskaadventureultra.pl/" target="_blank" rel="noopener">Polska Adventure Ultra</a>.</p>
+</div></footer>
+<!--/FOOTER-->
+<script src="common.js"></script>
+<script src="calc.js"></script>
+<script src="auto.js"></script>
+</body>
+</html>
