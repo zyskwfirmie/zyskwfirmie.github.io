@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<!--HEAD-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://kwllgomituekhxgregkp.supabase.co https://wl-api.mf.gov.pl; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#10213a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<!--/HEAD-->
+<title>Terminy firmy – przypomnienia o odnowieniach, ZUS, domenie, ubezpieczeniu | ZyskWFirmie</title>
+<meta name="description" content="Zapisz terminy firmy – odnowienia umów, domena, ubezpieczenie, przeglądy, ZUS i podatki – i dodaj je do swojego kalendarza z przypomnieniem przed czasem. Bezpłatnie, dane zostają u Ciebie.">
+<link rel="canonical" href="https://zyskwfirmie.pl/terminy.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="ZyskWFirmie">
+<meta property="og:url" content="https://zyskwfirmie.pl/terminy.html">
+<meta property="og:title" content="Terminy firmy z przypomnieniem w Twoim kalendarzu">
+<meta property="og:description" content="Odnowienia umów, domena, OC, przeglądy, ZUS – przypomnienie kilka dni przed terminem, w kalendarzu Google, Outlook lub w telefonie.">
+<meta property="og:image" content="https://zyskwfirmie.pl/og.png">
+</head>
+<body>
+<!--HEADER:terminy-->
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+  <button type="button" class="navtoggle" id="navToggle" aria-expanded="false" aria-controls="mainnav">Menu</button>
+  <nav class="mainnav" id="mainnav" aria-label="Główne menu">
+    <a href="./#narzedzia" data-p="index">Narzędzia</a>
+    <a href="przelew.html" data-p="przelew">Sprawdź przed przelewem</a>
+    <a href="teczka.html" data-p="teczka">Teczka awaryjna</a>
+    <a href="terminy.html" data-p="terminy" aria-current="page">Terminy</a>
+    <a href="kopie-zapasowe.html" data-p="backup">Kopie zapasowe</a>
+    <a href="bezpieczenstwo.html" data-p="sec">Bezpieczeństwo M365</a>
+  </nav>
+</div></header>
+<!--/HEADER-->
+
+<main class="wrap" id="tresc">
+  <section class="page-head">
+    <p class="kicker">Terminy firmy</p>
+    <h1>Wszystkie terminy firmy w jednym miejscu – z przypomnieniem przed czasem</h1>
+    <p class="lead">Odnowienia umów, domena, ubezpieczenie, przegląd auta, badania pracowników, ZUS i podatki. Wpisz terminy, a potem dodaj je do swojego kalendarza – przypomnienie przyjdzie kilka dni wcześniej, tak jak każde inne wydarzenie.</p>
+  </section>
+
+  <div class="privacy">
+    <b>Dane zostają u Ciebie.</b> Lista działa tylko w tej przeglądarce. Przypomnienia wysyła Twój kalendarz (Google, Outlook, telefon) – my niczego nie przechowujemy i nie wysyłamy.
+  </div>
+
+  <section class="card">
+    <h2>Dodaj termin</h2>
+    <div class="adv-grid">
+      <div><label for="eTitle">Co</label><input id="eTitle" list="eSuggest" placeholder="np. Odnowienie domeny firma.pl">
+        <datalist id="eSuggest"></datalist></div>
+      <div><label for="eDate">Data</label><input id="eDate" type="date"></div>
+      <div><label for="eRepeat">Powtarzaj</label>
+        <select id="eRepeat"><option value="">nie powtarzaj</option><option value="M">co miesiąc</option><option value="Q">co kwartał</option><option value="H">co pół roku</option><option value="Y">co rok</option></select></div>
+      <div><label for="eBefore">Przypomnij</label>
+        <select id="eBefore"><option value="1">1 dzień wcześniej</option><option value="3">3 dni wcześniej</option><option value="7" selected>tydzień wcześniej</option><option value="14">2 tygodnie wcześniej</option><option value="30">miesiąc wcześniej</option><option value="60">2 miesiące wcześniej</option></select></div>
+    </div>
+    <label for="eNote">Notatka (opcjonalnie)</label><input id="eNote" placeholder="np. okres wypowiedzenia 30 dni – wypowiedzieć przed tą datą">
+    <div class="row-actions"><button type="button" class="btn btn-primary" id="eAdd">Dodaj termin</button></div>
+    <p class="hint mt">Szybki start: <button type="button" class="linkbtn" id="eStd">dodaj typowe terminy (ZUS, test kopii, przegląd licencji, aktualizacja teczki)</button> – potem popraw daty.</p>
+  </section>
+
+  <section class="card">
+    <h2>Twoje terminy</h2>
+    <div class="table-scroll"><table class="plan" id="eList"></table></div>
+    <p class="hint" id="eEmpty">Nie ma jeszcze żadnych terminów.</p>
+    <label class="checkline"><input type="checkbox" id="eRemember"><span><b>Zapamiętaj listę na tym komputerze</b><small>w pamięci tej przeglądarki; bez zaznaczenia lista zniknie po zamknięciu strony</small></span></label>
+    <div class="row-actions">
+      <button type="button" class="btn btn-primary" id="eIcs">Pobierz plik do kalendarza (.ics)</button>
+      <button type="button" class="btn btn-ghost" id="ePrint">Drukuj listę</button>
+      <button type="button" class="btn btn-ghost" id="eWipe">Usuń wszystko</button>
+    </div>
+    <p class="msg" id="eMsg" role="status"></p>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Jak dodać plik do kalendarza</h2></div>
+    <div class="honest">
+      <div class="card"><h3>Kalendarz Google</h3><p class="hint">Na komputerze: calendar.google.com → koło zębate → Ustawienia → Importuj i eksportuj → wybierz pobrany plik. Wydarzenia pojawią się też w telefonie. Możesz też użyć przycisku „Google” przy pojedynczym terminie.</p></div>
+      <div class="card"><h3>Outlook</h3><p class="hint">Otwórz pobrany plik dwuklikiem albo w Outlooku: Plik → Otwórz i eksportuj → Importuj/Eksportuj. W wersji przeglądarkowej: Kalendarz → Dodaj kalendarz → Przekaż z pliku.</p></div>
+      <div class="card"><h3>iPhone</h3><p class="hint">Otwórz pobrany plik – telefon zapyta, czy dodać wydarzenia do kalendarza.</p></div>
+    </div>
+    <p class="hint">Każdy termin dostaje w kalendarzu osobne wydarzenie „Przypomnienie” wybraną liczbę dni wcześniej – działa w każdym kalendarzu. Plik zawiera stan z chwili pobrania; po zmianach pobierz go ponownie (najlepiej usuń wcześniej zaimportowane wydarzenia).</p>
+  </section>
+</main>
+
+<!--FOOTER-->
+<footer class="site-footer"><div class="wrap">
+  <div>
+    <a class="logo" href="./"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+    <p>Praktyczne narzędzia dla małych firm i osób, które dbają o ich IT: koszty, Microsoft 365 i bezpieczeństwo. Niezależni od dostawców – nie bierzemy prowizji i nie mamy reklam.</p>
+  </div>
+  <div><h4>Narzędzia</h4><ul>
+    <li><a href="przelew.html">Sprawdź przed przelewem</a></li>
+    <li><a href="teczka.html">Teczka awaryjna firmy</a></li>
+    <li><a href="terminy.html">Terminy firmy z przypomnieniem</a></li>
+    <li><a href="./#kalkulator">Kalkulator abonamentów</a></li>
+    <li><a href="pakiet-m365.html">Doradca Microsoft 365</a></li>
+    <li><a href="bezpieczenstwo.html">Test bezpieczeństwa M365</a></li>
+    <li><a href="kopie-zapasowe.html">Kopie zapasowe</a></li>
+    <li><a href="checklisty.html">Checklisty IT</a></li>
+    <li><a href="szablony.html">Szablony pism</a></li>
+  </ul></div>
+  <div><h4>Informacje</h4><ul>
+    <li><a href="./#jak-zarabiamy">Jak zarabiamy</a></li>
+    <li><a href="./#faq">Najczęstsze pytania</a></li>
+    <li><a href="polityka-prywatnosci.html">Polityka prywatności</a></li>
+    <li><a href="mailto:kontakt@zyskwfirmie.pl">kontakt@zyskwfirmie.pl</a></li>
+  </ul></div>
+  <p class="fine">Narzędzia mają charakter informacyjny – wyniki to szacunki na podstawie wpisanych danych, a decyzje podejmujesz samodzielnie. Szablony pism to wzory, nie porada prawna. Microsoft 365 jest znakiem towarowym Microsoft Corporation; ZyskWFirmie nie jest powiązane z Microsoft ani z żadnym dostawcą. ZyskWFirmie wspiera wyzwanie <a href="https://polskaadventureultra.github.io/polska-adventure-ultra-pwa/" target="_blank" rel="noopener">Polska Adventure Ultra</a>.</p>
+</div></footer>
+<!--/FOOTER-->
+<script src="common.js"></script>
+<script src="calc.js"></script>
+<script src="terminy.js"></script>
+</body>
+</html>

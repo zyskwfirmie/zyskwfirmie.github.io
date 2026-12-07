@@ -348,3 +348,5 @@ textarea { font: inherit; width: 100%; padding: 9px 10px; border: 1px solid #cfd
   #pResult { display: block !important; }
   .verdict { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+.sub-note { display: block; color: var(--muted); font-size: 13px; }
