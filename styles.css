@@ -378,3 +378,8 @@ textarea { font: inherit; width: 100%; padding: 9px 10px; border: 1px solid #cfd
   body.print-cheat .page-head { display: block !important; }
   .scam { break-inside: avoid; }
 }
+
+/* Domena */
+.inline-form { display: flex; gap: 10px; flex-wrap: wrap; } .inline-form input { flex: 1 1 260px; }
+.rec-code { display: block; font-family: Consolas, "Courier New", monospace; font-size: 13.5px; background: #f3f5f8; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; margin: 6px 0; word-break: break-all; user-select: all; }
+#dFix h3 { margin-top: 18px; }
