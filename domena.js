@@ -4,13 +4,13 @@ const $ = (id) => document.getElementById(id);
 const PROVIDERS = [
   [/outlook\.com$|protection\.outlook\.com$/, "Microsoft 365", "include:spf.protection.outlook.com", ["selector1", "selector2"]],
   [/google\.com$|googlemail\.com$/, "Google Workspace", "include:_spf.google.com", ["google"]],
-  [/ovh\.net$|ovh\.com$/, "OVH", "include:mx.ovh.com", ["ovhmo", "default"]],
+  [/ovh\.net$|ovh\.com$/, "OVH", "include:mx.ovh.com", ["ovhmo-selector-1", "ovhmo-selector-2"]],
   [/home\.pl$/, "home.pl", "include:_spf.home.pl", ["default"]],
   [/nazwa\.pl$/, "nazwa.pl", "include:_spf.nazwa.pl", ["default"]],
   [/zenbox\.pl$|cyberfolks\.pl$/, "Cyber_Folks", "include:_spf.cyberfolks.pl", ["default"]],
   [/zoho\.(eu|com)$/, "Zoho", "include:zoho.eu", ["zmail"]],
 ];
-const EXTRA_SEL = ["default", "selector1", "selector2", "google", "k1", "s1", "s2", "mail", "dkim", "x"];
+const EXTRA_SEL = ["default", "selector1", "selector2", "google", "k1", "s1", "s2", "mail", "dkim", "x", "ovhmo-selector-1", "ovhmo-selector-2"];
 async function dns(name, type) {
   const r = await fetch(`https://dns.google/resolve?name=${encodeURIComponent(name)}&type=${type}`, { cache: "no-store" });
   if (!r.ok) throw new Error("dns");
