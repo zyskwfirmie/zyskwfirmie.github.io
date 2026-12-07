@@ -192,3 +192,19 @@ document.getElementById("signup").addEventListener("submit", async (e) => {
     show("warn", "Nie udało się zapisać. Spróbuj ponownie za chwilę.");
   }
 });
+
+// Ankieta „Co dodać dalej?” – anonimowe głosy w liczniku (bez treści, bez danych osobowych). Jeden głos na przeglądarkę.
+(() => {
+  const btn = document.getElementById("voteBtn"); if (!btn) return;
+  const msg = document.getElementById("voteMsg");
+  const show = (c, t) => { msg.className = `msg show ${c}`; msg.textContent = t; };
+  let voted = false; try { voted = localStorage.getItem("zwf_voted") === "1"; } catch {}
+  if (voted) { btn.disabled = true; show("ok", "Dziękujemy – Twój głos już jest policzony."); }
+  btn.addEventListener("click", () => {
+    const sel = [...document.querySelectorAll("#votes input:checked")].map((i) => i.value);
+    if (!sel.length) return show("warn", "Zaznacz przynajmniej jedną rzecz.");
+    sel.forEach((k) => track(k));
+    try { localStorage.setItem("zwf_voted", "1"); } catch {}
+    btn.disabled = true; show("ok", "Dziękujemy! Głos policzony anonimowo.");
+  });
+})();
