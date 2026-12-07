@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<!--HEAD-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://kwllgomituekhxgregkp.supabase.co; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#10213a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<!--/HEAD-->
+<title>Checklisty IT dla małej firmy: odejście i przyjęcie pracownika, wypowiedzenie umowy | ZyskWFirmie</title>
+<meta name="description" content="Darmowe checklisty do odhaczania i wydruku: co zrobić z kontami, licencjami i sprzętem, gdy pracownik odchodzi lub przychodzi, oraz zanim wypowiesz umowę. Bez podawania maila.">
+<link rel="canonical" href="https://zyskwfirmie.pl/checklisty.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="ZyskWFirmie">
+<meta property="og:url" content="https://zyskwfirmie.pl/checklisty.html">
+<meta property="og:title" content="Pracownik odchodzi? Checklista IT do odhaczenia">
+<meta property="og:description" content="Konta, licencje, poczta, sprzęt, karty – nic nie umknie. Za darmo, bez maila.">
+<meta property="og:image" content="https://zyskwfirmie.pl/og.png">
+</head>
+<body>
+<!--HEADER:check-->
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+  <button type="button" class="navtoggle" id="navToggle" aria-expanded="false" aria-controls="mainnav">Menu</button>
+  <nav class="mainnav" id="mainnav" aria-label="Główne menu">
+    <a href="./#kalkulator" data-p="index">Kalkulator</a>
+    <a href="pakiet-m365.html" data-p="m365">Doradca M365</a>
+    <a href="bezpieczenstwo.html" data-p="sec">Bezpieczeństwo</a>
+    <a href="kopie-zapasowe.html" data-p="backup">Kopie zapasowe</a>
+    <a href="checklisty.html" data-p="check" aria-current="page">Checklisty</a>
+    <a href="szablony.html" data-p="tpl">Szablony pism</a>
+    <a href="./#faq" data-p="faq">Pytania</a>
+  </nav>
+</div></header>
+<!--/HEADER-->
+
+<main class="wrap" id="tresc">
+  <section class="page-head">
+    <p class="kicker">Checklisty IT</p>
+    <h1>Checklisty IT do odhaczenia</h1>
+    <p class="lead">Najwięcej pieniędzy i bezpieczeństwa firma traci przy zmianach w zespole: licencje byłych pracowników płacone latami, aktywne konta po odejściu, niezwrócony sprzęt. Wybierz listę, odhaczaj na ekranie albo wydrukuj.</p>
+  </section>
+
+  <div class="tabs no-print" role="tablist">
+    <button type="button" role="tab" data-list="odejscie" aria-selected="true">Pracownik odchodzi</button>
+    <button type="button" role="tab" data-list="nowy" aria-selected="false">Nowy pracownik</button>
+    <button type="button" role="tab" data-list="umowa" aria-selected="false">Zanim wypowiesz umowę</button>
+    <button type="button" role="tab" data-list="kopie" aria-selected="false">Test odtworzenia kopii</button>
+  </div>
+
+  <section class="card checklist" id="odejscie">
+    <h2>Pracownik odchodzi – lista IT</h2>
+    <p class="hint">Najlepiej zacząć tydzień przed ostatnim dniem pracy.</p>
+    <h3>Przed odejściem</h3><ul>
+      <li><label><input type="checkbox"><span>Spisz wszystkie konta tej osoby<small>poczta, Microsoft 365 / Google, program księgowy, CRM, bankowość, sklep internetowy, media społecznościowe firmy, panele dostawców (domena, hosting, operator)</small></span></label></li>
+      <li><label><input type="checkbox"><span>Ustal, kto przejmuje sprawy, klientów i pliki</span></label></li>
+      <li><label><input type="checkbox"><span>Poproś o przeniesienie służbowych plików z pulpitu i dysku lokalnego do wspólnego miejsca<small>SharePoint, dysk wspólny, OneDrive przełożonego</small></span></label></li>
+      <li><label><input type="checkbox"><span>Sprawdź, czy osoba nie jest jedynym administratorem lub właścicielem jakiegoś konta<small>np. jedyny admin Microsoft 365, właściciel strony na Facebooku, konto Google Ads, rejestrator domeny</small></span></label></li>
+      <li><label><input type="checkbox"><span>Spisz sprzęt do zwrotu<small>laptop, telefon, karta SIM, ładowarki, klucze, karta dostępu, token bankowy, karta paliwowa</small></span></label></li>
+    </ul>
+    <h3>Ostatni dzień</h3><ul>
+      <li><label><input type="checkbox"><span>Zablokuj logowanie do poczty i pakietu biurowego (nie usuwaj jeszcze konta)</span></label></li>
+      <li><label><input type="checkbox"><span>Wyloguj ze wszystkich urządzeń i usuń metody logowania dwuetapowego (MFA)<small>w Microsoft 365: Użytkownicy → wybrana osoba → Wyloguj ze wszystkich sesji</small></span></label></li>
+      <li><label><input type="checkbox"><span>Zmień hasła do kont wspólnych, które znała ta osoba<small>np. biuro@, konto w hurtowni, Wi-Fi, alarm</small></span></label></li>
+      <li><label><input type="checkbox"><span>Ustaw automatyczną odpowiedź na jej skrzynce<small>„Pani X już u nas nie pracuje, prosimy pisać na…”</small></span></label></li>
+      <li><label><input type="checkbox"><span>Odbierz sprzęt według listy i podpisz protokół zwrotu</span></label></li>
+      <li><label><input type="checkbox"><span>Wyczyść lub zablokuj telefon służbowy, jeśli nie wrócił</span></label></li>
+    </ul>
+    <h3>Do miesiąca po odejściu</h3><ul>
+      <li><label><input type="checkbox"><span>Zamień skrzynkę na współdzieloną albo zrób kopię poczty<small>skrzynka współdzielona do 50 GB zwykle nie wymaga licencji</small></span></label></li>
+      <li><label><input type="checkbox"><span>Odbierz licencję i <b>zmniejsz liczbę opłacanych licencji</b><small>samo odebranie licencji nie zmniejsza faktury – trzeba zmienić liczbę w rozliczeniach</small></span></label></li>
+      <li><label><input type="checkbox"><span>Wyłącz kartę sportową, opiekę medyczną, kartę paliwową, numer telefonu</span></label></li>
+      <li><label><input type="checkbox"><span>Usuń osobę z grup, list mailingowych i udostępnionych folderów</span></label></li>
+      <li><label><input type="checkbox"><span>Sprawdź, czy z jej skrzynki nie działa przekierowanie poczty na prywatny adres</span></label></li>
+      <li><label><input type="checkbox"><span>Zapisz w kalendarzu termin usunięcia danych (RODO – nie trzymaj dłużej, niż potrzebujesz)</span></label></li>
+    </ul>
+  </section>
+
+  <section class="card checklist hidden" id="nowy">
+    <h2>Nowy pracownik – lista IT</h2>
+    <p class="hint">Dzięki tej liście nowa osoba od pierwszego dnia pracuje, a firma nie kupuje niepotrzebnych licencji.</p>
+    <h3>Przed pierwszym dniem</h3><ul>
+      <li><label><input type="checkbox"><span>Sprawdź, czy masz wolną licencję, zanim kupisz nową<small>często zostaje licencja po kimś, kto odszedł</small></span></label></li>
+      <li><label><input type="checkbox"><span>Dobierz pakiet do stanowiska<small>nie każdy potrzebuje aplikacji na komputer – zobacz <a href="pakiet-m365.html">doradcę Microsoft 365</a></small></span></label></li>
+      <li><label><input type="checkbox"><span>Załóż konto według ustalonego wzoru adresu<small>np. imie.nazwisko@firma.pl</small></span></label></li>
+      <li><label><input type="checkbox"><span>Dodaj do właściwych grup i folderów – tylko tych, które są potrzebne</span></label></li>
+      <li><label><input type="checkbox"><span>Przygotuj sprzęt: laptop z aktualizacjami, antywirusem i szyfrowaniem dysku</span></label></li>
+      <li><label><input type="checkbox"><span>Spisz wydany sprzęt w protokole (przyda się przy odejściu)</span></label></li>
+    </ul>
+    <h3>Pierwszy dzień</h3><ul>
+      <li><label><input type="checkbox"><span>Przekaż hasło tymczasowe osobiście lub SMS-em (nie mailem) – z wymuszeniem zmiany</span></label></li>
+      <li><label><input type="checkbox"><span>Włącz logowanie dwuetapowe (MFA) na telefonie pracownika</span></label></li>
+      <li><label><input type="checkbox"><span>Pokaż, gdzie zapisywać pliki (OneDrive / SharePoint, nie pulpit)</span></label></li>
+      <li><label><input type="checkbox"><span>Krótko o oszustwach: fałszywe faktury, „pilny przelew od prezesa”, prośby o kody</span></label></li>
+      <li><label><input type="checkbox"><span>Ustal, do kogo zgłaszać problemy i podejrzane maile</span></label></li>
+    </ul>
+    <h3>Po miesiącu</h3><ul>
+      <li><label><input type="checkbox"><span>Sprawdź, czy osoba używa wszystkich programów, na które ma licencje</span></label></li>
+      <li><label><input type="checkbox"><span>Upewnij się, że MFA jest włączone i pliki są w chmurze, nie tylko na laptopie</span></label></li>
+    </ul>
+  </section>
+
+  <section class="card checklist hidden" id="umowa">
+    <h2>Zanim wypowiesz umowę lub zmienisz pakiet</h2>
+    <p class="hint">Dzięki tej liście nie zapłacisz kary, nie stracisz danych i nie przegapisz terminu.</p>
+    <h3>Sprawdź warunki</h3><ul>
+      <li><label><input type="checkbox"><span>Data końca umowy lub odnowienia<small>umowy roczne często odnawiają się automatycznie</small></span></label></li>
+      <li><label><input type="checkbox"><span>Okres wypowiedzenia (np. 30 dni przed końcem) i forma<small>pisemnie, mailem, w panelu klienta?</small></span></label></li>
+      <li><label><input type="checkbox"><span>Kary za wcześniejsze zakończenie i zwrot ulg (np. za telefony)</span></label></li>
+      <li><label><input type="checkbox"><span>Na kogo jest umowa i kto może ją wypowiedzieć (pełnomocnictwo)</span></label></li>
+    </ul>
+    <h3>Zabezpiecz się</h3><ul>
+      <li><label><input type="checkbox"><span>Zrób kopię danych z usługi (pliki, poczta, dane klientów, faktury)</span></label></li>
+      <li><label><input type="checkbox"><span>Sprawdź, kto i do czego jeszcze korzysta z usługi</span></label></li>
+      <li><label><input type="checkbox"><span>Przygotuj zamiennik i przenieś na niego ludzi przed wyłączeniem</span></label></li>
+      <li><label><input type="checkbox"><span>Zanim wypowiesz – zapytaj o ofertę lojalnościową<small>często dostaniesz niższą cenę, gdy dostawca wie, że odchodzisz – <a href="szablony.html?t=oferta">gotowe pismo</a></small></span></label></li>
+    </ul>
+    <h3>Po wysłaniu</h3><ul>
+      <li><label><input type="checkbox"><span>Zachowaj potwierdzenie wysłania i odbioru wypowiedzenia</span></label></li>
+      <li><label><input type="checkbox"><span>Wpisz do kalendarza ostatni dzień usługi i datę ostatniej faktury</span></label></li>
+      <li><label><input type="checkbox"><span>Usuń zapisaną kartę płatniczą lub zgodę na polecenie zapłaty</span></label></li>
+      <li><label><input type="checkbox"><span>Sprawdź kolejną fakturę – czy naliczenie naprawdę się skończyło</span></label></li>
+    </ul>
+  </section>
+
+  <section class="card checklist hidden" id="kopie">
+    <h2>Test odtworzenia kopii – raz na kwartał</h2>
+    <p class="hint">Kopia jest coś warta dopiero wtedy, gdy da się z niej odtworzyć dane. Ten test zajmuje zwykle godzinę. Zapisz datę i wynik.</p>
+    <h3>Przygotowanie</h3><ul>
+      <li><label><input type="checkbox"><span>Sprawdź datę ostatniej udanej kopii każdego źródła<small>komputery, serwer / NAS, baza programu, poczta i pliki w chmurze</small></span></label></li>
+      <li><label><input type="checkbox"><span>Upewnij się, że znasz hasło do zaszyfrowanej kopii i wiesz, gdzie jest zapisane</span></label></li>
+      <li><label><input type="checkbox"><span>Przygotuj inny komputer lub osobny folder – nie odtwarzaj na działające dane</span></label></li>
+    </ul>
+    <h3>Odtworzenie</h3><ul>
+      <li><label><input type="checkbox"><span>Odtwórz 3–5 losowych plików z różnych folderów i otwórz je</span></label></li>
+      <li><label><input type="checkbox"><span>Odtwórz plik sprzed miesiąca (sprawdzasz, czy kopie są przechowywane wystarczająco długo)</span></label></li>
+      <li><label><input type="checkbox"><span>Odtwórz bazę programu (np. księgowego) na innym komputerze i sprawdź ostatnie wpisy</span></label></li>
+      <li><label><input type="checkbox"><span>Odtwórz jedną wiadomość e-mail lub skrzynkę z kopii poczty</span></label></li>
+      <li><label><input type="checkbox"><span>Sprawdź kopię odłączoną od sieci (dysk na zmianę) – czy jest aktualna i czy się otwiera</span></label></li>
+    </ul>
+    <h3>Po teście</h3><ul>
+      <li><label><input type="checkbox"><span>Zapisz datę, co odtworzono i ile to trwało</span></label></li>
+      <li><label><input type="checkbox"><span>Popraw to, co nie zadziałało, i powtórz test tej części</span></label></li>
+      <li><label><input type="checkbox"><span>Usuń odtworzone kopie testowe z komputera</span></label></li>
+      <li><label><input type="checkbox"><span>Wpisz w kalendarz termin kolejnego testu za 3 miesiące</span></label></li>
+    </ul>
+  </section>
+
+  <div class="row-actions no-print">
+    <button type="button" class="btn btn-primary" id="printList">Drukuj / zapisz jako PDF</button>
+    <button type="button" class="btn btn-ghost" id="resetList">Wyczyść zaznaczenia</button>
+  </div>
+  <div class="note">Zaznaczenia zapamiętują się tylko w tej przeglądarce – nic nie jest wysyłane.</div>
+</main>
+
+<!--FOOTER-->
+<footer class="site-footer"><div class="wrap">
+  <div>
+    <a class="logo" href="./"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+    <p>Praktyczne narzędzia dla małych firm i osób, które dbają o ich IT: koszty, Microsoft 365 i bezpieczeństwo. Niezależni od dostawców – nie bierzemy prowizji i nie mamy reklam.</p>
+  </div>
+  <div><h4>Narzędzia</h4><ul>
+    <li><a href="./#kalkulator">Kalkulator abonamentów</a></li>
+    <li><a href="pakiet-m365.html">Doradca Microsoft 365</a></li>
+    <li><a href="bezpieczenstwo.html">Test bezpieczeństwa M365</a></li>
+    <li><a href="kopie-zapasowe.html">Kopie zapasowe</a></li>
+    <li><a href="checklisty.html">Checklisty IT</a></li>
+    <li><a href="szablony.html">Szablony pism</a></li>
+  </ul></div>
+  <div><h4>Informacje</h4><ul>
+    <li><a href="./#jak-zarabiamy">Jak zarabiamy</a></li>
+    <li><a href="./#faq">Najczęstsze pytania</a></li>
+    <li><a href="polityka-prywatnosci.html">Polityka prywatności</a></li>
+    <li><a href="mailto:kontakt@zyskwfirmie.pl">kontakt@zyskwfirmie.pl</a></li>
+  </ul></div>
+  <p class="fine">Narzędzia mają charakter informacyjny – wyniki to szacunki na podstawie wpisanych danych, a decyzje podejmujesz samodzielnie. Szablony pism to wzory, nie porada prawna. Microsoft 365 jest znakiem towarowym Microsoft Corporation; ZyskWFirmie nie jest powiązane z Microsoft ani z żadnym dostawcą. ZyskWFirmie wspiera wyzwanie <a href="https://polskaadventureultra.github.io/polska-adventure-ultra-pwa/" target="_blank" rel="noopener">Polska Adventure Ultra</a>.</p>
+</div></footer>
+<!--/FOOTER-->
+<script src="common.js"></script>
+<script src="checklisty.js"></script>
+</body>
+</html>

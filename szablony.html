@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<!--HEAD-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://kwllgomituekhxgregkp.supabase.co; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#10213a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<!--/HEAD-->
+<title>Szablony pism: wypowiedzenie umowy, zmniejszenie licencji, prośba o obniżkę | ZyskWFirmie</title>
+<meta name="description" content="Darmowe wzory pism dla firm: wypowiedzenie umowy abonamentowej, zmniejszenie liczby licencji, rezygnacja z automatycznego przedłużenia, prośba o ofertę lojalnościową. Wpisz dane i wydrukuj.">
+<link rel="canonical" href="https://zyskwfirmie.pl/szablony.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="ZyskWFirmie">
+<meta property="og:url" content="https://zyskwfirmie.pl/szablony.html">
+<meta property="og:title" content="Gotowe pisma do dostawców – wypowiedzenie, obniżka, mniej licencji">
+<meta property="og:description" content="Wpisz dane, a pismo uzupełni się samo. Bezpłatnie, bez logowania.">
+<meta property="og:image" content="https://zyskwfirmie.pl/og.png">
+</head>
+<body>
+<!--HEADER:tpl-->
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+  <button type="button" class="navtoggle" id="navToggle" aria-expanded="false" aria-controls="mainnav">Menu</button>
+  <nav class="mainnav" id="mainnav" aria-label="Główne menu">
+    <a href="./#kalkulator" data-p="index">Kalkulator</a>
+    <a href="pakiet-m365.html" data-p="m365">Doradca M365</a>
+    <a href="bezpieczenstwo.html" data-p="sec">Bezpieczeństwo</a>
+    <a href="kopie-zapasowe.html" data-p="backup">Kopie zapasowe</a>
+    <a href="checklisty.html" data-p="check">Checklisty</a>
+    <a href="szablony.html" data-p="tpl" aria-current="page">Szablony pism</a>
+    <a href="./#faq" data-p="faq">Pytania</a>
+  </nav>
+</div></header>
+<!--/HEADER-->
+
+<main class="wrap" id="tresc">
+  <section class="page-head">
+    <p class="kicker">Szablony pism</p>
+    <h1>Szablony pism do dostawców</h1>
+    <p class="lead">Wybierz sprawę, wpisz dane – pismo układa się samo. Skopiuj je do maila albo wydrukuj i podpisz. Dane nie są nigdzie wysyłane.</p>
+  </section>
+
+  <div class="tabs no-print" role="tablist" id="tplTabs">
+    <button type="button" role="tab" data-t="wypowiedzenie">Wypowiedzenie umowy</button>
+    <button type="button" role="tab" data-t="licencje">Mniej licencji / tańszy pakiet</button>
+    <button type="button" role="tab" data-t="autoodnowienie">Bez automatycznego przedłużenia</button>
+    <button type="button" role="tab" data-t="oferta">Prośba o lepszą ofertę</button>
+    <button type="button" role="tab" data-t="zestawienie">Prośba o zestawienie usług</button>
+  </div>
+  <p class="hint no-print" id="tplWhen"></p>
+
+  <div class="tpl-grid">
+    <form class="card tpl-form no-print" id="tplForm" autocomplete="on">
+      <h2>Twoje dane</h2>
+      <label for="fFirma">Nazwa firmy</label><input id="fFirma" autocomplete="organization">
+      <label for="fAdres">Adres firmy</label><input id="fAdres" autocomplete="street-address">
+      <label for="fNip">NIP</label><input id="fNip" inputmode="numeric">
+      <label for="fOsoba">Imię, nazwisko i stanowisko osoby podpisującej</label><input id="fOsoba" placeholder="np. Jan Kowalski, właściciel">
+      <label for="fMiejsce">Miejscowość</label><input id="fMiejsce" autocomplete="address-level2">
+      <h2>Dostawca i umowa</h2>
+      <label for="fDost">Nazwa dostawcy</label><input id="fDost" placeholder="np. operator, partner Microsoft, dostawca programu">
+      <label for="fDostAdres">Adres dostawcy (dla pisma papierowego)</label><input id="fDostAdres">
+      <label for="fUmowa">Numer umowy lub klienta</label><input id="fUmowa">
+      <label for="fUsluga">Usługa</label><input id="fUsluga" placeholder="np. Microsoft 365 Business Standard">
+      <div data-for="wypowiedzenie autoodnowienie"><label for="fKoniec">Koniec umowy / okresu (jeśli znasz)</label><input id="fKoniec" type="date"></div>
+      <div data-for="licencje"><label for="fIleTeraz">Licencji teraz</label><input id="fIleTeraz" inputmode="numeric">
+        <label for="fIlePo">Licencji po zmianie</label><input id="fIlePo" inputmode="numeric">
+        <label for="fPakiet">Nowy pakiet (jeśli zmieniasz)</label><input id="fPakiet" placeholder="np. Business Basic dla 4 osób"></div>
+      <div data-for="oferta"><label for="fCena">Obecny koszt miesięczny (zł, opcjonalnie)</label><input id="fCena" inputmode="decimal">
+        <label for="fKonk">Konkurencyjna oferta (opcjonalnie)</label><input id="fKonk" placeholder="np. inny operator: 35 zł za numer"></div>
+      <p class="hint">Dane zapamiętują się tylko w tej przeglądarce, żeby nie wpisywać ich drugi raz.</p>
+    </form>
+
+    <section class="print-area">
+      <div class="letter" id="letter" aria-live="polite"></div>
+      <div class="row-actions no-print">
+        <button type="button" class="btn btn-primary" id="tCopy">Skopiuj treść</button>
+        <button type="button" class="btn btn-ghost" id="tPrint">Drukuj / PDF</button>
+        <button type="button" class="btn btn-ghost" id="tClear">Wyczyść dane</button>
+      </div>
+      <p class="msg no-print" id="tMsg" role="status"></p>
+      <div class="note">To wzór, a nie porada prawna. Sprawdź w umowie okres i formę wypowiedzenia – czasem wymagany jest podpis osoby uprawnionej, formularz albo panel klienta. Zachowaj potwierdzenie wysłania.</div>
+    </section>
+  </div>
+</main>
+
+<!--FOOTER-->
+<footer class="site-footer"><div class="wrap">
+  <div>
+    <a class="logo" href="./"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+    <p>Praktyczne narzędzia dla małych firm i osób, które dbają o ich IT: koszty, Microsoft 365 i bezpieczeństwo. Niezależni od dostawców – nie bierzemy prowizji i nie mamy reklam.</p>
+  </div>
+  <div><h4>Narzędzia</h4><ul>
+    <li><a href="./#kalkulator">Kalkulator abonamentów</a></li>
+    <li><a href="pakiet-m365.html">Doradca Microsoft 365</a></li>
+    <li><a href="bezpieczenstwo.html">Test bezpieczeństwa M365</a></li>
+    <li><a href="kopie-zapasowe.html">Kopie zapasowe</a></li>
+    <li><a href="checklisty.html">Checklisty IT</a></li>
+    <li><a href="szablony.html">Szablony pism</a></li>
+  </ul></div>
+  <div><h4>Informacje</h4><ul>
+    <li><a href="./#jak-zarabiamy">Jak zarabiamy</a></li>
+    <li><a href="./#faq">Najczęstsze pytania</a></li>
+    <li><a href="polityka-prywatnosci.html">Polityka prywatności</a></li>
+    <li><a href="mailto:kontakt@zyskwfirmie.pl">kontakt@zyskwfirmie.pl</a></li>
+  </ul></div>
+  <p class="fine">Narzędzia mają charakter informacyjny – wyniki to szacunki na podstawie wpisanych danych, a decyzje podejmujesz samodzielnie. Szablony pism to wzory, nie porada prawna. Microsoft 365 jest znakiem towarowym Microsoft Corporation; ZyskWFirmie nie jest powiązane z Microsoft ani z żadnym dostawcą. ZyskWFirmie wspiera wyzwanie <a href="https://polskaadventureultra.github.io/polska-adventure-ultra-pwa/" target="_blank" rel="noopener">Polska Adventure Ultra</a>.</p>
+</div></footer>
+<!--/FOOTER-->
+<script src="common.js"></script>
+<script src="szablony.js"></script>
+</body>
+</html>

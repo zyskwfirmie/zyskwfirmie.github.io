@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<!--HEAD-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://kwllgomituekhxgregkp.supabase.co; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#10213a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<!--/HEAD-->
+<title>Kopie zapasowe w małej firmie – test i plan kopii 3-2-1 | ZyskWFirmie</title>
+<meta name="description" content="Sprawdź, czy dane firmy przetrwają awarię dysku, kradzież, pożar albo atak ransomware. Test kopii zapasowych i plan 3-2-1 dla komputerów, serwera, NAS i chmury. Bezpłatnie, bez logowania.">
+<link rel="canonical" href="https://zyskwfirmie.pl/kopie-zapasowe.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="ZyskWFirmie">
+<meta property="og:url" content="https://zyskwfirmie.pl/kopie-zapasowe.html">
+<meta property="og:title" content="Czy dane Twojej firmy przetrwają awarię? Test kopii zapasowych">
+<meta property="og:description" content="Komputery, serwer, NAS i chmura – sprawdź, czy masz kopię poza firmą i kopię odłączoną od sieci. Wynik i plan kopii do wydruku.">
+<meta property="og:image" content="https://zyskwfirmie.pl/og.png">
+</head>
+<body>
+<!--HEADER:backup-->
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+  <button type="button" class="navtoggle" id="navToggle" aria-expanded="false" aria-controls="mainnav">Menu</button>
+  <nav class="mainnav" id="mainnav" aria-label="Główne menu">
+    <a href="./#kalkulator" data-p="index">Kalkulator</a>
+    <a href="pakiet-m365.html" data-p="m365">Doradca M365</a>
+    <a href="bezpieczenstwo.html" data-p="sec">Bezpieczeństwo</a>
+    <a href="kopie-zapasowe.html" data-p="backup" aria-current="page">Kopie zapasowe</a>
+    <a href="checklisty.html" data-p="check">Checklisty</a>
+    <a href="szablony.html" data-p="tpl">Szablony pism</a>
+    <a href="./#faq" data-p="faq">Pytania</a>
+  </nav>
+</div></header>
+<!--/HEADER-->
+
+<main class="wrap" id="tresc">
+  <section class="page-head">
+    <p class="kicker">Kopie zapasowe</p>
+    <h1>Czy dane firmy przetrwają awarię, kradzież albo atak?</h1>
+    <p class="lead">Chmura bardzo pomaga, ale sama nie jest kopią zapasową: usunięty lub zaszyfrowany plik synchronizuje się na wszystkie urządzenia. Bezpieczny układ to kilka kopii w różnych miejscach – w tym jedna poza firmą i jedna odłączona od sieci.</p>
+  </section>
+
+  <section class="card" aria-labelledby="where-h">
+    <h2 id="where-h">1. Gdzie firma trzyma ważne dane?</h2>
+    <p class="hint">Zaznacz wszystko, co dotyczy Twojej firmy. Na tej podstawie przygotujemy plan kopii.</p>
+    <div class="checks" id="bLocs"></div>
+  </section>
+
+  <section class="card" aria-labelledby="bq-h">
+    <h2 id="bq-h">2. Jak dziś wyglądają kopie?</h2>
+    <p class="hint">Odpowiadaj zgodnie z tym, co wiesz. Jeśli nie masz pewności, zaznacz „Nie wiem” – to też ważna informacja.</p>
+    <div id="bQuestions"></div>
+    <div class="row-actions"><button type="button" class="btn btn-primary" id="bCalc">Pokaż wynik i plan kopii</button></div>
+  </section>
+
+  <section class="card result" id="bResult" aria-live="polite">
+    <h2>Twój wynik</h2>
+    <div class="big" id="bScore"></div>
+    <p class="sub" id="bSummary"></p>
+    <ul class="findings sec-findings" id="bList"></ul>
+
+    <h2 class="plan-h">Plan kopii zapasowych dla Twojej firmy</h2>
+    <p class="hint">Zasada 3-2-1-1: trzy kopie danych, na dwóch różnych nośnikach, jedna poza firmą i jedna odłączona od sieci (albo z blokadą usuwania). Dostosuj częstotliwość do tego, ile pracy firma może stracić.</p>
+    <div class="table-scroll"><table class="plan" id="bPlan"></table></div>
+    <div class="result-actions">
+      <button type="button" class="btn btn-ghost" id="bPrint">Zapisz wynik i plan jako PDF</button>
+      <a class="btn btn-ghost" href="checklisty.html#kopie">Checklista: test odtworzenia →</a>
+    </div>
+
+    <div class="offer no-print">
+      <h3>Chcesz pomocy we wdrożeniu kopii?</h3>
+      <p class="hint">Przygotujemy szczegółowy plan dla Twojej firmy: co, gdzie i jak często kopiować, jaki sprzęt wystarczy (np. dwa dyski na zmianę albo NAS z kopią w chmurze), jak ustawić kopię poczty i plików Microsoft 365 / Google oraz jak raz na kwartał sprawdzić, że z kopii da się odtworzyć dane.</p>
+      <p class="status"><b>Uczciwie:</b> to usługa w przygotowaniu. Teraz plan przygotowujemy <b>bezpłatnie dla pierwszych 10 firm</b> w zamian za opinię. Wysyłasz tylko swoje odpowiedzi – bez haseł i dostępu do systemów.</p>
+      <div class="send-plan"><button type="button" class="btn btn-primary" id="bSend">Wyślij odpowiedzi</button> <button type="button" class="btn btn-ghost" id="bCopy">Skopiuj treść maila</button>
+      <p class="msg" id="bMsg" role="status"></p></div>
+    </div>
+  </section>
+
+  <div class="note">Test ma charakter informacyjny i nie zastępuje przeglądu systemu kopii. Wszystko liczy się w Twojej przeglądarce – nic nie jest wysyłane, dopóki sam nie wyślesz maila.</div>
+</main>
+
+<!--FOOTER-->
+<footer class="site-footer"><div class="wrap">
+  <div>
+    <a class="logo" href="./"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+    <p>Praktyczne narzędzia dla małych firm i osób, które dbają o ich IT: koszty, Microsoft 365 i bezpieczeństwo. Niezależni od dostawców – nie bierzemy prowizji i nie mamy reklam.</p>
+  </div>
+  <div><h4>Narzędzia</h4><ul>
+    <li><a href="./#kalkulator">Kalkulator abonamentów</a></li>
+    <li><a href="pakiet-m365.html">Doradca Microsoft 365</a></li>
+    <li><a href="bezpieczenstwo.html">Test bezpieczeństwa M365</a></li>
+    <li><a href="kopie-zapasowe.html">Kopie zapasowe</a></li>
+    <li><a href="checklisty.html">Checklisty IT</a></li>
+    <li><a href="szablony.html">Szablony pism</a></li>
+  </ul></div>
+  <div><h4>Informacje</h4><ul>
+    <li><a href="./#jak-zarabiamy">Jak zarabiamy</a></li>
+    <li><a href="./#faq">Najczęstsze pytania</a></li>
+    <li><a href="polityka-prywatnosci.html">Polityka prywatności</a></li>
+    <li><a href="mailto:kontakt@zyskwfirmie.pl">kontakt@zyskwfirmie.pl</a></li>
+  </ul></div>
+  <p class="fine">Narzędzia mają charakter informacyjny – wyniki to szacunki na podstawie wpisanych danych, a decyzje podejmujesz samodzielnie. Szablony pism to wzory, nie porada prawna. Microsoft 365 jest znakiem towarowym Microsoft Corporation; ZyskWFirmie nie jest powiązane z Microsoft ani z żadnym dostawcą. ZyskWFirmie wspiera wyzwanie <a href="https://polskaadventureultra.github.io/polska-adventure-ultra-pwa/" target="_blank" rel="noopener">Polska Adventure Ultra</a>.</p>
+</div></footer>
+<!--/FOOTER-->
+<script src="common.js"></script>
+<script src="calc.js"></script>
+<script src="kopie.js"></script>
+</body>
+</html>

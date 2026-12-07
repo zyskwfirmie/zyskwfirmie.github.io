@@ -1,12 +1,17 @@
 <!doctype html>
 <html lang="pl">
 <head>
+<!--HEAD-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://kwllgomituekhxgregkp.supabase.co; form-action 'self'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>ZyskWFirmie – sprawdź, ile Twoja firma przepłaca za abonamenty</title>
-<meta name="description" content="Darmowy kalkulator: sprawdź w 3 minuty, ile Twoja firma przepłaca za abonamenty i licencje. Bez logowania, bez dostępu do Twoich systemów.">
+<meta name="theme-color" content="#10213a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<!--/HEAD-->
+<title>ZyskWFirmie – koszty IT i Microsoft 365 w małej firmie pod kontrolą</title>
+<meta name="description" content="Darmowe narzędzia dla małych firm: kalkulator abonamentów, doradca pakietu Microsoft 365, test bezpieczeństwa, checklisty IT i szablony pism. Bez logowania, dane zostają w Twojej przeglądarce.">
 <link rel="canonical" href="https://zyskwfirmie.pl/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
@@ -19,31 +24,70 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ZyskWFirmie – sprawdź, ile Twoja firma przepłaca za abonamenty">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="wrap">
-  <div class="brand">Zysk<span>WFirmie</span><span class="test-badge">wersja testowa</span></div>
-  <nav class="topnav"><a href="bezpieczenstwo.html">Test bezpieczeństwa Microsoft 365 →</a></nav>
-</header>
+<!--HEADER:index-->
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+  <button type="button" class="navtoggle" id="navToggle" aria-expanded="false" aria-controls="mainnav">Menu</button>
+  <nav class="mainnav" id="mainnav" aria-label="Główne menu">
+    <a href="./#kalkulator" data-p="index" aria-current="page">Kalkulator</a>
+    <a href="pakiet-m365.html" data-p="m365">Doradca M365</a>
+    <a href="bezpieczenstwo.html" data-p="sec">Bezpieczeństwo</a>
+    <a href="kopie-zapasowe.html" data-p="backup">Kopie zapasowe</a>
+    <a href="checklisty.html" data-p="check">Checklisty</a>
+    <a href="szablony.html" data-p="tpl">Szablony pism</a>
+    <a href="./#faq" data-p="faq">Pytania</a>
+  </nav>
+</div></header>
+<!--/HEADER-->
 
-<main class="wrap">
-  <section class="hero">
-    <h1>Sprawdź, ile Twoja firma przepłaca za abonamenty</h1>
-    <p class="lead">Wpisz programy i usługi, za które płacisz co miesiąc. W 3 minuty zobaczysz, ile pieniędzy możesz odzyskać i przeznaczyć na rozwój firmy.</p>
-    <ul class="points">
-      <li>za darmo</li>
-      <li>bez logowania</li>
-      <li>bez dostępu do Twoich systemów</li>
-      <li>liczy się w Twojej przeglądarce</li>
-    </ul>
-    <div class="hero-cta">
-      <button type="button" class="btn btn-primary btn-lg" id="demo">Zobacz przykład – 5 sekund</button>
-      <a class="btn btn-ghost btn-lg" href="#calc-h" id="ownData">Policz dla swojej firmy</a>
+<section class="hero2"><div class="wrap hero-grid">
+ <div class="hero-text">
+  <p class="kicker">Narzędzia dla małych firm, od 1 do 50 osób</p>
+  <h1>Sprawdź koszty i bezpieczeństwo IT w swojej firmie</h1>
+  <p class="lead">Bezpłatne narzędzia, które pokażą, ile firma wydaje na nieużywane abonamenty i licencje Microsoft 365 oraz czy poczta i dane są dobrze zabezpieczone. Z opisem, co i kiedy można zmienić.</p>
+  <div class="hero-cta">
+    <a class="btn btn-primary btn-lg" href="#kalkulator" id="ownData">Policz dla swojej firmy</a>
+    <a class="textlink" href="#narzedzia">Zobacz wszystkie narzędzia</a>
+  </div>
+ </div>
+ <aside class="sample" aria-label="Przykładowy wynik">
+  <p class="sample-head">Przykładowy wynik <span>firma usługowa, 8 osób</span></p>
+  <p class="sample-sum">963 zł <small>miesięcznie na nieużywane usługi</small></p>
+  <ul class="sample-list">
+    <li><span>Karty sportowe – 2 nieużywane</span><b>320 zł</b></li>
+    <li><span>Program księgowy – 2 zbędne konta</span><b>178 zł</b></li>
+    <li><span>Microsoft 365 – 3 wolne licencje</span><b>165 zł</b></li>
+    <li><span>Canva – 3 miejsca, przy odnowieniu</span><b>150 zł</b></li>
+    <li class="more"><span>oraz 2 inne pozycje</span><b>150 zł</b></li>
+  </ul>
+  <button type="button" class="btn btn-ghost btn-block" id="demo">Otwórz ten przykład w kalkulatorze</button>
+ </aside>
+</div>
+<div class="wrap">
+  <ul class="trust">
+    <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span><b>Dane zostają u Ciebie</b>Wszystko liczy się w Twojej przeglądarce.</span></li>
+    <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M4 4l16 16"/></svg></span><span><b>Bez logowania i spamu</b>Nie zakładasz konta, nie podajesz maila.</span></li>
+    <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>Bez dostępu do systemów</b>Nie łączymy się z Twoimi kontami.</span></li>
+    <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></span><span><b>Niezależnie od dostawców</b>Zero prowizji – polecamy to, co tańsze dla Ciebie.</span></li>
+  </ul>
+</div></section>
+
+<main class="wrap" id="tresc">
+  <section class="section" id="narzedzia" aria-labelledby="tools-h">
+    <div class="section-head"><h2 id="tools-h">Wybierz, od czego zacząć</h2><p>Każde narzędzie działa samodzielnie i daje konkretny wynik – kwotę, listę kroków albo gotowe pismo.</p></div>
+    <div class="tools">
+      <a class="tool" href="#kalkulator"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg></span><h3>Kalkulator abonamentów</h3><p>Nieużywane licencje, dublujące się narzędzia i realna oszczędność z uwzględnieniem dat odnowienia umów.</p><span class="meta">3 minuty →</span></a>
+      <a class="tool" href="pakiet-m365.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg></span><h3>Doradca Microsoft 365</h3><p>Czy na pewno każdy potrzebuje Business Standard albo Premium? Sprawdź, jaki pakiet wystarczy i ile zaoszczędzisz rocznie.</p><span class="meta">6 pytań →</span></a>
+      <a class="tool" href="bezpieczenstwo.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M12 8v5M12 16h.01"/></svg></span><h3>Test bezpieczeństwa M365</h3><p>12 pytań o to, co najczęściej kończy się przejęciem poczty i fałszywą fakturą: MFA, konta byłych pracowników, przekierowania.</p><span class="meta">3 minuty →</span></a>
+      <a class="tool" href="kopie-zapasowe.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><h3>Kopie zapasowe</h3><p>Komputery, serwer, NAS i chmura. Czy masz kopię poza firmą i kopię odłączoną od sieci? Wynik i plan kopii 3-2-1 do wydruku.</p><span class="meta">11 pytań →</span></a>
+      <a class="tool" href="checklisty.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg></span><h3>Checklisty IT</h3><p>Odejście pracownika, nowy pracownik, zanim wypowiesz umowę. Do odhaczania na ekranie albo wydruku.</p><span class="meta">Za darmo, bez maila →</span></a>
+      <a class="tool" href="szablony.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><h3>Szablony pism</h3><p>Wypowiedzenie umowy, zmniejszenie liczby licencji, prośba o lepszą ofertę. Wpisujesz dane, a pismo uzupełnia się samo.</p><span class="meta">5 wzorów →</span></a>
     </div>
-    <p class="hint">Przykład pokaże, co kalkulator znajduje w typowej małej firmie – bez wpisywania czegokolwiek.</p>
   </section>
 
+  <section class="section" id="kalkulator"><div class="section-head"><h2>Kalkulator abonamentów</h2><p>Wpisz programy i usługi, za które płacisz co miesiąc. Zobaczysz, ile pieniędzy możesz odzyskać – i od kiedy, bo przy umowach rocznych liczy się data odnowienia.</p></div>
   <section class="card" id="calcCard" aria-labelledby="calc-h">
     <h2 id="calc-h">Twoje abonamenty</h2>
     <p class="hint">Dla każdej pozycji wpisz cenę za jedną licencję lub konto, ile licencji opłacasz i ile osób naprawdę z nich korzysta. Ceny brutto lub netto – byle wszędzie tak samo. Przy umowie rocznej lub na 24 miesiące podaj miesiąc odnowienia albo końca umowy – wtedy policzymy, od kiedy realnie zaczniesz oszczędzać.</p>
@@ -90,17 +134,26 @@
     <ul class="findings" id="findings"></ul>
     <div class="print-only" id="printData"></div>
     <div class="result-actions">
-      <button type="button" class="btn btn-ghost" id="savePdf">📄 Zapisz wynik jako PDF</button>
+      <button type="button" class="btn btn-ghost" id="savePdf">Zapisz wynik jako PDF</button>
       <span class="hint">W oknie drukowania wybierz „Zapisz jako PDF”.</span>
     </div>
-    <div class="locked">
-      <b>Pełny plan działania – 49 zł jednorazowo (w przygotowaniu).</b> Plan dla Twojej firmy krok po kroku: co wyłączyć i w jakiej kolejności, jak zmienić pakiet bez utraty danych, kiedy wypowiedzieć umowy i gotowe wiadomości do dostawców. <b>Pierwsze 10 firm dostanie go za darmo</b> w zamian za szczerą opinię.
-      <div class="send-plan"><button type="button" class="btn btn-primary" id="sendPlan">Wyślij dane po darmowy plan</button> <button type="button" class="btn btn-ghost" id="copyPlan">Skopiuj treść maila</button>
+    <div class="offer">
+      <h3>Chcesz gotowy plan krok po kroku? <span class="price">Pełny plan działania – 49 zł jednorazowo</span></h3>
+      <p class="hint">Wynik powyżej jest darmowy i pełny. Płatny plan to oszczędność Twojego czasu – dostajesz:</p>
+      <ul>
+        <li>kolejność działań dla Twoich pozycji: co wyłączyć od razu, a co przy odnowieniu,</li>
+        <li>instrukcje „gdzie kliknąć” u konkretnych dostawców i jak nie stracić danych,</li>
+        <li>gotowe wiadomości do dostawców i kalendarz z datami odnowień (.ics),</li>
+        <li>plan w PDF do odhaczania.</li>
+      </ul>
+      <p class="status"><b>Uczciwie:</b> sprzedaż jeszcze nie ruszyła. Teraz plan przygotowujemy <b>bezpłatnie dla pierwszych 10 firm</b> w zamian za szczerą opinię. Wysyłasz tylko liczby z tabeli – bez nazwy firmy, haseł i dostępu do systemów.</p>
+      <div class="send-plan"><button type="button" class="btn btn-primary" id="sendPlan">Wyślij dane po bezpłatny plan</button> <button type="button" class="btn btn-ghost" id="copyPlan">Skopiuj treść maila</button>
       <p class="hint">Otworzy się Twój program pocztowy z gotową wiadomością – zobaczysz, co wysyłasz, i sam zdecydujesz. Poczta w przeglądarce (np. Gmail)? Kliknij „Skopiuj treść maila” i wklej ją do nowej wiadomości na <b>kontakt@zyskwfirmie.pl</b>.</p><p class="msg" id="planMsg" role="status"></p></div>
     </div>
   </section>
+  </section>
 
-  <section class="how" aria-labelledby="how-h">
+  <section class="section how" aria-labelledby="how-h">
     <h2 id="how-h">Jak to działa</h2>
     <div class="steps">
       <div class="step"><div class="n">1</div><b>Wpisujesz abonamenty</b><p class="hint">Tylko nazwy, ceny i liczby. Nie łączymy się z Twoimi kontami ani systemami.</p></div>
@@ -109,9 +162,30 @@
     </div>
   </section>
 
+  <section class="section" id="jak-zarabiamy" aria-labelledby="money-h">
+    <div class="section-head"><h2 id="money-h">Jak zarabiamy</h2><p>Co jest bezpłatne, co płatne i czego nie robimy.</p></div>
+    <div class="honest">
+      <div class="card"><h3>Bezpłatne</h3><ul><li>kalkulator, doradca M365 i test bezpieczeństwa,</li><li>wyniki z kwotami i wskazówkami „jak to zrobić”,</li><li>checklisty i szablony pism – bez podawania maila.</li></ul></div>
+      <div class="card"><h3>Płatne (dla chętnych)</h3><ul><li>pełny plan działania – 49 zł jednorazowo,</li><li>pakiet naprawczy Microsoft 365 – 79 zł jednorazowo.</li></ul><p class="hint">Bez abonamentu. Płacisz tylko wtedy, gdy chcesz oszczędzić czas.</p></div>
+      <div class="card"><h3>Czego nie robimy</h3><ul><li>nie bierzemy prowizji od dostawców,</li><li>nie sprzedajemy ani nie przekazujemy danych,</li><li>nie mamy reklam ani ciasteczek śledzących,</li><li>nie dzwonimy i nie umawiamy „spotkań handlowych”.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="section faq" id="faq" aria-labelledby="faq-h">
+    <div class="section-head"><h2 id="faq-h">Najczęstsze pytania</h2></div>
+    <details><summary>Kto stoi za ZyskWFirmie?</summary><p>Narzędzia tworzy administrator IT, który na co dzień zarządza Microsoft 365, licencjami i bezpieczeństwem w firmach. ZyskWFirmie powstało, bo w małych firmach na przegląd kosztów i ustawień zwykle brakuje czasu – te narzędzia pozwalają zrobić go samodzielnie.</p></details>
+    <details><summary>Mam firmę, która zajmuje się moim IT. Czy to dla mnie?</summary><p>Tak. Wynik możesz przekazać osobie lub firmie, która dba o Twoje IT – macie wtedy konkretną listę do omówienia i szybciej podejmiecie decyzje. Narzędzia przydają się też samym specjalistom IT do szybkiego przeglądu u klienta.</p></details>
+    <details><summary>Czy muszę podawać hasła albo dawać dostęp do systemów?</summary><p>Nie. Nigdy nie prosimy o hasła ani dostęp. Wpisujesz tylko liczby (ceny, liczbę licencji) albo odpowiadasz Tak/Nie. Wszystko liczy się w Twojej przeglądarce i nie jest nigdzie wysyłane.</p></details>
+    <details><summary>Skąd wiecie, ile mogę zaoszczędzić?</summary><p>Z Twoich danych: liczymy licencje opłacane, a nieużywane, narzędzia, które robią to samo, i pakiety droższe niż potrzeba. Uwzględniamy daty odnowienia, bo przy umowach rocznych wiele zmian możesz zrobić dopiero przy odnowieniu. To szacunek – dokładna kwota zależy od warunków Twojej umowy.</p></details>
+    <details><summary>Czy to działa tylko z Microsoft 365?</summary><p>Kalkulator, checklisty i szablony działają z dowolnymi usługami: Google Workspace, telefony, programy księgowe, karty sportowe, CRM i inne. Doradca pakietu i test bezpieczeństwa dotyczą Microsoft 365, bo to najczęstszy pakiet w małych firmach.</p></details>
+    <details><summary>Czy chmura (OneDrive, Dysk Google) to nie jest już kopia zapasowa?</summary><p>Nie całkiem. Synchronizacja przenosi na wszystkie urządzenia także usunięcie albo zaszyfrowanie pliku przez wirusa, a usunięte elementy są przechowywane zwykle tylko 14–30 dni. Chmura świetnie chroni przed awarią laptopa, ale warto mieć też kopię w innym miejscu – w tym jedną odłączoną od sieci. Sprawdzisz to w teście <a href="kopie-zapasowe.html">kopii zapasowych</a>.</p></details>
+    <details><summary>Czy szablony pism są wiążące prawnie?</summary><p>To sprawdzone wzory, a nie porada prawna. Przed wysłaniem sprawdź w swojej umowie okres i formę wypowiedzenia (np. czy wymagany jest podpis albo panel klienta).</p></details>
+    <details><summary>Co dostanę w płatnym planie i czy mogę zobaczyć przykład?</summary><p>Plan z kolejnością działań, instrukcjami u konkretnych dostawców, gotowymi wiadomościami i kalendarzem odnowień. Przykład pokazujemy na prośbę – napisz na kontakt@zyskwfirmie.pl. Teraz pierwsze 10 firm dostaje plan bezpłatnie w zamian za opinię.</p></details>
+  </section>
+
   <section class="card" id="signupCard" aria-labelledby="sign-h">
-    <h2 id="sign-h">Chcę pełną wersję</h2>
-    <p class="hint">Pełny plan działania – <b>49 zł jednorazowo</b> – jest w przygotowaniu. Zostaw e-mail: <b>pierwszym 10 firmom</b> przygotujemy go za darmo w zamian za opinię, pozostałym damy znać, gdy ruszy. Nic nie płacisz przy zapisie. Bez spamu.</p>
+    <h2 id="sign-h">Powiadom mnie o nowych narzędziach</h2>
+    <p class="hint">Raz na jakiś czas krótka wiadomość: nowe narzędzie, nowa checklista albo zmiana cen u dużych dostawców, na którą warto zareagować. Możesz zrezygnować jednym kliknięciem. Zapis jest dobrowolny – wszystkie narzędzia działają bez niego.</p>
     <form id="signup" novalidate>
       <div class="grid">
         <div><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required></div>
@@ -134,7 +208,7 @@
       <div class="hp" aria-hidden="true"><label for="website">Nie wypełniaj tego pola</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
       <div class="consent">
         <input id="consent" type="checkbox" required>
-        <label for="consent">Zgadzam się na kontakt e-mailowy w sprawie uruchomienia narzędzia. Mogę wycofać zgodę w każdej chwili. Szczegóły w <a href="polityka-prywatnosci.html">polityce prywatności</a>.</label>
+        <label for="consent">Zgadzam się na wiadomości e-mail od ZyskWFirmie o nowych narzędziach i pełnej wersji. Mogę wycofać zgodę w każdej chwili. Szczegóły w <a href="polityka-prywatnosci.html">polityce prywatności</a>.</label>
       </div>
       <button class="btn btn-primary" type="submit">Zapisz mnie</button>
       <div class="msg" id="signupMsg" role="status"></div>
@@ -142,11 +216,29 @@
   </section>
 </main>
 
-<footer class="wrap">
-  <p>ZyskWFirmie wspiera wyzwanie <a href="https://polskaadventureultra.github.io/polska-adventure-ultra-pwa/" target="_blank" rel="noopener">Polska Adventure Ultra</a> – 4000 km wokół Polski biegiem, rowerem i kajakiem.</p>
-  <p>Kalkulator ma charakter informacyjny – wynik to szacunek na podstawie wpisanych danych, a decyzje podejmujesz samodzielnie.</p>
-  <p><a href="polityka-prywatnosci.html">Polityka prywatności</a> · Administrator danych: <span id="adminName">Artur Śniosek</span>, kontakt: <a id="adminEmail" href="mailto:kontakt@zyskwfirmie.pl">kontakt@zyskwfirmie.pl</a></p>
-</footer>
+<!--FOOTER-->
+<footer class="site-footer"><div class="wrap">
+  <div>
+    <a class="logo" href="./"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+    <p>Praktyczne narzędzia dla małych firm i osób, które dbają o ich IT: koszty, Microsoft 365 i bezpieczeństwo. Niezależni od dostawców – nie bierzemy prowizji i nie mamy reklam.</p>
+  </div>
+  <div><h4>Narzędzia</h4><ul>
+    <li><a href="./#kalkulator">Kalkulator abonamentów</a></li>
+    <li><a href="pakiet-m365.html">Doradca Microsoft 365</a></li>
+    <li><a href="bezpieczenstwo.html">Test bezpieczeństwa M365</a></li>
+    <li><a href="kopie-zapasowe.html">Kopie zapasowe</a></li>
+    <li><a href="checklisty.html">Checklisty IT</a></li>
+    <li><a href="szablony.html">Szablony pism</a></li>
+  </ul></div>
+  <div><h4>Informacje</h4><ul>
+    <li><a href="./#jak-zarabiamy">Jak zarabiamy</a></li>
+    <li><a href="./#faq">Najczęstsze pytania</a></li>
+    <li><a href="polityka-prywatnosci.html">Polityka prywatności</a></li>
+    <li><a href="mailto:kontakt@zyskwfirmie.pl">kontakt@zyskwfirmie.pl</a></li>
+  </ul></div>
+  <p class="fine">Narzędzia mają charakter informacyjny – wyniki to szacunki na podstawie wpisanych danych, a decyzje podejmujesz samodzielnie. Szablony pism to wzory, nie porada prawna. Microsoft 365 jest znakiem towarowym Microsoft Corporation; ZyskWFirmie nie jest powiązane z Microsoft ani z żadnym dostawcą. ZyskWFirmie wspiera wyzwanie <a href="https://polskaadventureultra.github.io/polska-adventure-ultra-pwa/" target="_blank" rel="noopener">Polska Adventure Ultra</a>.</p>
+</div></footer>
+<!--/FOOTER-->
 
 <script src="common.js"></script>
 <script src="calc.js"></script>

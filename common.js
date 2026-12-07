@@ -18,3 +18,11 @@ function track(kind) {
   } catch {}
 }
 track("visit");
+
+// Menu na telefonie
+(() => {
+  const b = document.getElementById("navToggle"), n = document.getElementById("mainnav");
+  if (!b || !n) return;
+  b.addEventListener("click", () => { const o = n.classList.toggle("open"); b.setAttribute("aria-expanded", String(o)); });
+  n.addEventListener("click", (e) => { if (e.target.tagName === "A") { n.classList.remove("open"); b.setAttribute("aria-expanded", "false"); } });
+})();
