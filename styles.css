@@ -383,3 +383,10 @@ textarea { font: inherit; width: 100%; padding: 9px 10px; border: 1px solid #cfd
 .inline-form { display: flex; gap: 10px; flex-wrap: wrap; } .inline-form input { flex: 1 1 260px; }
 .rec-code { display: block; font-family: Consolas, "Courier New", monospace; font-size: 13.5px; background: #f3f5f8; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; margin: 6px 0; word-break: break-all; user-select: all; }
 #dFix h3 { margin-top: 18px; }
+
+/* Strona */
+.scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 6px 0 12px; }
+.score { border-radius: 10px; padding: 14px; text-align: center; border: 1px solid var(--line); }
+.score b { display: block; font-size: 32px; line-height: 1.1; } .score span { font-size: 14px; color: var(--muted); }
+.score.v1 b { color: var(--accent); } .score.v2 b { color: #b7832f; } .score.v3 b { color: #a5432f; }
+.metrics { margin: 0 0 8px; padding-left: 20px; }
