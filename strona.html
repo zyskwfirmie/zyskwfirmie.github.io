@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<!--HEAD-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://kwllgomituekhxgregkp.supabase.co https://wl-api.mf.gov.pl https://dns.google https://observatory-api.mdn.mozilla.net https://www.googleapis.com; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#10213a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<!--/HEAD-->
+<title>Sprawdź stronę firmy – bezpieczeństwo, szybkość, dostępność, SEO | ZyskWFirmie</title>
+<meta name="description" content="Wpisz adres strony firmy i sprawdź jej zabezpieczenia (HTTPS, nagłówki bezpieczeństwa), szybkość na telefonie, dostępność i SEO. Wynik prostym językiem, bezpłatnie.">
+<link rel="canonical" href="https://zyskwfirmie.pl/strona.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="ZyskWFirmie">
+<meta property="og:url" content="https://zyskwfirmie.pl/strona.html">
+<meta property="og:title" content="Sprawdź stronę firmy">
+<meta property="og:description" content="Bezpieczeństwo, szybkość, dostępność i SEO strony firmy – wynik prostym językiem.">
+<meta property="og:image" content="https://zyskwfirmie.pl/og.png">
+</head>
+<body>
+<!--HEADER:strona-->
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+  <button type="button" class="navtoggle" id="navToggle" aria-expanded="false" aria-controls="mainnav">Menu</button>
+  <nav class="mainnav" id="mainnav" aria-label="Główne menu">
+    <a href="./#narzedzia" data-p="index">Narzędzia</a>
+    <a href="przelew.html" data-p="przelew">Przed przelewem</a>
+    <a href="oszustwa.html" data-p="oszustwa">Oszustwa</a>
+    <a href="teczka.html" data-p="teczka">Teczka awaryjna</a>
+    <a href="terminy.html" data-p="terminy">Terminy</a>
+    <a href="podroz.html" data-p="podroz">Delegacje</a>
+    <a href="kopie-zapasowe.html" data-p="backup">Kopie</a>
+    <a href="bezpieczenstwo.html" data-p="sec">Microsoft 365</a>
+  </nav>
+</div></header>
+<!--/HEADER-->
+
+<main class="wrap" id="tresc">
+  <section class="page-head">
+    <p class="kicker">Sprawdź stronę firmy</p>
+    <h1>Jak wypada strona Twojej firmy?</h1>
+    <p class="lead">Sprawdzimy zabezpieczenia strony, a także jej szybkość na telefonie, dostępność i widoczność w Google. Wynik przetłumaczymy na prosty język – z listą rzeczy, które warto poprawić.</p>
+  </section>
+
+  <section class="card">
+    <label for="wUrl">Adres strony</label>
+    <div class="inline-form">
+      <input id="wUrl" placeholder="np. mojafirma.pl" autocomplete="off" inputmode="url" spellcheck="false">
+      <button type="button" class="btn btn-primary" id="wCheck">Sprawdź</button>
+    </div>
+    <p class="hint">Sprawdzamy tylko publiczną stronę – tak, jak widzi ją każdy odwiedzający. Adres trafia do bezpłatnych narzędzi Mozilla Observatory i Google PageSpeed Insights; nie zapisujemy go. Pełny test trwa do minuty.</p>
+    <p class="msg" id="wMsg" role="status"></p>
+  </section>
+
+  <section class="card result" id="wSec">
+    <h2>Bezpieczeństwo strony</h2>
+    <div id="wSecVerdict" class="verdict"></div>
+    <ul class="findings sec-findings" id="wSecList"></ul>
+  </section>
+
+  <section class="card result" id="wPerf">
+    <h2>Szybkość, dostępność i SEO (telefon)</h2>
+    <div id="wPerfBody"></div>
+  </section>
+
+  <section class="card result" id="wMore">
+    <h2>Co jeszcze warto sprawdzić</h2>
+    <ul class="findings sec-findings">
+      <li class="sev1"><b>Poczta w tej samej domenie</b>Czy nikt nie może wysyłać maili w imieniu firmy? <a id="wDomLink" href="domena.html">Sprawdź domenę firmy →</a></li>
+      <li class="sev1"><b>Aktualizacje i kopie strony</b>Najczęstsza przyczyna włamań na strony małych firm to nieaktualne wtyczki i motywy (np. w WordPressie). Upewnij się, że ktoś regularnie aktualizuje stronę i robi jej kopie zapasowe.</li>
+      <li class="sev1"><b>Ciasteczka i zgody</b>Jeśli strona używa Google Analytics, piksela Facebooka lub podobnych narzędzi, potrzebna jest zgoda odwiedzających przed ich uruchomieniem.</li>
+    </ul>
+    <p class="hint">Potrzebujesz pomocy z poprawkami strony? <a href="zgloszenie.html">Zgłoś sprawę IT</a> – najpierw wycena.</p>
+    <div class="row-actions no-print"><button type="button" class="btn btn-ghost" id="wPrint">Drukuj wynik</button></div>
+  </section>
+</main>
+
+<!--FOOTER-->
+<footer class="site-footer"><div class="wrap">
+  <div>
+    <a class="logo" href="./"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+    <p>Praktyczne narzędzia dla małych firm i osób, które dbają o ich IT: koszty, Microsoft 365 i bezpieczeństwo. Niezależni od dostawców – nie bierzemy prowizji i nie mamy reklam.</p>
+  </div>
+  <div><h4>Narzędzia</h4><ul>
+    <li><a href="przelew.html">Sprawdź przed przelewem</a></li>
+    <li><a href="ksef.html">KSeF 2027 – checklista</a></li>
+    <li><a href="oszustwa.html">Oszustwa na firmy</a></li>
+    <li><a href="domena.html">Sprawdź domenę firmy</a></li>
+    <li><a href="strona.html">Sprawdź stronę firmy</a></li>
+    <li><a href="teczka.html">Teczka awaryjna firmy</a></li>
+    <li><a href="terminy.html">Terminy firmy z przypomnieniem</a></li>
+    <li><a href="podroz.html">Podróż służbowa i delegacje</a></li>
+    <li><a href="zgloszenie.html">Zgłoś sprawę IT</a></li>
+    <li><a href="./#kalkulator">Kalkulator abonamentów</a></li>
+    <li><a href="pakiet-m365.html">Doradca Microsoft 365</a></li>
+    <li><a href="bezpieczenstwo.html">Test bezpieczeństwa M365</a></li>
+    <li><a href="kopie-zapasowe.html">Kopie zapasowe</a></li>
+    <li><a href="checklisty.html">Checklisty IT</a></li>
+    <li><a href="szablony.html">Szablony pism</a></li>
+  </ul></div>
+  <div><h4>Informacje</h4><ul>
+    <li><a href="./#jak-zarabiamy">Jak zarabiamy</a></li>
+    <li><a href="./#faq">Najczęstsze pytania</a></li>
+    <li><a href="./#pau">Wspieramy Polska Adventure Ultra</a></li>
+    <li><a href="regulamin.html">Regulamin i usługodawca</a></li>
+    <li><a href="polityka-prywatnosci.html">Polityka prywatności</a></li>
+    <li><a href="mailto:kontakt@zyskwfirmie.pl">kontakt@zyskwfirmie.pl</a></li>
+  </ul></div>
+  <p class="fine">Narzędzia mają charakter informacyjny – wyniki to szacunki na podstawie wpisanych danych, a decyzje podejmujesz samodzielnie. Szablony pism to wzory, nie porada prawna. Microsoft 365 jest znakiem towarowym Microsoft Corporation; ZyskWFirmie nie jest powiązane z Microsoft ani z żadnym dostawcą. ZyskWFirmie wspiera wyzwanie <a href="https://polskaadventureultra.pl/" target="_blank" rel="noopener">Polska Adventure Ultra</a>.</p>
+</div></footer>
+<!--/FOOTER-->
+<script src="common.js"></script>
+<script src="calc.js"></script>
+<script src="strona.js"></script>
+</body>
+</html>
