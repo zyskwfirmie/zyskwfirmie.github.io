@@ -4,7 +4,7 @@
 <!--HEAD-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://kwllgomituekhxgregkp.supabase.co; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://kwllgomituekhxgregkp.supabase.co https://wl-api.mf.gov.pl; form-action 'self'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#10213a">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -31,12 +31,11 @@
   <a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
   <button type="button" class="navtoggle" id="navToggle" aria-expanded="false" aria-controls="mainnav">Menu</button>
   <nav class="mainnav" id="mainnav" aria-label="Główne menu">
-    <a href="./#kalkulator" data-p="index" aria-current="page">Kalkulator</a>
-    <a href="pakiet-m365.html" data-p="m365">Doradca M365</a>
-    <a href="bezpieczenstwo.html" data-p="sec">Bezpieczeństwo</a>
+    <a href="./#narzedzia" data-p="index" aria-current="page">Narzędzia</a>
+    <a href="przelew.html" data-p="przelew">Sprawdź przed przelewem</a>
+    <a href="teczka.html" data-p="teczka">Teczka awaryjna</a>
     <a href="kopie-zapasowe.html" data-p="backup">Kopie zapasowe</a>
-    <a href="checklisty.html" data-p="check">Checklisty</a>
-    <a href="szablony.html" data-p="tpl">Szablony pism</a>
+    <a href="bezpieczenstwo.html" data-p="sec">Bezpieczeństwo M365</a>
     <a href="./#faq" data-p="faq">Pytania</a>
   </nav>
 </div></header>
@@ -78,6 +77,8 @@
   <section class="section" id="narzedzia" aria-labelledby="tools-h">
     <div class="section-head"><h2 id="tools-h">Wybierz, od czego zacząć</h2><p>Każde narzędzie działa samodzielnie i daje konkretny wynik – kwotę, listę kroków albo gotowe pismo.</p></div>
     <div class="tools">
+      <a class="tool" href="przelew.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M8 15l2 2 4-4"/></svg></span><span class="newtag">Nowe</span><h3>Sprawdź przed przelewem</h3><p>Biała lista VAT, poprawność numeru konta, podrobiony adres nadawcy i zmiana rachunku – zanim zapłacisz fakturę.</p><span class="meta">1 minuta →</span></a>
+      <a class="tool" href="teczka.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/><path d="M3 12h18"/></svg></span><span class="newtag">Nowe</span><h3>Teczka awaryjna firmy</h3><p>Gdy właściciela nie ma: konta i dostępy (bez haseł), osoby zaufane, płatności i terminy. Wypełniasz u siebie, drukujesz.</p><span class="meta">Dane nie opuszczają komputera →</span></a>
       <a class="tool" href="#kalkulator"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg></span><h3>Kalkulator abonamentów</h3><p>Nieużywane licencje, dublujące się narzędzia i realna oszczędność z uwzględnieniem dat odnowienia umów.</p><span class="meta">3 minuty →</span></a>
       <a class="tool" href="pakiet-m365.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg></span><h3>Doradca Microsoft 365</h3><p>Czy na pewno każdy potrzebuje Business Standard albo Premium? Sprawdź, jaki pakiet wystarczy i ile zaoszczędzisz rocznie.</p><span class="meta">6 pytań →</span></a>
       <a class="tool" href="bezpieczenstwo.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M12 8v5M12 16h.01"/></svg></span><h3>Test bezpieczeństwa M365</h3><p>12 pytań o to, co najczęściej kończy się przejęciem poczty i fałszywą fakturą: MFA, konta byłych pracowników, przekierowania.</p><span class="meta">3 minuty →</span></a>
@@ -178,6 +179,8 @@
     <details><summary>Czy muszę podawać hasła albo dawać dostęp do systemów?</summary><p>Nie. Nigdy nie prosimy o hasła ani dostęp. Wpisujesz tylko liczby (ceny, liczbę licencji) albo odpowiadasz Tak/Nie. Wszystko liczy się w Twojej przeglądarce i nie jest nigdzie wysyłane.</p></details>
     <details><summary>Skąd wiecie, ile mogę zaoszczędzić?</summary><p>Z Twoich danych: liczymy licencje opłacane, a nieużywane, narzędzia, które robią to samo, i pakiety droższe niż potrzeba. Uwzględniamy daty odnowienia, bo przy umowach rocznych wiele zmian możesz zrobić dopiero przy odnowieniu. To szacunek – dokładna kwota zależy od warunków Twojej umowy.</p></details>
     <details><summary>Czy to działa tylko z Microsoft 365?</summary><p>Kalkulator, checklisty i szablony działają z dowolnymi usługami: Google Workspace, telefony, programy księgowe, karty sportowe, CRM i inne. Doradca pakietu i test bezpieczeństwa dotyczą Microsoft 365, bo to najczęstszy pakiet w małych firmach.</p></details>
+    <details><summary>Czy teczka awaryjna jest bezpieczna? Gdzie trafiają moje dane?</summary><p>Teczka działa wyłącznie w Twojej przeglądarce – nic nie jest wysyłane do nas ani nigdzie indziej. Możesz to sprawdzić, odłączając internet po otwarciu strony. Domyślnie nic się nie zapisuje; teczkę zapisujesz sam do pliku albo drukujesz. Nie wpisuj w niej haseł.</p></details>
+    <details><summary>Skąd „Sprawdź przed przelewem” bierze dane o firmie?</summary><p>Z publicznego wykazu podatników VAT Ministerstwa Finansów (biała lista). Zapytanie z NIP i numerem konta idzie bezpośrednio z Twojej przeglądarki do Ministerstwa, nie przez nasz serwer. Identyfikator zapytania możesz zachować jako potwierdzenie sprawdzenia.</p></details>
     <details><summary>Czy chmura (OneDrive, Dysk Google) to nie jest już kopia zapasowa?</summary><p>Nie całkiem. Synchronizacja przenosi na wszystkie urządzenia także usunięcie albo zaszyfrowanie pliku przez wirusa, a usunięte elementy są przechowywane zwykle tylko 14–30 dni. Chmura świetnie chroni przed awarią laptopa, ale warto mieć też kopię w innym miejscu – w tym jedną odłączoną od sieci. Sprawdzisz to w teście <a href="kopie-zapasowe.html">kopii zapasowych</a>.</p></details>
     <details><summary>Czy szablony pism są wiążące prawnie?</summary><p>To sprawdzone wzory, a nie porada prawna. Przed wysłaniem sprawdź w swojej umowie okres i formę wypowiedzenia (np. czy wymagany jest podpis albo panel klienta).</p></details>
     <details><summary>Co dostanę w płatnym planie i czy mogę zobaczyć przykład?</summary><p>Plan z kolejnością działań, instrukcjami u konkretnych dostawców, gotowymi wiadomościami i kalendarzem odnowień. Przykład pokazujemy na prośbę – napisz na kontakt@zyskwfirmie.pl. Teraz pierwsze 10 firm dostaje plan bezpłatnie w zamian za opinię.</p></details>
@@ -223,6 +226,8 @@
     <p>Praktyczne narzędzia dla małych firm i osób, które dbają o ich IT: koszty, Microsoft 365 i bezpieczeństwo. Niezależni od dostawców – nie bierzemy prowizji i nie mamy reklam.</p>
   </div>
   <div><h4>Narzędzia</h4><ul>
+    <li><a href="przelew.html">Sprawdź przed przelewem</a></li>
+    <li><a href="teczka.html">Teczka awaryjna firmy</a></li>
     <li><a href="./#kalkulator">Kalkulator abonamentów</a></li>
     <li><a href="pakiet-m365.html">Doradca Microsoft 365</a></li>
     <li><a href="bezpieczenstwo.html">Test bezpieczeństwa M365</a></li>

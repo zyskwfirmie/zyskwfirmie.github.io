@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<!--HEAD-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://kwllgomituekhxgregkp.supabase.co https://wl-api.mf.gov.pl; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#10213a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<!--/HEAD-->
+<title>Sprawdź przed przelewem – biała lista VAT, podrobiony e-mail, zmiana konta | ZyskWFirmie</title>
+<meta name="description" content="Zanim zapłacisz fakturę: sprawdź numer konta na białej liście VAT, poprawność numeru, podrobiony adres e-mail nadawcy i zmianę rachunku. Bezpłatnie, bez logowania.">
+<link rel="canonical" href="https://zyskwfirmie.pl/przelew.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="ZyskWFirmie">
+<meta property="og:url" content="https://zyskwfirmie.pl/przelew.html">
+<meta property="og:title" content="Sprawdź fakturę przed przelewem">
+<meta property="og:description" content="Biała lista VAT, podrobiony adres nadawcy, zmiana numeru konta – w jednym miejscu, przed wysłaniem pieniędzy.">
+<meta property="og:image" content="https://zyskwfirmie.pl/og.png">
+</head>
+<body>
+<!--HEADER:przelew-->
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+  <button type="button" class="navtoggle" id="navToggle" aria-expanded="false" aria-controls="mainnav">Menu</button>
+  <nav class="mainnav" id="mainnav" aria-label="Główne menu">
+    <a href="./#narzedzia" data-p="index">Narzędzia</a>
+    <a href="przelew.html" data-p="przelew" aria-current="page">Sprawdź przed przelewem</a>
+    <a href="teczka.html" data-p="teczka">Teczka awaryjna</a>
+    <a href="kopie-zapasowe.html" data-p="backup">Kopie zapasowe</a>
+    <a href="bezpieczenstwo.html" data-p="sec">Bezpieczeństwo M365</a>
+    <a href="./#faq" data-p="faq">Pytania</a>
+  </nav>
+</div></header>
+<!--/HEADER-->
+
+<main class="wrap" id="tresc">
+  <section class="page-head">
+    <p class="kicker">Sprawdź przed przelewem</p>
+    <h1>Sprawdź fakturę, zanim wyślesz pieniądze</h1>
+    <p class="lead">Oszuści przejmują skrzynki pocztowe firm albo podszywają się pod nie i wysyłają faktury z podmienionym numerem konta. Kilka sprawdzeń przed przelewem wychwytuje większość takich prób.</p>
+  </section>
+
+  <form class="card" id="pForm" novalidate>
+    <h2>Dane z faktury</h2>
+    <div class="adv-grid">
+      <div><label for="pNip">NIP sprzedawcy</label><input id="pNip" inputmode="numeric" autocomplete="off" placeholder="np. 526-025-09-95"></div>
+      <div><label for="pAcc">Numer konta z faktury</label><input id="pAcc" inputmode="numeric" autocomplete="off" placeholder="26 cyfr, z PL lub bez"></div>
+      <div><label for="pAmount">Kwota brutto (zł, opcjonalnie)</label><input id="pAmount" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <h2 class="mt">Dodatkowe sprawdzenia (opcjonalnie)</h2>
+    <div class="adv-grid">
+      <div><label for="pFrom">Adres e-mail, z którego przyszła faktura</label><input id="pFrom" autocomplete="off" placeholder="np. faktury@firma.pl"></div>
+      <div><label for="pKnown">Adres, z którego ta firma pisała wcześniej</label><input id="pKnown" autocomplete="off" placeholder="np. biuro@firma.pl lub firma.pl"></div>
+      <div><label for="pPrev">Numer konta z poprzedniej faktury</label><input id="pPrev" inputmode="numeric" autocomplete="off"></div>
+    </div>
+    <label class="checkline"><input type="checkbox" id="pChange"><span><b>W wiadomości jest prośba o zmianę numeru konta albo nacisk na pilną płatność</b></span></label>
+    <label class="checkline"><input type="checkbox" id="pFirst"><span><b>To pierwsza płatność do tej firmy</b></span></label>
+    <div class="row-actions"><button type="submit" class="btn btn-primary" id="pCheck">Sprawdź</button></div>
+    <p class="hint mt">NIP i numer konta są sprawdzane w wykazie podatników VAT Ministerstwa Finansów (biała lista) – zapytanie idzie <b>bezpośrednio z Twojej przeglądarki do Ministerstwa</b>, nie przez nasz serwer. Pozostałe sprawdzenia odbywają się tylko na Twoim komputerze.</p>
+  </form>
+
+  <section class="card result" id="pResult" aria-live="polite">
+    <h2>Wynik</h2>
+    <div class="verdict" id="pVerdict"></div>
+    <ul class="findings sec-findings" id="pList"></ul>
+    <div id="pProof" class="note"></div>
+    <div class="result-actions no-print">
+      <button type="button" class="btn btn-ghost" id="pPrint">Zapisz wynik jako PDF</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Dobre nawyki przy każdej fakturze</h2></div>
+    <div class="honest">
+      <div class="card"><h3>Zmiana konta = telefon</h3><p class="hint">Każdą informację o nowym numerze konta potwierdź telefonicznie – pod numerem, który znasz z wcześniejszych dokumentów, a nie z tej wiadomości.</p></div>
+      <div class="card"><h3>Pierwszy przelew</h3><p class="hint">Przy nowym kontrahencie sprawdź białą listę i rozważ mały przelew testowy, potwierdzony przez odbiorcę.</p></div>
+      <div class="card"><h3>Powyżej 15 000 zł</h3><p class="hint">Płatność powyżej 15 000 zł brutto na konto czynnego podatnika VAT spoza białej listy może oznaczać brak kosztu podatkowego i odpowiedzialność za VAT sprzedawcy – chyba że w ciągu 7 dni złożysz zawiadomienie ZAW-NR. Szczegóły potwierdź u księgowej.</p></div>
+    </div>
+  </section>
+  <div class="note">Narzędzie pomaga wychwycić typowe sygnały oszustwa, ale nie daje gwarancji – przejęta prawdziwa skrzynka kontrahenta może wysłać wiadomość z poprawnego adresu. Przy jakiejkolwiek wątpliwości potwierdź płatność telefonicznie.</div>
+</main>
+
+<!--FOOTER-->
+<footer class="site-footer"><div class="wrap">
+  <div>
+    <a class="logo" href="./"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+    <p>Praktyczne narzędzia dla małych firm i osób, które dbają o ich IT: koszty, Microsoft 365 i bezpieczeństwo. Niezależni od dostawców – nie bierzemy prowizji i nie mamy reklam.</p>
+  </div>
+  <div><h4>Narzędzia</h4><ul>
+    <li><a href="przelew.html">Sprawdź przed przelewem</a></li>
+    <li><a href="teczka.html">Teczka awaryjna firmy</a></li>
+    <li><a href="./#kalkulator">Kalkulator abonamentów</a></li>
+    <li><a href="pakiet-m365.html">Doradca Microsoft 365</a></li>
+    <li><a href="bezpieczenstwo.html">Test bezpieczeństwa M365</a></li>
+    <li><a href="kopie-zapasowe.html">Kopie zapasowe</a></li>
+    <li><a href="checklisty.html">Checklisty IT</a></li>
+    <li><a href="szablony.html">Szablony pism</a></li>
+  </ul></div>
+  <div><h4>Informacje</h4><ul>
+    <li><a href="./#jak-zarabiamy">Jak zarabiamy</a></li>
+    <li><a href="./#faq">Najczęstsze pytania</a></li>
+    <li><a href="polityka-prywatnosci.html">Polityka prywatności</a></li>
+    <li><a href="mailto:kontakt@zyskwfirmie.pl">kontakt@zyskwfirmie.pl</a></li>
+  </ul></div>
+  <p class="fine">Narzędzia mają charakter informacyjny – wyniki to szacunki na podstawie wpisanych danych, a decyzje podejmujesz samodzielnie. Szablony pism to wzory, nie porada prawna. Microsoft 365 jest znakiem towarowym Microsoft Corporation; ZyskWFirmie nie jest powiązane z Microsoft ani z żadnym dostawcą. ZyskWFirmie wspiera wyzwanie <a href="https://polskaadventureultra.github.io/polska-adventure-ultra-pwa/" target="_blank" rel="noopener">Polska Adventure Ultra</a>.</p>
+</div></footer>
+<!--/FOOTER-->
+<script src="common.js"></script>
+<script src="calc.js"></script>
+<script src="przelew.js"></script>
+</body>
+</html>

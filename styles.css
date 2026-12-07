@@ -319,3 +319,32 @@ table.plan td.blank { color: #b0b7c2; }
 .sec-findings li.sev2 { background: #fbf7ef; border-left-color: #b7832f; }
 .sec-findings li.sev1 { background: #f4f8f6; border-left-color: var(--accent); }
 .sec-findings .tag { color: var(--muted); letter-spacing: .4px; }
+
+/* Przelew i teczka */
+.mt { margin-top: 18px; }
+textarea { font: inherit; width: 100%; padding: 9px 10px; border: 1px solid #cfd5de; border-radius: 6px; resize: vertical; }
+.verdict { font-size: 19px; font-weight: 700; padding: 14px 16px; border-radius: 8px; margin: 6px 0 14px; border-left: 4px solid; }
+.verdict.v3 { background: #fbf3f1; border-color: #a5432f; color: #7a2a1b; }
+.verdict.v2 { background: #fbf7ef; border-color: #b7832f; color: #6b4a12; }
+.verdict.v1 { background: #f4f8f6; border-color: var(--accent); color: var(--accent); }
+.newtag { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--accent); margin-top: 10px; }
+.newtag + h3 { margin-top: 2px; }
+.privacy { background: #f4f8f6; border: 1px solid #d8e8e1; border-radius: 10px; padding: 14px 16px; font-size: 14.5px; margin: 6px 0 4px; }
+.rowbox { border-bottom: 1px dashed var(--line); padding: 6px 0 10px; margin-bottom: 8px; }
+.del-row { font-size: 13px; margin-top: 6px; color: var(--muted); }
+.filebtn { position: relative; overflow: hidden; display: inline-block; }
+.filebtn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.doc { display: none; }
+.doc table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 8px; }
+.doc th, .doc td { border: 1px solid #999; padding: 5px 6px; text-align: left; vertical-align: top; }
+.doc h1 { font-size: 22px; margin: 0 0 4px; } .doc h2 { font-size: 15px; margin: 16px 0 6px; }
+.doc-meta { font-size: 13px; margin: 0 0 8px; } .doc-warn { font-size: 12px; border: 1px solid #999; padding: 6px 8px; }
+.doc .pre { white-space: pre-wrap; font-size: 13px; } .doc-foot { font-size: 11px; color: #666; margin-top: 18px; }
+@media print {
+  body.teczka-page main > *:not(#tDoc) { display: none !important; }
+  .doc { display: block !important; color: #000; }
+  .doc thead { display: table-header-group !important; } .doc table, .doc tr, .doc td { display: revert !important; width: auto !important; }
+  .doc tr { border: 0; padding: 0; position: static; }
+  #pResult { display: block !important; }
+  .verdict { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

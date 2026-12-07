@@ -7,12 +7,12 @@ create table if not exists public.daily_counts (
   kind  text not null,
   n     integer not null default 0,
   primary key (day, kind),
-  constraint daily_counts_kind_chk check (kind in ('visit','calc','send_plan','copy_plan','signup','sec_test','sec_send','example','pdf','advisor','checklist','template','backup','backup_send'))
+  constraint daily_counts_kind_chk check (kind in ('visit','calc','send_plan','copy_plan','signup','sec_test','sec_send','example','pdf','advisor','checklist','template','backup','backup_send','transfer','binder'))
 );
 -- Aktualizacja listy zdarzeń dla istniejącej tabeli (test bezpieczeństwa M365):
 alter table public.daily_counts drop constraint if exists daily_counts_kind_chk;
 alter table public.daily_counts add constraint daily_counts_kind_chk
-  check (kind in ('visit','calc','send_plan','copy_plan','signup','sec_test','sec_send','example','pdf','advisor','checklist','template','backup','backup_send'));
+  check (kind in ('visit','calc','send_plan','copy_plan','signup','sec_test','sec_send','example','pdf','advisor','checklist','template','backup','backup_send','transfer','binder'));
 alter table public.daily_counts enable row level security;
 revoke all on public.daily_counts from public, anon, authenticated;
 
@@ -23,7 +23,7 @@ security definer
 set search_path = public
 as $$
 begin
-  if p_kind not in ('visit','calc','send_plan','copy_plan','signup','sec_test','sec_send','example','pdf','advisor','checklist','template','backup','backup_send') then
+  if p_kind not in ('visit','calc','send_plan','copy_plan','signup','sec_test','sec_send','example','pdf','advisor','checklist','template','backup','backup_send','transfer','binder') then
     return;  -- nieznane zdarzenia ignorujemy po cichu
   end if;
   insert into public.daily_counts (day, kind, n)

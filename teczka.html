@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<!--HEAD-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://kwllgomituekhxgregkp.supabase.co https://wl-api.mf.gov.pl; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#10213a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<!--/HEAD-->
+<title>Teczka awaryjna firmy – co, jeśli właściciel zachoruje? | ZyskWFirmie</title>
+<meta name="description" content="Przygotuj teczkę awaryjną firmy: konta i dostępy (bez haseł), osoby zaufane, zarządca sukcesyjny, pełnomocnictwa, stałe płatności. Działa tylko w Twojej przeglądarce – nic nie jest wysyłane.">
+<link rel="canonical" href="https://zyskwfirmie.pl/teczka.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="ZyskWFirmie">
+<meta property="og:url" content="https://zyskwfirmie.pl/teczka.html">
+<meta property="og:title" content="Teczka awaryjna firmy – gdy właściciela nie ma">
+<meta property="og:description" content="Gdzie są konta, kto ma dostęp, co trzeba zapłacić i do kogo dzwonić. Wypełniasz u siebie, drukujesz, chowasz w bezpiecznym miejscu.">
+<meta property="og:image" content="https://zyskwfirmie.pl/og.png">
+</head>
+<body class="teczka-page">
+<!--HEADER:teczka-->
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+  <button type="button" class="navtoggle" id="navToggle" aria-expanded="false" aria-controls="mainnav">Menu</button>
+  <nav class="mainnav" id="mainnav" aria-label="Główne menu">
+    <a href="./#narzedzia" data-p="index">Narzędzia</a>
+    <a href="przelew.html" data-p="przelew">Sprawdź przed przelewem</a>
+    <a href="teczka.html" data-p="teczka" aria-current="page">Teczka awaryjna</a>
+    <a href="kopie-zapasowe.html" data-p="backup">Kopie zapasowe</a>
+    <a href="bezpieczenstwo.html" data-p="sec">Bezpieczeństwo M365</a>
+    <a href="./#faq" data-p="faq">Pytania</a>
+  </nav>
+</div></header>
+<!--/HEADER-->
+
+<main class="wrap" id="tresc">
+  <section class="page-head no-print">
+    <p class="kicker">Teczka awaryjna firmy</p>
+    <h1>Co się stanie z firmą, gdy Ciebie zabraknie na tydzień – albo na dłużej?</h1>
+    <p class="lead">W małej firmie wiele spraw zna tylko właściciel: gdzie jest konto, kto ma dostęp do poczty, co trzeba zapłacić do 20. Teczka awaryjna zbiera to w jednym miejscu – dla rodziny, wspólnika albo księgowej. Przydaje się przy chorobie, wypadku, dłuższym wyjeździe i w najtrudniejszych sytuacjach.</p>
+  </section>
+
+  <div class="privacy no-print">
+    <b>Twoje dane zostają u Ciebie.</b> Teczka działa wyłącznie w tej przeglądarce – nic nie jest wysyłane do nas ani nigdzie indziej. Możesz to sprawdzić: po otwarciu strony odłącz internet i wypełniaj dalej. Domyślnie nic się nie zapisuje; możesz zapisać teczkę do pliku na swoim komputerze lub pendrivie. <b>Nie wpisuj haseł</b> – teczka mówi, gdzie jest dostęp i kto może go odzyskać.
+  </div>
+
+  <div id="tForm" class="no-print"></div>
+
+  <section class="card no-print">
+    <h2>Zapisz i wydrukuj</h2>
+    <label class="checkline"><input type="checkbox" id="tRemember"><span><b>Zapamiętaj teczkę na tym komputerze</b><small>w pamięci tej przeglądarki; nie zaznaczaj na komputerze, z którego korzystają inni</small></span></label>
+    <div class="row-actions">
+      <button type="button" class="btn btn-primary" id="tPrint">Pokaż braki i wydrukuj teczkę</button>
+      <button type="button" class="btn btn-ghost" id="tExport">Zapisz do pliku</button>
+      <label class="btn btn-ghost filebtn">Wczytaj z pliku<input type="file" id="tImport" accept=".json,application/json"></label>
+      <button type="button" class="btn btn-ghost" id="tWipe">Usuń wszystko</button>
+    </div>
+    <p class="msg" id="tMsg" role="status"></p>
+  </section>
+
+  <section class="card result" id="tGaps" aria-live="polite">
+    <h2>Co warto uzupełnić</h2>
+    <ul class="findings sec-findings" id="tGapList"></ul>
+  </section>
+
+  <article id="tDoc" class="doc"></article>
+
+  <div class="note no-print">Informacje o zarządzie sukcesyjnym i pełnomocnictwach są ogólne. Przy ich ustanawianiu skorzystaj z CEIDG (biznes.gov.pl), banku, księgowej lub notariusza.</div>
+</main>
+
+<!--FOOTER-->
+<footer class="site-footer"><div class="wrap">
+  <div>
+    <a class="logo" href="./"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+    <p>Praktyczne narzędzia dla małych firm i osób, które dbają o ich IT: koszty, Microsoft 365 i bezpieczeństwo. Niezależni od dostawców – nie bierzemy prowizji i nie mamy reklam.</p>
+  </div>
+  <div><h4>Narzędzia</h4><ul>
+    <li><a href="przelew.html">Sprawdź przed przelewem</a></li>
+    <li><a href="teczka.html">Teczka awaryjna firmy</a></li>
+    <li><a href="./#kalkulator">Kalkulator abonamentów</a></li>
+    <li><a href="pakiet-m365.html">Doradca Microsoft 365</a></li>
+    <li><a href="bezpieczenstwo.html">Test bezpieczeństwa M365</a></li>
+    <li><a href="kopie-zapasowe.html">Kopie zapasowe</a></li>
+    <li><a href="checklisty.html">Checklisty IT</a></li>
+    <li><a href="szablony.html">Szablony pism</a></li>
+  </ul></div>
+  <div><h4>Informacje</h4><ul>
+    <li><a href="./#jak-zarabiamy">Jak zarabiamy</a></li>
+    <li><a href="./#faq">Najczęstsze pytania</a></li>
+    <li><a href="polityka-prywatnosci.html">Polityka prywatności</a></li>
+    <li><a href="mailto:kontakt@zyskwfirmie.pl">kontakt@zyskwfirmie.pl</a></li>
+  </ul></div>
+  <p class="fine">Narzędzia mają charakter informacyjny – wyniki to szacunki na podstawie wpisanych danych, a decyzje podejmujesz samodzielnie. Szablony pism to wzory, nie porada prawna. Microsoft 365 jest znakiem towarowym Microsoft Corporation; ZyskWFirmie nie jest powiązane z Microsoft ani z żadnym dostawcą. ZyskWFirmie wspiera wyzwanie <a href="https://polskaadventureultra.github.io/polska-adventure-ultra-pwa/" target="_blank" rel="noopener">Polska Adventure Ultra</a>.</p>
+</div></footer>
+<!--/FOOTER-->
+<script src="common.js"></script>
+<script src="calc.js"></script>
+<script src="teczka.js"></script>
+</body>
+</html>
