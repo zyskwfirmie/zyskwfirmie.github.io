@@ -27,9 +27,10 @@
   <a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
   <button type="button" class="navtoggle" id="navToggle" aria-expanded="false" aria-controls="mainnav">Menu</button>
   <nav class="mainnav" id="mainnav" aria-label="Główne menu">
-    <a href="./#kalkulator" data-p="index">Kalkulator abonamentów</a>
-    <a href="pakiet-m365.html" data-p="m365">Doradca Microsoft 365</a>
-    <a href="bezpieczenstwo.html" data-p="sec">Test bezpieczeństwa</a>
+    <a href="./#kalkulator" data-p="index">Kalkulator</a>
+    <a href="pakiet-m365.html" data-p="m365">Doradca M365</a>
+    <a href="bezpieczenstwo.html" data-p="sec">Bezpieczeństwo</a>
+    <a href="kopie-zapasowe.html" data-p="backup">Kopie zapasowe</a>
     <a href="checklisty.html" data-p="check" aria-current="page">Checklisty</a>
     <a href="szablony.html" data-p="tpl">Szablony pism</a>
     <a href="./#faq" data-p="faq">Pytania</a>
@@ -48,6 +49,7 @@
     <button type="button" role="tab" data-list="odejscie" aria-selected="true">Pracownik odchodzi</button>
     <button type="button" role="tab" data-list="nowy" aria-selected="false">Nowy pracownik</button>
     <button type="button" role="tab" data-list="umowa" aria-selected="false">Zanim wypowiesz umowę</button>
+    <button type="button" role="tab" data-list="kopie" aria-selected="false">Test odtworzenia kopii</button>
   </div>
 
   <section class="card checklist" id="odejscie">
@@ -125,6 +127,29 @@
     </ul>
   </section>
 
+  <section class="card checklist hidden" id="kopie">
+    <h2>Test odtworzenia kopii – raz na kwartał</h2>
+    <p class="hint">Kopia jest coś warta dopiero wtedy, gdy da się z niej odtworzyć dane. Ten test zajmuje zwykle godzinę. Zapisz datę i wynik.</p>
+    <h3>Przygotowanie</h3><ul>
+      <li><label><input type="checkbox"><span>Sprawdź datę ostatniej udanej kopii każdego źródła<small>komputery, serwer / NAS, baza programu, poczta i pliki w chmurze</small></span></label></li>
+      <li><label><input type="checkbox"><span>Upewnij się, że znasz hasło do zaszyfrowanej kopii i wiesz, gdzie jest zapisane</span></label></li>
+      <li><label><input type="checkbox"><span>Przygotuj inny komputer lub osobny folder – nie odtwarzaj na działające dane</span></label></li>
+    </ul>
+    <h3>Odtworzenie</h3><ul>
+      <li><label><input type="checkbox"><span>Odtwórz 3–5 losowych plików z różnych folderów i otwórz je</span></label></li>
+      <li><label><input type="checkbox"><span>Odtwórz plik sprzed miesiąca (sprawdzasz, czy kopie są przechowywane wystarczająco długo)</span></label></li>
+      <li><label><input type="checkbox"><span>Odtwórz bazę programu (np. księgowego) na innym komputerze i sprawdź ostatnie wpisy</span></label></li>
+      <li><label><input type="checkbox"><span>Odtwórz jedną wiadomość e-mail lub skrzynkę z kopii poczty</span></label></li>
+      <li><label><input type="checkbox"><span>Sprawdź kopię odłączoną od sieci (dysk na zmianę) – czy jest aktualna i czy się otwiera</span></label></li>
+    </ul>
+    <h3>Po teście</h3><ul>
+      <li><label><input type="checkbox"><span>Zapisz datę, co odtworzono i ile to trwało</span></label></li>
+      <li><label><input type="checkbox"><span>Popraw to, co nie zadziałało, i powtórz test tej części</span></label></li>
+      <li><label><input type="checkbox"><span>Usuń odtworzone kopie testowe z komputera</span></label></li>
+      <li><label><input type="checkbox"><span>Wpisz w kalendarz termin kolejnego testu za 3 miesiące</span></label></li>
+    </ul>
+  </section>
+
   <div class="row-actions no-print">
     <button type="button" class="btn btn-primary" id="printList">Drukuj / zapisz jako PDF</button>
     <button type="button" class="btn btn-ghost" id="resetList">Wyczyść zaznaczenia</button>
@@ -142,6 +167,7 @@
     <li><a href="./#kalkulator">Kalkulator abonamentów</a></li>
     <li><a href="pakiet-m365.html">Doradca Microsoft 365</a></li>
     <li><a href="bezpieczenstwo.html">Test bezpieczeństwa M365</a></li>
+    <li><a href="kopie-zapasowe.html">Kopie zapasowe</a></li>
     <li><a href="checklisty.html">Checklisty IT</a></li>
     <li><a href="szablony.html">Szablony pism</a></li>
   </ul></div>

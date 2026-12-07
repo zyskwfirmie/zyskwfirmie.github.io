@@ -144,7 +144,7 @@ a { color: var(--accent); }
 .section { padding: 40px 0 8px; }
 .section > h2, .section-head h2 { font-size: clamp(24px, 3.4vw, 30px); color: var(--navy); margin: 0 0 6px; letter-spacing: -.3px; }
 .section-head p { color: var(--muted); margin: 0 0 20px; max-width: 720px; }
-.tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; }
+.tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
 .tool { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; text-decoration: none; color: var(--ink); transition: border-color .15s, box-shadow .15s, transform .15s; }
 .tool:hover { border-color: var(--accent); box-shadow: 0 8px 24px rgba(16, 33, 58, .08); transform: translateY(-2px); }
 .tool h3 { margin: 12px 0 6px; font-size: 18px; color: var(--navy); }
@@ -296,3 +296,26 @@ input, select { border-radius: 6px; border-color: #cfd5de; }
 .site-footer .logo svg rect { fill: #2c4266; }
 .site-footer .logo em { color: #9fd6c1; }
 .step .n { margin-right: 8px; vertical-align: middle; }
+
+/* Kopie zapasowe */
+.checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px 20px; }
+.checkline { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; padding: 8px 0; margin: 0; cursor: pointer; border-bottom: 1px solid var(--line); }
+.checkline input { width: 18px; height: 18px; margin-top: 3px; flex: none; }
+.checkline b { display: block; font-weight: 600; color: var(--navy); }
+.checkline small { color: var(--muted); font-size: 13px; }
+.plan-h { margin-top: 28px; }
+.table-scroll { overflow-x: auto; }
+table.plan { font-size: 14px; margin-top: 6px; }
+table.plan th { background: #f7f8fa; border-bottom: 1px solid var(--line); padding: 8px; }
+table.plan td { border-bottom: 1px solid var(--line); padding: 9px 8px; }
+table.plan td.blank { color: #b0b7c2; }
+@media (min-width: 641px) {
+  table.plan { table-layout: fixed; }
+  table.plan th, table.plan td { width: auto !important; min-width: 0 !important; }
+  table.plan th:nth-child(1) { width: 17% !important; } table.plan th:nth-child(2) { width: 14% !important; }
+  table.plan th:nth-child(3), table.plan th:nth-child(4) { width: 27% !important; } table.plan th:nth-child(5) { width: 15% !important; }
+}
+.sec-findings li.sev3 { background: #fbf3f1; border-left-color: #a5432f; }
+.sec-findings li.sev2 { background: #fbf7ef; border-left-color: #b7832f; }
+.sec-findings li.sev1 { background: #f4f8f6; border-left-color: var(--accent); }
+.sec-findings .tag { color: var(--muted); letter-spacing: .4px; }

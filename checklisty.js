@@ -1,6 +1,6 @@
 "use strict";
 // Przełączanie list, zapamiętywanie zaznaczeń w localStorage, druk.
-const LISTS = ["odejscie", "nowy", "umowa"];
+const LISTS = ["odejscie", "nowy", "umowa", "kopie"];
 const KEY = "zwf_checklist_v1";
 let state = {};
 try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { state = {}; }
