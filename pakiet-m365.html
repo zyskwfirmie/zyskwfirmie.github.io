@@ -84,13 +84,13 @@
       <p class="hint">Sprawdzisz w centrum administracyjnym: Raporty → Użycie → Aktywne konta, albo zapytaj, kto naprawdę korzysta.</p>
       <input id="aInactive" inputmode="numeric" placeholder="0"></fieldset>
 
-    <h2>3. Ceny (możesz poprawić na swoje)</h2>
-    <p class="hint">Wpisaliśmy <b>orientacyjne ceny netto za 1 osobę miesięcznie przy umowie rocznej</b>. Microsoft zmienia ceny, a partnerzy dają różne rabaty – najlepiej przepisz kwoty z faktury. Liczymy zawsze na tym, co wpiszesz.</p>
+    <h2>3. Ceny orientacyjne (możesz poprawić na swoje)</h2>
+    <p class="note"><b>Ceny są orientacyjne</b> (netto, za 1 osobę miesięcznie, umowa roczna; stan: grudzień 2026). Nie są oficjalnym cennikiem Microsoft – ceny się zmieniają, a partnerzy dają różne rabaty. Dla dokładnego wyniku przepisz kwoty z faktury. Liczymy zawsze na tym, co jest wpisane poniżej.</p>
     <div class="prices">
-      <div><label for="pBasic">Business Basic (zł)</label><input id="pBasic" inputmode="decimal"></div>
-      <div><label for="pStd">Business Standard (zł)</label><input id="pStd" inputmode="decimal"></div>
-      <div><label for="pPrem">Business Premium (zł)</label><input id="pPrem" inputmode="decimal"></div>
-      <div><label for="pE3">E3 (zł)</label><input id="pE3" inputmode="decimal"></div>
+      <div><label for="pBasic">Business Basic (zł, orientacyjnie)</label><input id="pBasic" inputmode="decimal"></div>
+      <div><label for="pStd">Business Standard (zł, orientacyjnie)</label><input id="pStd" inputmode="decimal"></div>
+      <div><label for="pPrem">Business Premium (zł, orientacyjnie)</label><input id="pPrem" inputmode="decimal"></div>
+      <div><label for="pE3">E3 (zł, orientacyjnie)</label><input id="pE3" inputmode="decimal"></div>
     </div>
     <div class="row-actions"><button type="button" class="btn btn-primary" id="aCalc">Pokaż, jaki pakiet wystarczy</button></div>
   </section>
@@ -102,6 +102,7 @@
       <div class="rec"><div class="lbl">Po dopasowaniu pakietów</div><div class="val" id="rNew">–</div><div class="hint" id="rNewD"></div></div>
       <div><div class="lbl">Oszczędność</div><div class="val" id="rSave">–</div><div class="hint" id="rSaveD"></div></div>
     </div>
+    <p class="hint" id="rPriceNote"></p>
     <ul class="findings" id="rList"></ul>
     <div class="result-actions">
       <button type="button" class="btn btn-ghost" id="aPrint">Zapisz wynik jako PDF</button>

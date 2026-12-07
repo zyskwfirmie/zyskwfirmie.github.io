@@ -47,6 +47,8 @@ function advise() {
   if (planUnknown) L.push({ c: "check", t: "Przyjęliśmy, że masz Business Standard", x: "To najczęstszy pakiet. Sprawdź na fakturze i popraw wybór, żeby wynik był dokładny." });
   if (!L.length) L.push({ c: "", t: "Wygląda na dobrze dopasowane", x: "Z Twoich odpowiedzi nie wynika, że przepłacasz za pakiety. Sprawdź jeszcze raz za rok albo przy zmianie liczby osób." });
 
+  const own = Object.keys(ids).some((k) => num($(ids[k]).value) !== M365_PRICES[k]);
+  $("rPriceNote").textContent = own ? "Wynik policzony na cenach wpisanych przez Ciebie." : "Wynik policzony na cenach orientacyjnych – rzeczywista kwota zależy od Twojej umowy. Dla dokładnego wyniku wpisz ceny z faktury.";
   $("rNow").textContent = zl(now) + " / mies.";
   $("rNowD").textContent = `${users} × ${PLAN_PL[plan]}`;
   $("rNew").textContent = zl(mix) + " / mies.";
