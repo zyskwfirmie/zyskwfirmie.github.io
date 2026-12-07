@@ -109,8 +109,9 @@ async function check(e) {
       if (FREE_MAIL.includes(fromD)) add(2, `Faktura przyszła z darmowej poczty (${fromD})`, "Firmy zwykle wysyłają faktury z adresu w swojej domenie. Nie musi to być oszustwo, ale warto upewnić się, że to ten kontrahent.");
       if (knownD && fromD !== knownD) {
         const close = lev(fromD, knownD) <= 2 || skeleton(fromD) === skeleton(knownD);
-        const sameBase = baseName(fromD) === baseName(knownD);
-        if (close || sameBase) add(3, "Adres nadawcy jest PODOBNY, ale inny niż zwykle", `Zwykle: ${knownD}, teraz: ${fromD}. Tak wyglądają podrobione domeny (np. zamienione litery, inna końcówka). Nie płać bez potwierdzenia telefonicznego.`);
+        const bf = baseName(fromD), bk = baseName(knownD);
+        const sameBase = bf === bk || (bk.length >= 4 && bf.includes(bk)) || (bf.length >= 4 && bk.includes(bf));
+        if (close || sameBase) add(3, "Adres nadawcy jest PODOBNY, ale inny niż zwykle", `Zwykle: ${knownD}, teraz: ${fromD}. Tak wyglądają podrobione domeny (np. zamienione litery, dopisany fragment, inna końcówka). Nie płać bez potwierdzenia telefonicznego.`);
         else add(2, "Faktura przyszła z innej domeny niż zwykle", `Zwykle: ${knownD}, teraz: ${fromD}. Upewnij się, że to na pewno ten kontrahent.`);
       } else if (knownD && fromD === knownD) add(1, "Adres nadawcy zgadza się z dotychczasowym", "Uwaga: przy przejętej skrzynce oszust pisze z prawdziwego adresu – dlatego zmiana konta zawsze wymaga telefonu.");
     }
