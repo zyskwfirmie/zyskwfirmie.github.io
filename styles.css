@@ -361,3 +361,6 @@ textarea { font: inherit; width: 100%; padding: 9px 10px; border: 1px solid #cfd
 @media (max-width: 640px) { #dTable td:last-child { text-align: left; white-space: normal; } }
 .card.pau { border-left: 4px solid #b5452b; }
 @media print { body.podroz-page main > *:not(#dResult) { display: none !important; } #dTable td { display: table-cell !important; } }
+
+.card.note-warn { border-left: 4px solid #b7832f; background: #fffdf8; }
+.honest + .card { margin-top: 18px; }
