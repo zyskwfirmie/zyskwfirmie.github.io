@@ -92,6 +92,7 @@ function render(d, r) {
   $("dResult").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 $("dCheck").addEventListener("click", check);
+$("dDfy").addEventListener("click", () => { $("dDfy").href = "zgloszenie.html?temat=dmarc&domena=" + encodeURIComponent($("dDomain").value.trim()) + "#sprawa"; });
 $("dDomain").addEventListener("keydown", (e) => { if (e.key === "Enter") check(); });
 $("dPrint").addEventListener("click", () => window.print());
 const q = new URLSearchParams(location.search).get("d"); if (q) { $("dDomain").value = q; check(); }

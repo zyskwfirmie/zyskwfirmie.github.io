@@ -3,11 +3,21 @@
 const $ = (id) => document.getElementById(id);
 const v = (id) => $(id).value.trim();
 const msg = (c, t) => { const m = $("zMsg"); m.className = `msg show ${c}`; m.textContent = t; };
-if (new URLSearchParams(location.search).get("temat") === "m365") {
-  $("zType").value = "Poczta, Microsoft 365, Google";
-  $("zMode").value = "Zdalnie";
-  if (!$("zDesc").value) $("zDesc").value = "Proszę o wycenę: uporządkowanie i zabezpieczenie Microsoft 365 w mojej firmie (zrobione za mnie, zdalnie). Liczba osób: ";
-}
+// Gotowe zgłoszenia z linków „zrobimy to za Ciebie” (?temat=…, opcjonalnie &domena=…)
+const PRESETS = {
+  m365: ["Poczta, Microsoft 365, Google", "Proszę o wycenę: uporządkowanie i zabezpieczenie Microsoft 365 w mojej firmie (zrobione za mnie, zdalnie). Liczba osób: "],
+  dmarc: ["Poczta, Microsoft 365, Google", "Proszę o wycenę: ustawienie SPF, DKIM i DMARC dla domeny firmy (maile w spamie / ochrona przed podszywaniem). Domena: "],
+  ksef: ["KSeF – uprawnienia i program do faktur", "Proszę o wycenę: przygotowanie KSeF od strony technicznej (logowanie, uprawnienia dla księgowej/pracowników, połączenie z programem do faktur). Program do faktur: "],
+  kopie: ["Kopie zapasowe i odzyskiwanie danych", "Proszę o wycenę: wdrożenie kopii zapasowych (komputery / Microsoft 365 / Google) i ewentualnie stała opieka nad kopiami. Liczba osób: "],
+  wizytowka: ["Strona internetowa lub sklep", "Proszę o wycenę pakietu: domena + poczta firmowa na domenie + prosta strona-wizytówka. Branża i miasto: "],
+};
+(() => {
+  const q = new URLSearchParams(location.search), p = PRESETS[q.get("temat")];
+  if (!p) return;
+  $("zType").value = p[0]; $("zMode").value = "Zdalnie";
+  const dom = (q.get("domena") || "").replace(/[^a-z0-9.\-]/gi, "").slice(0, 100);
+  if (!$("zDesc").value) $("zDesc").value = p[1] + (q.get("temat") === "dmarc" ? dom : "");
+})();
 const subject = () => `Zgłoszenie IT: ${v("zType")}${v("zUrgent").startsWith("Pilne") ? " – PILNE" : ""}`;
 function body() {
   return [
