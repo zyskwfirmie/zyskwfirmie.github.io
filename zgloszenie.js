@@ -3,6 +3,11 @@
 const $ = (id) => document.getElementById(id);
 const v = (id) => $(id).value.trim();
 const msg = (c, t) => { const m = $("zMsg"); m.className = `msg show ${c}`; m.textContent = t; };
+if (new URLSearchParams(location.search).get("temat") === "m365") {
+  $("zType").value = "Poczta, Microsoft 365, Google";
+  $("zMode").value = "Zdalnie";
+  if (!$("zDesc").value) $("zDesc").value = "Proszę o wycenę: uporządkowanie i zabezpieczenie Microsoft 365 w mojej firmie (zrobione za mnie, zdalnie). Liczba osób: ";
+}
 const subject = () => `Zgłoszenie IT: ${v("zType")}${v("zUrgent").startsWith("Pilne") ? " – PILNE" : ""}`;
 function body() {
   return [
