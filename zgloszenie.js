@@ -10,7 +10,12 @@ const PRESETS = {
   chmura: ["Program lub automatyzacja na zamówienie", "Proszę o wycenę: chmura / automatyzacja (AWS, Terraform, CI/CD, skrypty). Krótki opis zadania: "],
   m365: ["Poczta, Microsoft 365, Google", "Proszę o wycenę: uporządkowanie i zabezpieczenie Microsoft 365 w mojej firmie (zrobione za mnie, zdalnie). Liczba osób: "],
   dmarc: ["Poczta, Microsoft 365, Google", "Proszę o wycenę: ustawienie SPF, DKIM i DMARC dla domeny firmy (maile w spamie / ochrona przed podszywaniem). Domena: "],
-  ksef: ["KSeF – uprawnienia i program do faktur", "Proszę o ustawienie KSeF od strony technicznej (250 zł, płatność po wykonaniu): logowanie, uprawnienia dla księgowej/pracowników, połączenie z programem do faktur. Program do faktur: , dogodne terminy: "],
+  ksef: ["KSeF – uprawnienia i program do faktur", "Proszę o ustawienie KSeF od strony technicznej (250 zł, płatność po wykonaniu): logowanie, uprawnienia dla księgowej/pracowników, połączenie z programem do faktur.
+
+Forma firmy (jednoosobowa / spółka – jaka): 
+Program do faktur: 
+Czy masz profil zaufany, e-dowód lub podpis kwalifikowany: 
+Dogodne terminy: "],
   kopie: ["Kopie zapasowe i odzyskiwanie danych", "Proszę o wycenę: wdrożenie kopii zapasowych (komputery / Microsoft 365 / Google) i ewentualnie stała opieka nad kopiami. Liczba osób: "],
   wizytowka: ["Strona internetowa lub sklep", "Proszę o wycenę pakietu: domena + poczta firmowa na domenie + prosta strona-wizytówka. Branża i miasto: "],
 };
