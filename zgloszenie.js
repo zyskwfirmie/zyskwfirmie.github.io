@@ -5,6 +5,9 @@ const v = (id) => $(id).value.trim();
 const msg = (c, t) => { const m = $("zMsg"); m.className = `msg show ${c}`; m.textContent = t; };
 // Gotowe zgłoszenia z linków „zrobimy to za Ciebie” (?temat=…, opcjonalnie &domena=…)
 const PRESETS = {
+  przeglad: ["Poczta, Microsoft 365, Google", "Proszę o wycenę: przegląd bezpieczeństwa Microsoft 365 w mojej firmie z raportem PDF (zdalnie). Liczba osób: "],
+  opieka: ["Poczta, Microsoft 365, Google", "Proszę o wycenę: stała opieka nad Microsoft 365 / IT w mojej firmie (zdalnie, kontakt mailowy). Liczba osób: "],
+  chmura: ["Program lub automatyzacja na zamówienie", "Proszę o wycenę: chmura / automatyzacja (AWS, Terraform, CI/CD, skrypty). Krótki opis zadania: "],
   m365: ["Poczta, Microsoft 365, Google", "Proszę o wycenę: uporządkowanie i zabezpieczenie Microsoft 365 w mojej firmie (zrobione za mnie, zdalnie). Liczba osób: "],
   dmarc: ["Poczta, Microsoft 365, Google", "Proszę o wycenę: ustawienie SPF, DKIM i DMARC dla domeny firmy (maile w spamie / ochrona przed podszywaniem). Domena: "],
   ksef: ["KSeF – uprawnienia i program do faktur", "Proszę o wycenę: przygotowanie KSeF od strony technicznej (logowanie, uprawnienia dla księgowej/pracowników, połączenie z programem do faktur). Program do faktur: "],
