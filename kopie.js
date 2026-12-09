@@ -91,11 +91,11 @@ function result() {
 }
 $("bCalc").addEventListener("click", result);
 $("bPrint").addEventListener("click", () => window.print());
-const SUBJ = "Plan kopii zapasowych – ZyskWFirmie";
+const SUBJ = "Wycena: plan kopii zapasowych – ZyskWFirmie";
 function body() {
   const names = Object.fromEntries(B_LOCS.map((x) => [x.id, x.l]));
   const A = { T: "Tak", N: "Nie", W: "Nie wiem", "": "brak odpowiedzi" };
-  return "Dzień dobry,\nproszę o bezpłatny plan kopii zapasowych dla mojej firmy.\n\nGdzie są dane:\n" +
+  return "Dzień dobry,\nproszę o wycenę planu kopii zapasowych dla mojej firmy.\n\nGdzie są dane:\n" +
     last.L.map((l) => "- " + names[l]).join("\n") + "\n\nOdpowiedzi:\n" +
     B_Q.filter((x) => x.id in last.ans).map((x) => `- ${x.s}: ${A[last.ans[x.id]]}`).join("\n") +
     "\n\n---KOPIE---\n" + JSON.stringify({ v: 1, l: last.L, a: last.ans }) + "\n---KONIEC---\n\nWysyłając tę wiadomość zgadzam się na wykorzystanie powyższych danych do przygotowania planu.";

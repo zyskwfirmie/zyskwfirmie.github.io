@@ -77,17 +77,17 @@ function showSec() {
 
 function secMailBody() {
   const lines = SEC_Q.map((x, i) => `${x.id}. ${x.s}: ${{ T: "Tak", N: "Nie", W: "Nie wiem" }[lastAnswers[i]]}`);
-  return "Dzień dobry,\n" + (secDfyOn() ? "proszę o bezpłatną wycenę naprawy Microsoft 365 w mojej firmie (zdalnie, kontakt mailowy)." : "proszę o darmowy pakiet naprawczy Microsoft 365 dla mojej firmy.") + "\n\nNazwa firmy (opcjonalnie): \n\nMoje odpowiedzi:\n" + lines.join("\n") +
+  return "Dzień dobry,\n" + (secDfyOn() ? "proszę o bezpłatną wycenę naprawy Microsoft 365 w mojej firmie (zdalnie, kontakt mailowy)." : "zamawiam pakiet naprawczy Microsoft 365 dla mojej firmy (79 zł). Proszę o potwierdzenie zamówienia i dane do przelewu.") + "\n\nNazwa firmy (opcjonalnie): \n\nMoje odpowiedzi:\n" + lines.join("\n") +
     (document.getElementById("secDfy") && document.getElementById("secDfy").checked ? "\n\nPROSZĘ O WYCENĘ: wolę, żeby ktoś zrobił to za mnie (zdalnie, płatnie, kontakt mailowy)." : "") +
     "\n\n---TEST---\n" + JSON.stringify({ v: 1, a: lastAnswers }) + "\n---KONIEC---\n\nWysyłając tę wiadomość zgadzam się na wykorzystanie powyższych odpowiedzi do przygotowania " + (secDfyOn() ? "wyceny." : "pakietu.");
 }
 function secMsg(cls, text) { const m = document.getElementById("secMsg"); m.className = `msg show ${cls}`; m.textContent = text; }
-const SEC_SUBJECT_PKG = "Pakiet naprawczy M365 – ZyskWFirmie";
+const SEC_SUBJECT_PKG = "Zamówienie: pakiet naprawczy M365 – ZyskWFirmie";
 const SEC_SUBJECT_DFY = "Wycena: zrobię to za Ciebie (M365) – ZyskWFirmie";
 const secDfyOn = () => !!(document.getElementById("secDfy") && document.getElementById("secDfy").checked);
 const secSubject = () => (secDfyOn() ? SEC_SUBJECT_DFY : SEC_SUBJECT_PKG);
 if (document.getElementById("secDfy")) document.getElementById("secDfy").addEventListener("change", () => {
-  document.getElementById("secSend").textContent = secDfyOn() ? "Wyślij odpowiedzi i poproś o wycenę" : "Wyślij odpowiedzi po bezpłatny pakiet";
+  document.getElementById("secSend").textContent = secDfyOn() ? "Wyślij odpowiedzi i poproś o wycenę" : "Zamów pakiet – 79 zł";
 });
 
 document.getElementById("secCalc").addEventListener("click", showSec);

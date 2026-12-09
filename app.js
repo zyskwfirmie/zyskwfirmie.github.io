@@ -130,15 +130,15 @@ document.getElementById("clearDemo").addEventListener("click", () => {
 });
 document.getElementById("savePdf").addEventListener("click", () => { track("pdf"); window.print(); });
 
-// Darmowy plan dla testerów: użytkownik sam wysyła swoje dane e-mailem (nic nie idzie automatycznie).
+// Zamówienie płatnego planu (49 zł): użytkownik sam wysyła swoje dane e-mailem (nic nie idzie automatycznie).
 const TERM_PL = { m: "miesięczna", y: "roczna", "24": "24 mies." };
 function planMailBody() {
   const lines = lastRows.map((r) => `- ${r.name}: ${r.price} zł/licencja, opłacane ${r.paid}, używane ${r.used}, umowa ${TERM_PL[r.term] || r.term}${r.renew ? ", odnowienie " + r.renew : ""}`);
   const data = JSON.stringify(lastRows.map((r) => ({ n: r.name, p: r.price, a: r.paid, u: r.used, t: r.term, r: r.renew || "" })));
-  return "Dzień dobry,\nproszę o darmowy pełny plan działania dla mojej firmy.\n\nNazwa firmy (opcjonalnie): \n\nMoje abonamenty:\n" +
+  return "Dzień dobry,\nzamawiam pełny plan działania dla mojej firmy (49 zł). Proszę o potwierdzenie zamówienia i dane do przelewu.\n\nNazwa firmy (opcjonalnie): \n\nMoje abonamenty:\n" +
     lines.join("\n") + "\n\n---DANE---\n" + data + "\n---KONIEC---\n\nWysyłając tę wiadomość zgadzam się na wykorzystanie powyższych danych do przygotowania planu.";
 }
-const PLAN_SUBJECT = "Darmowy plan – ZyskWFirmie";
+const PLAN_SUBJECT = "Zamówienie: plan działania – ZyskWFirmie";
 function planMsg(cls, text) { const m = document.getElementById("planMsg"); m.className = `msg show ${cls}`; m.textContent = text; }
 document.getElementById("sendPlan").addEventListener("click", () => {
   if (!lastRows.length) return;
