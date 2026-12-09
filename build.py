@@ -10,7 +10,7 @@ SITE = "https://zyskwfirmie.pl/"
 ORG = {"@type": "Organization", "@id": SITE + "#org", "name": "ZyskWFirmie", "alternateName": ["Zysk w firmie", "zyskwfirmie.pl"],
        "url": SITE, "logo": SITE + "favicon.svg", "email": "kontakt@zyskwfirmie.pl"}
 SERVICES = ["Przegląd bezpieczeństwa Microsoft 365 z raportem PDF", "Wdrożenie zabezpieczeń Microsoft 365 (MFA, konta, uprawnienia)",
-            "Stała opieka IT i Microsoft 365", "Ustawienie SPF, DKIM i DMARC dla domeny", "KSeF od strony technicznej",
+            "Stała opieka IT i Microsoft 365", "Ustawienie SPF, DKIM i DMARC dla domeny", "KSeF od strony technicznej – 250 zł",
             "Kopie zapasowe komputerów i Microsoft 365", "Domena, poczta firmowa i strona-wizytówka", "Chmura AWS, Terraform i automatyzacja"]
 SERVICE = {"@type": "ProfessionalService", "@id": SITE + "uslugi.html#service", "name": "ZyskWFirmie – usługi IT dla małych firm",
            "url": SITE + "uslugi.html", "email": "kontakt@zyskwfirmie.pl", "image": SITE + "og.png", "parentOrganization": {"@id": SITE + "#org"},

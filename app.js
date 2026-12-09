@@ -115,7 +115,7 @@ function fillPrintData(rows) {
 
 document.getElementById("addRow").addEventListener("click", () => addRow());
 document.getElementById("calc").addEventListener("click", () => { setDemo(false); showResult(); if (lastRows.length) track("calc"); });
-document.getElementById("demo").addEventListener("click", () => {
+document.getElementById("demo")?.addEventListener("click", () => {
   setRows(demoRows());
   setDemo(true);
   showResult();

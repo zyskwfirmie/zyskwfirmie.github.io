@@ -398,3 +398,11 @@ textarea { font: inherit; width: 100%; padding: 9px 10px; border: 1px solid #cfd
 .hero-dfy { margin: 14px 0 0; font-size: 15px; color: var(--muted); }
 .hero-dfy a { color: var(--accent); font-weight: 600; }
 .dfy-note a { font-weight: 700; white-space: nowrap; }
+/* Góra strony: jeden przekaz – KSeF */
+.hero-price { display: flex; align-items: baseline; gap: 12px; margin: 0 0 22px; }
+.hero-price b { font-size: 34px; color: var(--navy); line-height: 1; }
+.hero-price span { color: var(--muted); font-size: 15.5px; }
+.ksef-list { list-style: none; margin: 8px 0 14px; padding: 0; font-size: 15px; }
+.ksef-list li { padding: 9px 0 9px 28px; border-top: 1px solid var(--line); position: relative; }
+.ksef-list li::before { content: "✓"; position: absolute; left: 4px; color: var(--accent); font-weight: 700; }
+.ksef-foot { margin: 0; font-size: 13.5px; color: var(--muted); }
