@@ -7,7 +7,8 @@ function show(t) {
   history.replaceState(null, "", "#" + t);
 }
 $("rTabs").addEventListener("click", (e) => { if (e.target.dataset.t) show(e.target.dataset.t); });
-if (["kalendarz", "oszustwa", "checklista"].includes(location.hash.slice(1))) show(location.hash.slice(1));
+const fromHash = () => { const h = location.hash.slice(1); if (document.querySelector(`#rTabs [data-t="${CSS.escape(h)}"]`)) show(h); };
+fromHash(); addEventListener("hashchange", fromHash);
 
 // --- kalendarz .ics ---
 const compact = (s) => s.replace(/-/g, "");
