@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<!--HEAD-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://kwllgomituekhxgregkp.supabase.co https://wl-api.mf.gov.pl https://dns.google https://observatory-api.mdn.mozilla.net https://www.googleapis.com; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#10213a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<!--/HEAD-->
+<title>KSeF: jak nadać uprawnienia księgowej – krok po kroku | ZyskWFirmie</title>
+<meta name="description" content="Jak dać biuru rachunkowemu lub księgowej dostęp do faktur w KSeF: logowanie, wybór uprawnienia, zakres, „dalsze przekazywanie” i sprawdzenie. Instrukcja dla małej firmy, bezpłatnie.">
+<link rel="canonical" href="https://zyskwfirmie.pl/ksef-ksiegowa.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="ZyskWFirmie">
+<meta property="og:url" content="https://zyskwfirmie.pl/ksef-ksiegowa.html">
+<meta property="og:title" content="KSeF: jak nadać uprawnienia księgowej – krok po kroku">
+<meta property="og:description" content="Logowanie, wybór uprawnienia, zakres i sprawdzenie. Instrukcja dla małej firmy.">
+<meta property="og:image" content="https://zyskwfirmie.pl/og.png">
+<!--LD-->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://zyskwfirmie.pl/#org","name":"ZyskWFirmie","alternateName":["Zysk w firmie","zyskwfirmie.pl"],"url":"https://zyskwfirmie.pl/","logo":"https://zyskwfirmie.pl/favicon.svg","email":"kontakt@zyskwfirmie.pl"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ZyskWFirmie","item":"https://zyskwfirmie.pl/"},{"@type":"ListItem","position":2,"name":"Jak nadać księgowej uprawnienia w KSeF","item":"https://zyskwfirmie.pl/ksef-ksiegowa.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Czy prowadząc jednoosobową działalność muszę składać ZAW-FA?","acceptedAnswer":{"@type":"Answer","text":"Nie, żeby dać dostęp księgowej. Właściciel jednoosobowej działalności ma w KSeF pełne uprawnienia automatycznie i nadaje je innym elektronicznie. ZAW-FA osoba fizyczna składa tylko wyjątkowo, gdy zgłasza własny podpis kwalifikowany bez numeru NIP i PESEL."}},{"@type":"Question","name":"Czy biuro z dostępem do przeglądania może wystawić fakturę w moim imieniu?","acceptedAnswer":{"@type":"Answer","text":"Nie. Przeglądanie i wystawianie faktur to w KSeF dwa odrębne uprawnienia. Możesz nadać tylko jedno z nich."}},{"@type":"Question","name":"Czy mogę pokazać biuru tylko faktury kosztowe?","acceptedAnswer":{"@type":"Answer","text":"Nie przez to uprawnienie. Dostęp do faktur obejmuje wszystkie faktury firmy, sprzedażowe i zakupowe."}},{"@type":"Question","name":"Czy mogę po prostu dać księgowej swój login?","acceptedAnswer":{"@type":"Answer","text":"Nie rób tego. Profil zaufany służy też do innych spraw urzędowych, a uprawnienie w KSeF możesz nadać za darmo i odebrać w dowolnej chwili."}},{"@type":"Question","name":"Czy mogę to najpierw przećwiczyć?","acceptedAnswer":{"@type":"Answer","text":"Tak. Ministerstwo udostępnia wersję testową Aplikacji Podatnika, w której można nadać próbne uprawnienia. Link znajdziesz na ksef.podatki.gov.pl. Nie wpisuj tam prawdziwych danych."}}]}]}</script>
+<!--/LD-->
+</head>
+<body>
+<!--HEADER:ksef-->
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+  <button type="button" class="navtoggle" id="navToggle" aria-expanded="false" aria-controls="mainnav">Menu</button>
+  <nav class="mainnav" id="mainnav" aria-label="Główne menu">
+    <a href="./#narzedzia" data-p="index">Narzędzia</a>
+    <a href="uslugi.html" data-p="uslugi">Usługi IT</a>
+    <a href="przelew.html" data-p="przelew">Przed przelewem</a>
+    <a href="oszustwa.html" data-p="oszustwa">Oszustwa</a>
+    <a href="teczka.html" data-p="teczka">Teczka awaryjna</a>
+    <a href="terminy.html" data-p="terminy">Terminy</a>
+    <a href="podroz.html" data-p="podroz">Delegacje</a>
+    <a href="kopie-zapasowe.html" data-p="backup">Kopie</a>
+    <a href="bezpieczenstwo.html" data-p="sec">Microsoft 365</a>
+  </nav>
+</div></header>
+<!--/HEADER-->
+
+<main class="wrap" id="tresc">
+  <section class="page-head">
+    <p class="kicker">KSeF krok po kroku</p>
+    <h1>Jak nadać księgowej uprawnienia w KSeF</h1>
+    <p class="lead">Żeby biuro rachunkowe mogło samo pobierać Twoje faktury z KSeF, musisz dać mu dostęp. Robisz to w bezpłatnej Aplikacji Podatnika KSeF, bez wizyty w urzędzie, jeśli prowadzisz jednoosobową działalność.</p>
+  </section>
+
+  <div class="privacy"><b>Stan na grudzień 2026.</b> Instrukcja powstała na podstawie podręczników Ministerstwa Finansów do KSeF 2.0 z sierpnia 2026 r. Wygląd ekranów może się zmieniać – nazwy przycisków mogą się nieco różnić.</div>
+
+  <section class="card rules">
+    <h2>Zanim zaczniesz</h2>
+    <ul>
+      <li><b>Zapytaj biuro o NIP i pełną nazwę firmy</b> – wpiszesz je w formularzu.</li>
+      <li><b>Ustal zakres:</b> czy biuro ma tylko przeglądać i pobierać faktury, czy także wystawiać je w Twoim imieniu. To dwa osobne uprawnienia.</li>
+      <li><b>Przygotuj sposób logowania:</b> profil zaufany, aplikację mObywatel, bankowość elektroniczną, e-dowód albo podpis kwalifikowany.</li>
+      <li><b>Masz spółkę?</b> Najpierw przeczytaj <a href="#spolka">część o spółkach</a> – pierwszy krok jest inny.</li>
+    </ul>
+  </section>
+
+  <section class="card rules">
+    <h2>Biuro rachunkowe – 7 kroków</h2>
+    <ol>
+      <li><b>Wejdź do Aplikacji Podatnika KSeF.</b> Wpisz adres ręcznie: <a href="https://ap.ksef.mf.gov.pl" target="_blank" rel="noopener">ap.ksef.mf.gov.pl</a>. Nie loguj się przez link z maila ani SMS-a.</li>
+      <li><b>Zaloguj się i podaj NIP swojej firmy</b> (nie biura). Przycisk „Zaloguj przez login.gov.pl” obsługuje profil zaufany, mObywatel, bank i e-dowód.</li>
+      <li><b>Wybierz „Nadaj uprawnienie”.</b></li>
+      <li><b>W polu „Rodzaj uprawnienia” wybierz „Podmiotowi do wystawiania i przeglądania faktur”.</b> Wpisz NIP i pełną nazwę biura.</li>
+      <li><b>Zaznacz zakres.</b> „Przeglądanie faktur” – biuro zobaczy i pobierze wszystkie Twoje faktury, sprzedażowe i kosztowe. „Wystawianie faktur” – tylko wtedy, gdy biuro ma je wystawiać za Ciebie.</li>
+      <li><b>Zapytaj biuro o opcję „z prawem do dalszego przekazywania uprawnienia”.</b> Dzięki niej biuro samo da dostęp pracownikowi, który prowadzi Twoją firmę. Bez niej nie przekaże uprawnienia dalej – i to łatwo przeoczyć.</li>
+      <li><b>Kliknij „Nadaj uprawnienia”, a potem „Odśwież”,</b> aż zobaczysz potwierdzenie. Na koniec poproś biuro, żeby sprawdziło, czy widzi Twoje faktury.</li>
+    </ol>
+  </section>
+
+  <section class="card rules">
+    <h2>Księgowa lub pracownik – konkretna osoba</h2>
+    <p>Kroki są te same, ale w polu „Rodzaj uprawnienia” wybierz <b>„Osobie fizycznej do pracy w KSeF”</b>. Potem:</p>
+    <ul>
+      <li>podaj PESEL albo NIP tej osoby oraz imię i nazwisko,</li>
+      <li>zaznacz tylko to, czego naprawdę potrzebuje: przeglądanie faktur, wystawianie faktur,</li>
+      <li>nie korzystaj z przycisku „Dodaj administratora”, jeśli ta osoba ma tylko pracować z fakturami – administrator może nadawać i odbierać uprawnienia innym.</li>
+    </ul>
+  </section>
+
+  <section class="card rules" id="spolka">
+    <h2>Spółka – co jest inaczej</h2>
+    <p>Spółka nie loguje się profilem zaufanym „jako spółka”. Są dwie drogi:</p>
+    <ul>
+      <li><b>Kwalifikowana pieczęć elektroniczna spółki</b> – logujesz się nią i nadajesz uprawnienia jak wyżej.</li>
+      <li><b>Zawiadomienie ZAW-FA do urzędu skarbowego</b> – wskazujesz w nim jedną osobę. Gdy urząd wprowadzi dane, ta osoba loguje się własnym profilem zaufanym z NIP-em spółki i nadaje dalsze uprawnienia już elektronicznie.</li>
+    </ul>
+    <p>Na ZAW-FA trzeba poczekać, więc nie zostawiaj tego na ostatnie dni przed pierwszą fakturą.</p>
+  </section>
+
+  <section class="card rules">
+    <h2>Zmieniasz biuro albo ktoś odchodzi?</h2>
+    <p>Wejdź w <b>„Zarządzaj uprawnieniami”</b>, zaznacz uprawnienie na liście i wybierz „Odbierz uprawnienie”. Zrób to tego samego dnia. Kto ma dostęp do KSeF, warto zapisać w <a href="teczka.html">Teczce awaryjnej firmy</a>.</p>
+    <div class="offer no-print"><h3>Nie chcesz robić tego sam?</h3><p class="hint">Przejdziemy przez to razem, zdalnie: Ty się logujesz i klikasz, my mówimy co i gdzie. Logowanie, uprawnienia dla księgowej i pracowników, połączenie z programem do faktur. <b>250 zł, płacisz po wykonaniu.</b> Nigdy nie prosimy o hasła ani kody.</p><a class="btn btn-primary" href="zgloszenie.html?temat=ksef#sprawa">Umów ustawienie KSeF</a></div>
+  </section>
+
+  <section class="section faq">
+    <div class="section-head"><h2>Najczęstsze pytania</h2></div>
+    <details><summary>Czy prowadząc jednoosobową działalność muszę składać ZAW-FA?</summary><p>Nie, żeby dać dostęp księgowej. Właściciel jednoosobowej działalności ma w KSeF pełne uprawnienia automatycznie i nadaje je innym elektronicznie. ZAW-FA osoba fizyczna składa tylko wyjątkowo, gdy zgłasza własny podpis kwalifikowany bez numeru NIP i PESEL.</p></details>
+    <details><summary>Czy biuro z dostępem do przeglądania może wystawić fakturę w moim imieniu?</summary><p>Nie. Przeglądanie i wystawianie faktur to w KSeF dwa odrębne uprawnienia. Możesz nadać tylko jedno z nich.</p></details>
+    <details><summary>Czy mogę pokazać biuru tylko faktury kosztowe?</summary><p>Nie przez to uprawnienie. Dostęp do faktur obejmuje wszystkie faktury firmy, sprzedażowe i zakupowe.</p></details>
+    <details><summary>Czy mogę po prostu dać księgowej swój login?</summary><p>Nie rób tego. Profil zaufany służy też do innych spraw urzędowych, a uprawnienie w KSeF możesz nadać za darmo i odebrać w dowolnej chwili.</p></details>
+    <details><summary>Czy mogę to najpierw przećwiczyć?</summary><p>Tak. Ministerstwo udostępnia wersję testową Aplikacji Podatnika, w której można nadać próbne uprawnienia. Link znajdziesz na ksef.podatki.gov.pl. Nie wpisuj tam prawdziwych danych.</p></details>
+  </section>
+
+  <section class="section no-print">
+    <div class="honest">
+      <div class="card"><h3>Źródła</h3><p class="hint">Ministerstwo Finansów: <a href="https://ksef.podatki.gov.pl/media/qocjn3ai/podrecznik-uzytkownika-aplikacji-podatnika-ksef-20_06082026.pdf" target="_blank" rel="noopener">podręcznik Aplikacji Podatnika</a> i <a href="https://ksef.podatki.gov.pl/media/dmrfdixs/podrecznik-ksef-20-cz-i-rozpoczecie-korzystania-z-ksef-06082026.pdf" target="_blank" rel="noopener">podręcznik KSeF 2.0, cz. I</a>.</p></div>
+      <div class="card"><h3>Co jeszcze przygotować</h3><p class="hint">Program do faktur, tryb offline, faktury kosztowe – <a href="ksef.html">checklista KSeF dla małej firmy</a>.</p></div>
+    </div>
+    <p class="hint">Instrukcja ma charakter informacyjny i nie zastępuje porady księgowej.</p>
+  </section>
+</main>
+
+<!--FOOTER-->
+<footer class="site-footer"><div class="wrap">
+  <div>
+    <a class="logo" href="./"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+    <p>Zysk w firmie – praktyczne narzędzia dla małych firm i osób, które dbają o ich IT: koszty, Microsoft 365 i bezpieczeństwo. Niezależni od dostawców – nie bierzemy prowizji i nie mamy reklam.</p>
+  </div>
+  <div><h4>Narzędzia</h4><ul>
+    <li><a href="przelew.html">Sprawdź przed przelewem</a></li>
+    <li><a href="ksef.html">KSeF 2027 – checklista</a></li>
+    <li><a href="ksef-ksiegowa.html">KSeF – uprawnienia dla księgowej</a></li>
+    <li><a href="oszustwa.html">Oszustwa na firmy</a></li>
+    <li><a href="domena.html">Sprawdź domenę firmy</a></li>
+    <li><a href="strona.html">Sprawdź stronę firmy</a></li>
+    <li><a href="teczka.html">Teczka awaryjna firmy</a></li>
+    <li><a href="terminy.html">Terminy firmy z przypomnieniem</a></li>
+    <li><a href="podroz.html">Podróż służbowa i delegacje</a></li>
+    <li><a href="auto.html">Auto w firmie – kalkulator</a></li>
+    <li><a href="rolnicy.html">Strefa rolnika</a></li>
+    <li><a href="zgloszenie.html">Zgłoś sprawę IT</a></li>
+    <li><a href="./#kalkulator">Kalkulator abonamentów</a></li>
+    <li><a href="pakiet-m365.html">Doradca Microsoft 365</a></li>
+    <li><a href="bezpieczenstwo.html">Test bezpieczeństwa M365</a></li>
+    <li><a href="kopie-zapasowe.html">Kopie zapasowe</a></li>
+    <li><a href="checklisty.html">Checklisty IT</a></li>
+    <li><a href="szablony.html">Szablony pism</a></li>
+  </ul></div>
+  <div><h4>Informacje</h4><ul>
+    <li><a href="uslugi.html">Usługi IT – zrobimy to za Ciebie</a></li>
+    <li><a href="./#jak-zarabiamy">Jak zarabiamy</a></li>
+    <li><a href="./#faq">Najczęstsze pytania</a></li>
+    <li><a href="./#pau">Wspieramy Polska Adventure Ultra</a></li>
+    <li><a href="regulamin.html">Regulamin i usługodawca</a></li>
+    <li><a href="polityka-prywatnosci.html">Polityka prywatności</a></li>
+    <li><a href="mailto:kontakt@zyskwfirmie.pl">kontakt@zyskwfirmie.pl</a></li>
+  </ul></div>
+  <p class="fine">Narzędzia mają charakter informacyjny – wyniki to szacunki na podstawie wpisanych danych, a decyzje podejmujesz samodzielnie. Szablony pism to wzory, nie porada prawna. Microsoft 365 jest znakiem towarowym Microsoft Corporation; ZyskWFirmie nie jest powiązane z Microsoft ani z żadnym dostawcą. ZyskWFirmie wspiera wyzwanie <a href="https://polskaadventureultra.pl/" target="_blank" rel="noopener">Polska Adventure Ultra</a>.</p>
+</div></footer>
+<!--/FOOTER-->
+<script src="common.js"></script>
+</body>
+</html>

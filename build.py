@@ -41,7 +41,7 @@ def jsonld(path, s):
     d = json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return '<script type="application/ld+json">' + d + "</script>"
 
-for p in ["index.html", "pakiet-m365.html", "bezpieczenstwo.html", "checklisty.html", "szablony.html", "kopie-zapasowe.html", "przelew.html", "teczka.html", "terminy.html", "podroz.html", "zgloszenie.html", "oszustwa.html", "ksef.html", "domena.html", "strona.html", "auto.html", "rolnicy.html", "uslugi.html"]:
+for p in ["index.html", "pakiet-m365.html", "bezpieczenstwo.html", "checklisty.html", "szablony.html", "kopie-zapasowe.html", "przelew.html", "teczka.html", "terminy.html", "podroz.html", "zgloszenie.html", "oszustwa.html", "ksef.html", "ksef-ksiegowa.html", "domena.html", "strona.html", "auto.html", "rolnicy.html", "uslugi.html"]:
     f = root / p
     if not f.exists(): continue
     s = f.read_text(encoding="utf-8")
