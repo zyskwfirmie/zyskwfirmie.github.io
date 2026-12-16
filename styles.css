@@ -406,3 +406,7 @@ textarea { font: inherit; width: 100%; padding: 9px 10px; border: 1px solid #cfd
 .ksef-list li { padding: 9px 0 9px 28px; border-top: 1px solid var(--line); position: relative; }
 .ksef-list li::before { content: "✓"; position: absolute; left: 4px; color: var(--accent); font-weight: 700; }
 .ksef-foot { margin: 0; font-size: 13.5px; color: var(--muted); }
+/* karta gospodarstwa (rolnicy.html) */
+.card.farmer { border-left: 4px solid #b7832f; }
+.farmer-logo { display: block; width: 240px; max-width: 100%; height: auto; margin: 4px 0 14px; }
+.farmer-veg { columns: 2 240px; column-gap: 28px; }
