@@ -410,3 +410,33 @@ textarea { font: inherit; width: 100%; padding: 9px 10px; border: 1px solid #cfd
 .card.farmer { border-left: 4px solid #b7832f; }
 .farmer-logo { display: block; width: 240px; max-width: 100%; height: auto; margin: 4px 0 14px; }
 .farmer-veg { columns: 2 240px; column-gap: 28px; }
+
+/* Aplikacja (aplikacja.html + zainstalowana strona) */
+.app-only { display: none; }
+[hidden].msg, [hidden].btn { display: none; }
+.next { list-style: none; margin: 8px 0 0; padding: 0; }
+.next li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; padding: 10px 12px; border-left: 3px solid var(--line); margin-bottom: 8px; }
+.next b { color: var(--navy); font-weight: 600; overflow-wrap: anywhere; }
+.next span { color: var(--muted); font-size: 14.5px; }
+.next .blisko { border-left-color: #b7832f; background: #fbf7ef; }
+.next .po { border-left-color: #a5432f; background: #fbf3f1; }
+.next-more { margin: 10px 0 0; }
+.app-tools { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.app-tools .tool { padding: 14px; }
+.app-tools .tool h3 { font-size: 16px; margin: 6px 0 2px; }
+.app-tools .tool p { font-size: 13.5px; margin: 0; }
+.card.help { border-left: 4px solid var(--accent); }
+.offline { margin: 0; padding: 8px 16px; background: #fbf7ef; color: #6b4a12; font-size: 14px; text-align: center; }
+.offline[hidden] { display: none; }
+.appbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; background: #fff; border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+.appbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px 7px; font-size: 12px; font-weight: 600; color: var(--muted); text-decoration: none; }
+.appbar svg { width: 23px; height: 23px; }
+.appbar a[aria-current="page"] { color: var(--accent); }
+@media screen and (display-mode: standalone) {
+  .app-only { display: block; }
+  .www-only, .site-footer, .page-head .lead { display: none; }
+  .site-header { padding: 0; }
+  .page-head { padding-top: 20px; } .page-head h1 { font-size: 24px; }
+  .app-h1 { font-size: 26px; color: var(--navy); margin: 20px 0 0; }
+  main { padding-bottom: 96px; }
+}

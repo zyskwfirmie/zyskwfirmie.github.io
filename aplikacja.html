@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<!--HEAD-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://kwllgomituekhxgregkp.supabase.co https://wl-api.mf.gov.pl https://dns.google https://observatory-api.mdn.mozilla.net https://www.googleapis.com; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#10213a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<!--/HEAD-->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikony/apple-180.png">
+<meta name="apple-mobile-web-app-title" content="ZyskWFirmie">
+<title>Aplikacja dla małej firmy – terminy, przelewy, teczka | ZyskWFirmie</title>
+<meta name="description" content="Zainstaluj ZyskWFirmie na telefonie lub komputerze: terminy firmy, sprawdzenie przelewu, teczka awaryjna i checklisty pod jedną ikoną. Bez konta, działa też bez internetu.">
+<link rel="canonical" href="https://zyskwfirmie.pl/aplikacja.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="ZyskWFirmie">
+<meta property="og:url" content="https://zyskwfirmie.pl/aplikacja.html">
+<meta property="og:title" content="ZyskWFirmie jako aplikacja na telefon">
+<meta property="og:description" content="Terminy firmy, sprawdzenie przelewu, teczka awaryjna i checklisty pod jedną ikoną. Bez konta.">
+<meta property="og:image" content="https://zyskwfirmie.pl/og.png">
+<!--LD-->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://zyskwfirmie.pl/#org","name":"ZyskWFirmie","alternateName":["Zysk w firmie","zyskwfirmie.pl"],"url":"https://zyskwfirmie.pl/","logo":"https://zyskwfirmie.pl/favicon.svg","email":"kontakt@zyskwfirmie.pl"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ZyskWFirmie","item":"https://zyskwfirmie.pl/"},{"@type":"ListItem","position":2,"name":"Najważniejsze sprawy firmy pod jedną ikoną","item":"https://zyskwfirmie.pl/aplikacja.html"}]}]}</script>
+<!--/LD-->
+</head>
+<body class="app-page">
+<!--HEADER:aplikacja-->
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+  <button type="button" class="navtoggle" id="navToggle" aria-expanded="false" aria-controls="mainnav">Menu</button>
+  <nav class="mainnav" id="mainnav" aria-label="Główne menu">
+    <a href="./#narzedzia" data-p="index">Narzędzia</a>
+    <a href="uslugi.html" data-p="uslugi">Usługi IT</a>
+    <a href="przelew.html" data-p="przelew">Przed przelewem</a>
+    <a href="oszustwa.html" data-p="oszustwa">Oszustwa</a>
+    <a href="teczka.html" data-p="teczka">Teczka awaryjna</a>
+    <a href="terminy.html" data-p="terminy">Terminy</a>
+    <a href="podroz.html" data-p="podroz">Delegacje</a>
+    <a href="kopie-zapasowe.html" data-p="backup">Kopie</a>
+    <a href="bezpieczenstwo.html" data-p="sec">Microsoft 365</a>
+  </nav>
+</div></header>
+<!--/HEADER-->
+
+<main class="wrap" id="tresc">
+  <p class="msg warn show" id="aBrak" hidden>Ta strona nie jest zapisana na urządzeniu – otwórz ją ponownie, gdy wróci internet.</p>
+
+  <section class="page-head www-only">
+    <p class="kicker">Aplikacja na telefon i komputer</p>
+    <h1>Najważniejsze sprawy firmy pod jedną ikoną</h1>
+    <p class="lead">Terminy, sprawdzenie przelewu, teczka awaryjna i checklisty. Bezpłatnie, bez konta i bez sklepu z aplikacjami – instalujesz prosto z tej strony. Zapisane narzędzia działają też bez internetu.</p>
+    <div class="row-actions"><button type="button" class="btn btn-primary btn-lg" id="aInstall" hidden>Zainstaluj aplikację</button></div>
+    <p class="msg ok show" id="aDone" hidden>Zainstalowano. Ikona ZyskWFirmie jest na ekranie głównym albo na liście aplikacji.</p>
+  </section>
+
+  <section class="section www-only" aria-labelledby="jak-h">
+    <div class="section-head"><h2 id="jak-h">Jak zainstalować</h2></div>
+    <div class="faq">
+      <details id="jakAndroid"><summary>Telefon z Androidem (Chrome)</summary><p>Naciśnij „Zainstaluj aplikację” powyżej. Jeśli przycisku nie ma: menu ⋮ w prawym górnym rogu → „Dodaj do ekranu głównego” → „Zainstaluj”.</p></details>
+      <details id="jakIos"><summary>iPhone i iPad (Safari)</summary><p>Otwórz tę stronę w Safari, naciśnij „Udostępnij” (kwadrat ze strzałką w górę) → „Do ekranu początkowego” → „Dodaj”. Aplikacja na iPhonie ma własną pamięć: terminy wpisane wcześniej w Safari trzeba dodać w niej ponownie.</p></details>
+      <details id="jakPc"><summary>Komputer (Edge lub Chrome)</summary><p>Naciśnij „Zainstaluj aplikację” powyżej albo ikonę instalacji po prawej stronie paska adresu.</p></details>
+    </div>
+  </section>
+
+  <h1 class="app-only app-h1">Twoja firma</h1>
+
+  <section class="card" aria-labelledby="ter-h">
+    <h2 id="ter-h">Najbliższe terminy</h2>
+    <ul class="next" id="aList"></ul>
+    <p class="hint" id="aEmpty">Nie ma jeszcze zapisanych terminów. Dodaj ZUS, koniec umowy, ubezpieczenie albo odnowienie domeny.</p>
+    <p class="next-more"><a class="textlink" id="aMore" href="terminy.html">Dodaj pierwszy termin →</a></p>
+  </section>
+
+  <section aria-label="Narzędzia">
+    <div class="tools app-tools">
+      <a class="tool" href="przelew.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M8 15l2 2 4-4"/></svg></span><h3>Sprawdź przelew</h3><p>Biała lista VAT i numer konta, zanim zapłacisz.</p></a>
+      <a class="tool" href="oszustwa.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M12 8v5M12 16.5v.01"/></svg></span><h3>Oszustwa</h3><p>Jak je rozpoznać i co zrobić.</p></a>
+      <a class="tool" href="terminy.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3>Terminy</h3><p>ZUS, umowy, domena, przeglądy.</p></a>
+      <a class="tool" href="teczka.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/><path d="M3 12h18"/></svg></span><h3>Teczka</h3><p>Gdy właściciela nie ma.</p></a>
+      <a class="tool" href="checklisty.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg></span><h3>Checklisty</h3><p>Pracownicy, umowy, kopie.</p></a>
+      <a class="tool" href="ksef.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>KSeF</h3><p>Czy firma jest gotowa?</p></a>
+    </div>
+    <p class="hint mt"><a class="textlink" href="./#narzedzia">Wszystkie narzędzia →</a></p>
+  </section>
+
+  <section class="card help" aria-labelledby="pom-h">
+    <h2 id="pom-h">Potrzebujesz pomocy?</h2>
+    <p>KSeF, poczta, Microsoft 365, kopie, strona. Opisz sprawę – odpowiemy e-mailem, a wycenę dostaniesz przed rozpoczęciem pracy.</p>
+    <div class="row-actions"><a class="btn btn-primary" href="zgloszenie.html">Opisz sprawę</a><a class="btn btn-ghost" href="zgloszenie.html?temat=ksef#sprawa">Ustawienie KSeF – 250 zł</a></div>
+  </section>
+
+  <div class="note">Terminy widzisz po otwarciu aplikacji. Sama aplikacja nie wysyła powiadomień – przypomnienie przed czasem ustawisz w swoim kalendarzu jednym przyciskiem w <a href="terminy.html">Terminach</a>. Dane zostają na tym urządzeniu. <a href="polityka-prywatnosci.html#aplikacja">Polityka prywatności</a> · <a href="regulamin.html">Regulamin</a></div>
+</main>
+
+<!--FOOTER-->
+<footer class="site-footer"><div class="wrap">
+  <div>
+    <a class="logo" href="./"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b5f"/><path d="M7 21l6-6 4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 11h6v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zysk<em>WFirmie</em></span></a>
+    <p>Zysk w firmie – praktyczne narzędzia dla małych firm i osób, które dbają o ich IT: koszty, Microsoft 365 i bezpieczeństwo. Niezależni od dostawców – nie bierzemy prowizji i nie mamy reklam.</p>
+  </div>
+  <div><h4>Narzędzia</h4><ul>
+    <li><a href="przelew.html">Sprawdź przed przelewem</a></li>
+    <li><a href="ksef.html">KSeF 2027 – checklista</a></li>
+    <li><a href="ksef-ksiegowa.html">KSeF – uprawnienia dla księgowej</a></li>
+    <li><a href="oszustwa.html">Oszustwa na firmy</a></li>
+    <li><a href="domena.html">Sprawdź domenę firmy</a></li>
+    <li><a href="strona.html">Sprawdź stronę firmy</a></li>
+    <li><a href="teczka.html">Teczka awaryjna firmy</a></li>
+    <li><a href="terminy.html">Terminy firmy z przypomnieniem</a></li>
+    <li><a href="podroz.html">Podróż służbowa i delegacje</a></li>
+    <li><a href="auto.html">Auto w firmie – kalkulator</a></li>
+    <li><a href="rolnicy.html">Strefa rolnika</a></li>
+    <li><a href="agroturystyka.html">Strefa Agro</a></li>
+    <li><a href="zgloszenie.html">Zgłoś sprawę IT</a></li>
+    <li><a href="./#kalkulator">Kalkulator abonamentów</a></li>
+    <li><a href="pakiet-m365.html">Doradca Microsoft 365</a></li>
+    <li><a href="bezpieczenstwo.html">Test bezpieczeństwa M365</a></li>
+    <li><a href="kopie-zapasowe.html">Kopie zapasowe</a></li>
+    <li><a href="checklisty.html">Checklisty IT</a></li>
+    <li><a href="szablony.html">Szablony pism</a></li>
+  </ul></div>
+  <div><h4>Informacje</h4><ul>
+    <li><a href="aplikacja.html">Aplikacja na telefon</a></li>
+    <li><a href="uslugi.html">Usługi IT – zrobimy to za Ciebie</a></li>
+    <li><a href="./#jak-zarabiamy">Jak zarabiamy</a></li>
+    <li><a href="./#faq">Najczęstsze pytania</a></li>
+    <li><a href="./#pau">Wspieramy Polska Adventure Ultra</a></li>
+    <li><a href="regulamin.html">Regulamin i usługodawca</a></li>
+    <li><a href="polityka-prywatnosci.html">Polityka prywatności</a></li>
+    <li><a href="mailto:kontakt@zyskwfirmie.pl">kontakt@zyskwfirmie.pl</a></li>
+  </ul></div>
+  <p class="fine">© 2026 ZyskWFirmie. Wszelkie prawa zastrzeżone. Z gotowych wzorów i wyników możesz korzystać na własne potrzeby.<br>Narzędzia mają charakter informacyjny – wyniki to szacunki na podstawie wpisanych danych, a decyzje podejmujesz samodzielnie. Szablony pism to wzory, nie porada prawna. Microsoft 365 jest znakiem towarowym Microsoft Corporation; ZyskWFirmie nie jest powiązane z Microsoft ani z żadnym dostawcą. ZyskWFirmie wspiera wyzwanie <a href="https://polskaadventureultra.pl/" target="_blank" rel="noopener">Polska Adventure Ultra</a>.</p>
+</div></footer>
+<!--/FOOTER-->
+<script src="common.js"></script>
+<script src="aplikacja.js"></script>
+</body>
+</html>

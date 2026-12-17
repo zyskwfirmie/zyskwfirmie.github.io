@@ -1,0 +1,22 @@
+{
+  "id": "/aplikacja.html",
+  "name": "ZyskWFirmie",
+  "short_name": "ZyskWFirmie",
+  "description": "Terminy firmy, sprawdzenie przelewu, teczka awaryjna, checklisty i pomoc IT dla małych firm.",
+  "lang": "pl",
+  "start_url": "/aplikacja.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#14233b",
+  "icons": [
+    { "src": "ikony/ikona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikony/ikona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikony/ikona-maska-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Sprawdź przelew", "url": "/przelew.html" },
+    { "name": "Terminy firmy", "url": "/terminy.html" },
+    { "name": "Potrzebuję pomocy", "url": "/zgloszenie.html" }
+  ]
+}
