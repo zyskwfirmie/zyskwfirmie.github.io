@@ -36,7 +36,13 @@ if (new URLSearchParams(location.search).has("brak")) $("aBrak").hidden = false;
 // Instalacja: Chrome/Edge/Samsung pokazują własne okno, iPhone wymaga kroków ręcznych.
 let okno = null;
 const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-$(ios ? "jakIos" : /Android/.test(navigator.userAgent) ? "jakAndroid" : "jakPc").open = true;
-addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); okno = e; $("aInstall").hidden = false; });
-$("aInstall").addEventListener("click", async () => { if (!okno) return; okno.prompt(); await okno.userChoice; okno = null; $("aInstall").hidden = true; });
+const jak = $(ios ? "jakIos" : /Android/.test(navigator.userAgent) ? "jakAndroid" : "jakPc");
+jak.open = true;
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); okno = e; });
+$("aInstall").addEventListener("click", async () => { 
+  if (!okno) { // przeglądarka nie daje własnego okna (iPhone, część Androidów) – pokazujemy kroki dla tego urządzenia
+    jak.open = true; jak.classList.add("pokaz"); jak.scrollIntoView({ behavior: "smooth", block: "center" }); return;
+  }
+  const o = okno; okno = null; await o.prompt();
+});
 addEventListener("appinstalled", () => { track("app_install"); $("aInstall").hidden = true; $("aDone").hidden = false; });
