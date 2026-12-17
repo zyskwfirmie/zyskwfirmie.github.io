@@ -50,7 +50,7 @@ $("eStd").addEventListener("click", () => {
 $("eList").addEventListener("click", (ev) => { const i = ev.target.dataset.del; if (i !== undefined) { E.splice(Number(i), 1); render(); persist(); } });
 
 // --- iCalendar ---
-const icsText = (s) => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+const icsText = (s) => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
 function fold(line) {
   const enc = new TextEncoder(); const out = []; let cur = "", n = 0;
   for (const ch of line) { const b = enc.encode(ch).length; if (n + b > (out.length ? 74 : 75)) { out.push(cur); cur = ""; n = 0; } cur += ch; n += b; }
@@ -88,11 +88,14 @@ $("eIcs").addEventListener("click", () => {
 $("ePrint").addEventListener("click", () => window.print());
 $("eWipe").addEventListener("click", () => {
   if (!confirm("Usunąć wszystkie terminy z tej strony i z pamięci przeglądarki?")) return;
-  E = []; try { localStorage.removeItem(KEY); } catch {} $("eRemember").checked = false; render(); msg("ok", "Usunięto.");
+  E = []; try { localStorage.removeItem(KEY); } catch {} $("eRemember").checked = IN_APP; render(); msg("ok", "Usunięto.");
 });
 $("eRemember").addEventListener("change", (e) => {
+  try { localStorage.setItem(KEY + "_nie", e.target.checked ? "" : "1"); } catch {}
   if (e.target.checked) { persist(); msg("ok", "Lista będzie zapamiętana w tej przeglądarce."); }
   else { try { localStorage.removeItem(KEY); } catch {} msg("ok", "Lista nie jest już zapamiętana."); }
 });
-try { const s = localStorage.getItem(KEY); if (s) { E = JSON.parse(s); $("eRemember").checked = true; } } catch {}
+try { const s = localStorage.getItem(KEY); if (s) { E = JSON.parse(s); $("eRemember").checked = true; }
+  else if (IN_APP && !localStorage.getItem(KEY + "_nie")) $("eRemember").checked = true; // w aplikacji lista ma przetrwać zamknięcie
+} catch {}
 render();

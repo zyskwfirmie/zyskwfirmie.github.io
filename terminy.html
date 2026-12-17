@@ -4,7 +4,7 @@
 <!--HEAD-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://kwllgomituekhxgregkp.supabase.co https://wl-api.mf.gov.pl https://dns.google https://observatory-api.mdn.mozilla.net https://www.googleapis.com; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://kwllgomituekhxgregkp.supabase.co https://wl-api.mf.gov.pl https://dns.google https://observatory-api.mdn.mozilla.net https://www.googleapis.com; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#10213a">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -74,7 +74,7 @@
     <h2>Twoje terminy</h2>
     <div class="table-scroll"><table class="plan" id="eList"></table></div>
     <p class="hint" id="eEmpty">Nie ma jeszcze żadnych terminów.</p>
-    <label class="checkline"><input type="checkbox" id="eRemember"><span><b>Zapamiętaj listę na tym komputerze</b><small>w pamięci tej przeglądarki; bez zaznaczenia lista zniknie po zamknięciu strony</small></span></label>
+    <label class="checkline"><input type="checkbox" id="eRemember"><span><b>Zapamiętaj listę na tym urządzeniu</b><small>w pamięci tej przeglądarki; bez zaznaczenia lista zniknie po zamknięciu strony</small></span></label>
     <div class="row-actions">
       <button type="button" class="btn btn-primary" id="eIcs">Pobierz plik do kalendarza (.ics)</button>
       <button type="button" class="btn btn-ghost" id="ePrint">Drukuj listę</button>
@@ -122,6 +122,7 @@
     <li><a href="szablony.html">Szablony pism</a></li>
   </ul></div>
   <div><h4>Informacje</h4><ul>
+    <li><a href="aplikacja.html">Aplikacja na telefon</a></li>
     <li><a href="uslugi.html">Usługi IT – zrobimy to za Ciebie</a></li>
     <li><a href="./#jak-zarabiamy">Jak zarabiamy</a></li>
     <li><a href="./#faq">Najczęstsze pytania</a></li>
